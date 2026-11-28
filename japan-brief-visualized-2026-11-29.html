@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #183 · Sunday, November 29, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #183 · November 29, 2026</div>
+    <div class="masthead-sub">AI Law Penalties · Truck-Mounted Minimal Fab · Factory Output and Ueda in Nagoya</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · AI LAW</div>
+      <div class="card-num">3<span class="card-num-unit">steps</span></div>
+      <div class="card-label">Recommendation, corrective order, then penalties</div>
+      <div class="card-delta delta-amber">Penalty amounts not yet set</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMIS · TALENT</div>
+      <div class="card-num">43,000<span class="card-num-unit">workers</span></div>
+      <div class="card-label">Needed over ten years by the nine largest chipmakers</div>
+      <div class="card-delta delta-red">mobileFab funding undisclosed</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · BOJ</div>
+      <div class="card-num">2.1<span class="card-num-unit">%</span></div>
+      <div class="card-label">October industrial production forecast, m/m (ING)</div>
+      <div class="card-delta delta-amber">Ueda in Nagoya the same day</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Tokyo Drafts Penalties for AI Providers That Defy Corrective Orders, With Cyberattack Duties Apparently Aimed at OpenAI and Anthropic</div>
+    <div class="story-insight"><p>A working group under the government&#x27;s AI strategy panel outlined on Friday, November 27, a draft bill to amend the AI推進法 (AI Suishin-hō, AI Promotion Act), the law enacted in May 2025 and fully in force since September 2025. The current law lets the state investigate AI providers and issue guidance, but compliance is voluntary and some companies did not answer the government&#x27;s inquiries. The draft adds an enforcement ladder: a 勧告 (kankoku, recommendation) first, then a 是正命令 (zesei meirei, corrective order) if the company ignores it, then 罰則 (bassoku, penalties) if it defies the order. Penalty amounts will be set later. Cabinet Office state minister 塩崎彰久 (Shiozaki Akihisa, Akihisa Shiozaki) attended the meeting. Officials first told AI companies on November 11 that binding orders and penalties were under consideration (Issue #167).</p>
+      <br>
+      <p>Providers of advanced AI services would have to take measures against サイバー攻撃 (saibā kōgeki, cyberattacks) and report flaws in their systems that attackers could exploit. Jiji says the cyber duty apparently has OpenAI and Anthropic in mind. Yomiuri reported on November 26 that officials are also reviewing requirements to block answers on attack methods and on making harmful substances or bombs, and to verify the identity or attributes of people using highly capable models. The rules would cover companies with a certain number of users in Japan, which Yomiuri says would likely include OpenAI, Anthropic, Google, Alibaba and DeepSeek. Jiji says the government wants to finalize the bill early. Yomiuri says the outline goes to an expert panel this year and the bill to the 通常国会 (tsūjō kokkai, ordinary Diet session) in 2027.</p>
+      <br>
+      <p>The amendment gives the state a way to compel a response that the 2025 law lacked, because an ignored corrective order can now lead to a fine. The user threshold puts most of the compliance cost on large foreign model providers and is likely to leave most domestic startups outside the rules. Identity checks on users of strong models would add steps to enterprise and API sales in Japan, which affects SB OAI Japan, the SoftBank Group venture that distributes OpenAI products to Japanese companies. Enforcement will be slow by design: a recommendation and an ignored order must come before any penalty, and the amounts are still blank. The cyber duties follow Tokyo&#x27;s emergency cyber package in early November (Issue #171) and insurer data showing cyber claims tripled in October as AI sped up attacks (Issue #175).</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The bill backs corrective orders with penalties and puts cyber and user-verification duties on large AI providers with Japanese users, mainly OpenAI, Anthropic and Google. Penalty amounts are unset and passage before the 2027 ordinary session is unlikely, so the near-term effect falls on compliance planning and on enterprise contracts sold through partners such as SB OAI Japan.</div>
+    <div class="chart-box">
+      <div class="chart-title">The draft enforcement ladder for AI providers</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ar1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5a6a8a"/></marker></defs>
+<rect x="30" y="120" width="180" height="70" rx="6" fill="#c7cbe0" stroke="#5a6a8a" stroke-width="1.5"/>
+<text x="120" y="144" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">Investigation</text>
+<text x="120" y="162" font-size="11" font-weight="600" fill="#5a6a8a" text-anchor="middle">調査・指導</text>
+<text x="120" y="179" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">Current law: voluntary</text>
+<line x1="212" y1="155" x2="236" y2="130" stroke="#5a6a8a" stroke-width="1.5" marker-end="url(#ar1)"/>
+<rect x="240" y="94" width="180" height="70" rx="6" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.5"/>
+<text x="330" y="118" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">Recommendation</text>
+<text x="330" y="136" font-size="11" font-weight="600" fill="#3730a3" text-anchor="middle">勧告 kankoku</text>
+<text x="330" y="153" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">Draft step 1</text>
+<line x1="422" y1="129" x2="446" y2="104" stroke="#5a6a8a" stroke-width="1.5" marker-end="url(#ar1)"/>
+<rect x="450" y="68" width="180" height="70" rx="6" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.5"/>
+<text x="540" y="92" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">Corrective order</text>
+<text x="540" y="110" font-size="11" font-weight="600" fill="#3730a3" text-anchor="middle">是正命令 zesei meirei</text>
+<text x="540" y="127" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">Draft step 2: binding</text>
+<line x1="632" y1="103" x2="656" y2="78" stroke="#5a6a8a" stroke-width="1.5" marker-end="url(#ar1)"/>
+<rect x="660" y="42" width="180" height="70" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="750" y="66" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">Penalties</text>
+<text x="750" y="84" font-size="11" font-weight="600" fill="#b91c1c" text-anchor="middle">罰則 bassoku</text>
+<text x="750" y="101" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">Draft step 3: amount TBD</text>
+<line x1="60" y1="240" x2="800" y2="240" stroke="#c7cbe0" stroke-width="3"/>
+<circle cx="60" cy="240" r="7" fill="#818cf8"/>
+<text x="60" y="266" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">May 2025</text>
+<text x="60" y="282" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">Act enacted</text>
+<circle cx="245" cy="240" r="7" fill="#818cf8"/>
+<text x="245" y="266" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">Sep 2025</text>
+<text x="245" y="282" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">Fully in force</text>
+<circle cx="430" cy="240" r="7" fill="#818cf8"/>
+<text x="430" y="266" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">Nov 11</text>
+<text x="430" y="282" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">Penalties floated (#167)</text>
+<circle cx="615" cy="240" r="10" fill="#3730a3"/>
+<text x="615" y="266" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Nov 27</text>
+<text x="615" y="282" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">Draft outline</text>
+<circle cx="800" cy="240" r="7" fill="#b45309"/>
+<text x="800" y="266" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">2027</text>
+<text x="800" y="282" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">Ordinary Diet (Yomiuri)</text>
+<text x="430" y="222" font-size="10" font-weight="700" fill="#5a6a8a" text-anchor="middle">Timeline</text>
+</svg>
+      <div class="chart-note">Source: Jiji Press via Nippon.com (Nov 27, 2026); Yomiuri via Seoul Economic Daily (Nov 26, 2026); Issue #167.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">是正命令<span class="annotation-card-en">corrective order</span></div>
+        <div class="annotation-card-body">Binding step the 2025 law lacked.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">有識者会議<span class="annotation-card-en">expert panel</span></div>
+        <div class="annotation-card-body">Outline goes to experts this year.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">本人確認<span class="annotation-card-en">identity checks</span></div>
+        <div class="annotation-card-body">Friction for API and enterprise sales.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">A Truck-Mounted Minimal Fab Will Take Lithography to Technical Colleges as Japan's Chipmakers Seek About 43,000 Workers</div>
+    <div class="story-insight"><p>The ミニマルファブ推進機構 (Minimaru Fabu Suishin Kikō, Minimal Fab Promotion Organization) plans to unveil "mobileFab" at SEMICON Japan 2026: a shipping container on a truck holding three photolithography tools, a resist coater, a maskless exposure tool and a developer, each about 30 cm wide. Wafers are processed through transistor formation at the Tokyo Waterfront center of 産業技術総合研究所 (Sangyō Gijutsu Sōgō Kenkyūjo, AIST) and then shipped to schools, where students pattern the wiring with mobileFab and etch and test the devices on site. The organization is an association of equipment, materials and parts makers and chip users, formed in 2017 from research that began at AIST in 2010. No fleet size, route, cost or funding has been disclosed.</p>
+      <br>
+      <p>横河電機 (Yokogawa Denki, Yokogawa Electric) is a core member and the group&#x27;s first certified operator, and it says the Minimal Fab approach cuts capital spending to about one-thousandth of a conventional fab. The tools run half-inch wafers in small lots, so they serve training, prototyping and niche devices and take no business from a TSMC or Rapidus production line. Kumamoto Prefectural Technical Junior College is cited as the model, and Sasebo National College of Technology already runs four Minimal Fab tools. S-PORT, a training center for Japan&#x27;s 51 national 高等専門学校 (kōtō senmon gakkō, technical colleges), opened in March 2026.</p>
+      <br>
+      <p>The project targets the 人材不足 (jinzai busoku, labor shortage) in chipmaking. Organizers, citing JEITA, say Japan&#x27;s nine largest chipmakers need about 43,000 semiconductor workers over ten years. That demand comes from capacity the state is paying for: TSMC&#x27;s JASM fabs in Kumamoto, Rapidus in Chitose and Kioxia&#x27;s Iwate expansion, backed by about ¥10 trillion of public chip funding according to a 2026 JEITA-JSIA proposal. A truck that lets a college run lithography without building a cleanroom lowers the cost of training each technician, and the supply of technicians limits how fast those fabs can staff new lines. Direct revenue for listed companies is small. Yokogawa gets a showcase for its Minimal Fab business, and the fab operators get more trained applicants in Kyushu and Hokkaido.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> mobileFab is a small training project with no disclosed budget, but it addresses a constraint shared by JASM, Rapidus and Kioxia: about 43,000 workers needed over ten years. A fleet size or a METI or prefectural funding line at SEMICON Japan would show Tokyo treating technician training as part of its chip subsidies.</div>
+    <div class="chart-box">
+      <div class="chart-title">mobileFab: how a truck brings lithography to a school</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5a6a8a"/></marker></defs>
+<rect x="40" y="30" width="220" height="90" rx="6" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.5"/>
+<text x="150" y="58" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">AIST Tokyo Waterfront</text>
+<text x="150" y="80" font-size="11" font-weight="400" fill="#3a4a6a" text-anchor="middle">Wafer processing</text>
+<text x="150" y="96" font-size="11" font-weight="400" fill="#3a4a6a" text-anchor="middle">through transistors</text>
+<line x1="264" y1="75" x2="316" y2="75" stroke="#5a6a8a" stroke-width="1.5" marker-end="url(#ar2)"/>
+<rect x="320" y="30" width="220" height="90" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="430" y="58" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">mobileFab truck</text>
+<text x="430" y="80" font-size="11" font-weight="400" fill="#3a4a6a" text-anchor="middle">Coater · maskless</text>
+<text x="430" y="96" font-size="11" font-weight="400" fill="#3a4a6a" text-anchor="middle">exposure · developer</text>
+<line x1="544" y1="75" x2="596" y2="75" stroke="#5a6a8a" stroke-width="1.5" marker-end="url(#ar2)"/>
+<rect x="600" y="30" width="220" height="90" rx="6" fill="#e0f7fa" stroke="#0e7490" stroke-width="1.5"/>
+<text x="710" y="58" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">School site</text>
+<text x="710" y="80" font-size="11" font-weight="400" fill="#3a4a6a" text-anchor="middle">Etch and test</text>
+<text x="710" y="96" font-size="11" font-weight="400" fill="#3a4a6a" text-anchor="middle">devices on site</text>
+<text x="430" y="150" font-size="11" font-weight="600" fill="#b45309" text-anchor="middle">Need: ~43,000 chip workers over ten years at Japan's nine largest chipmakers (JEITA)</text>
+<line x1="60" y1="210" x2="800" y2="210" stroke="#c7cbe0" stroke-width="3"/>
+<circle cx="60" cy="210" r="7" fill="#818cf8"/>
+<text x="60" y="238" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">2010</text>
+<text x="60" y="254" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">Research at AIST</text>
+<circle cx="245" cy="210" r="7" fill="#818cf8"/>
+<text x="245" y="238" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">2017</text>
+<text x="245" y="254" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">Organization formed</text>
+<circle cx="430" cy="210" r="7" fill="#818cf8"/>
+<text x="430" y="238" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">Mar 2026</text>
+<text x="430" y="254" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">S-PORT kōsen center</text>
+<circle cx="615" cy="210" r="10" fill="#3730a3"/>
+<text x="615" y="238" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Nov 26</text>
+<text x="615" y="254" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">mobileFab announced</text>
+<circle cx="800" cy="210" r="7" fill="#b45309"/>
+<text x="800" y="238" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">SEMICON JP</text>
+<text x="800" y="254" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">Unveiling</text>
+<text x="430" y="288" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">Minimal Fab tools: about 1/1000 of conventional fab capital spending (Yokogawa)</text>
+</svg>
+      <div class="chart-note">Source: TechRadar (Nov 26, 2026), citing the Minimal Fab Promotion Organization, Yokogawa and JEITA. No fleet size, route or funding disclosed.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">人材育成<span class="annotation-card-en">workforce training</span></div>
+        <div class="annotation-card-body">Lithography without a cleanroom.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">SEMICON Japan<span class="annotation-card-en">unveiling</span></div>
+        <div class="annotation-card-body">Look for fleet size and funding.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">予算未定<span class="annotation-card-en">no budget</span></div>
+        <div class="annotation-card-body">No cost or sponsor disclosed.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Week Ahead: October Factory Output Is Seen Up 2.1% and Retail Sales Up 2.7% on Monday, the Day Ueda Speaks in Nagoya</div>
+    <div class="story-insight"><p>Monday, November 30 brings October 鉱工業生産 (kōkōgyō seisan, industrial production), which ING forecasts to rise 2.1% from September and 2.7% from a year earlier, and October 小売業販売額 (kourigyō hanbaigaku, retail sales), forecast up 2.7% year on year after 2.4% in September. ING also expects July-September 設備投資 (setsubi tōshi, capital expenditure) in the Finance Ministry&#x27;s corporate survey to rise 4.3% after 1.6% in April-June. That survey feeds the revision of July-September GDP, which the first estimate showed shrinking 0.1% annualized (Issue #171). The November PMI pointed to firm factory activity, with manufacturing at 53.7 on the fastest export-order growth since 2018 (Issue #179), and October exports hit a record on a 49.7% jump in chips (Issue #173).</p>
+      <br>
+      <p>Governor 植田和男 (Ueda Kazuo, Kazuo Ueda) speaks to business leaders in 名古屋 (Nagoya) the same day. Nikkei puts market-implied odds of a December hike close to 80%, and 61 of 71 economists in a poll expect a 0.25-point 利上げ (riage, rate hike) to 1.50% at the December 17-18 金融政策決定会合 (kin&#x27;yū seisaku kettei kaigō, Monetary Policy Meeting). The last hike came at the September meeting, so a December move would follow after about three months. Board member 田村直樹 (Tamura Naoki, Naoki Tamura) said on November 26 that the BOJ basically has in mind 0.25-point hikes once every few months and that three months can be enough time to judge conditions (Issue #181). A year ago, Ueda&#x27;s December 1 speech in Nagoya lifted swap-implied odds of a December hike from about 60% to 90%.</p>
+      <br>
+      <p>Firm output and a capex rebound would give Ueda growth data to cite next to Friday&#x27;s 2.9% Tokyo core CPI (Issue #182), which ran above target even as the measure excluding energy slowed. Equity volatility is the main threat to the timing. Mizuho&#x27;s Hironori Minami said that if Ueda cites concern about falling stock prices, USD/JPY could again exceed 160. The yen ended Friday near 159.5, and a FinancialMarkets preview expects the Fed to raise rates at its December 8-9 meeting, so a cautious Ueda would push the yen toward the 160 area where the Finance Ministry intervened in 2024.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Monday puts the October data and the governor on the same day. Output near the 2.1% forecast and a capex rebound would let Ueda cite growth as well as inflation and keep December near 80% priced. A reference to equity volatility would cut those odds and send USD/JPY back toward 160.</div>
+    <div class="chart-box">
+      <div class="chart-title">Monday's data: prior vs forecast (% change)</div>
+<svg viewBox="0 0 860 280" xmlns="http://www.w3.org/2000/svg">
+<line x1="300" y1="24" x2="300" y2="236" stroke="#e8eaf2"/>
+<text x="300" y="252" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">0%</text>
+<line x1="400" y1="24" x2="400" y2="236" stroke="#e8eaf2"/>
+<text x="400" y="252" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">1%</text>
+<line x1="500" y1="24" x2="500" y2="236" stroke="#e8eaf2"/>
+<text x="500" y="252" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">2%</text>
+<line x1="600" y1="24" x2="600" y2="236" stroke="#e8eaf2"/>
+<text x="600" y="252" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">3%</text>
+<line x1="700" y1="24" x2="700" y2="236" stroke="#e8eaf2"/>
+<text x="700" y="252" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">4%</text>
+<line x1="800" y1="24" x2="800" y2="236" stroke="#e8eaf2"/>
+<text x="800" y="252" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">5%</text>
+<text x="290" y="54" font-size="11" font-weight="600" fill="#1a1a2e" text-anchor="end">Industrial production, m/m (Oct)</text>
+<text x="306" y="47" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="start">prior n/a</text>
+<rect x="300" y="53" width="210.0" height="14" rx="2" fill="#b45309"/>
+<text x="516.0" y="64" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="start">2.1% f</text>
+<text x="290" y="106" font-size="11" font-weight="600" fill="#1a1a2e" text-anchor="end">Industrial production, y/y (Oct)</text>
+<text x="306" y="99" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="start">prior n/a</text>
+<rect x="300" y="105" width="270.0" height="14" rx="2" fill="#b45309"/>
+<text x="576.0" y="116" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="start">2.7% f</text>
+<text x="290" y="158" font-size="11" font-weight="600" fill="#1a1a2e" text-anchor="end">Retail sales, y/y (Sep → Oct)</text>
+<rect x="300" y="140" width="240.0" height="14" rx="2" fill="#c7cbe0"/>
+<text x="546.0" y="151" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="start">2.4%</text>
+<rect x="300" y="157" width="270.0" height="14" rx="2" fill="#b45309"/>
+<text x="576.0" y="168" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="start">2.7% f</text>
+<text x="290" y="210" font-size="11" font-weight="600" fill="#1a1a2e" text-anchor="end">Capex, y/y (Q2 → Q3, MoF survey)</text>
+<rect x="300" y="192" width="160.0" height="14" rx="2" fill="#c7cbe0"/>
+<text x="466.0" y="203" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="start">1.6%</text>
+<rect x="300" y="209" width="430.0" height="14" rx="2" fill="#b45309"/>
+<text x="736.0" y="220" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="start">4.3% f</text>
+<rect x="620" y="6" width="12" height="10" fill="#c7cbe0"/><text x="638" y="15" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="start">Prior</text>
+<rect x="690" y="6" width="12" height="10" fill="#b45309"/><text x="708" y="15" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="start">ING forecast</text>
+<text x="560" y="274" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">Same day: Ueda speaks in Nagoya · December hike odds near 80% (Nikkei) · BOJ meets Dec 17-18</text>
+</svg>
+      <div class="chart-note">Source: ING preview via FinScans (Nov 27, 2026); Asia Business Daily (Nov 27, 2026). f = forecast.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">鉱工業生産<span class="annotation-card-en">factory output</span></div>
+        <div class="annotation-card-body">Seen up 2.1% m/m in October.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">植田総裁講演<span class="annotation-card-en">Ueda speech</span></div>
+        <div class="annotation-card-body">Nagoya, Monday Nov 30.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">株価変動<span class="annotation-card-en">equity volatility</span></div>
+        <div class="annotation-card-body">Could delay a December hike.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #183 · NOVEMBER 29, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
