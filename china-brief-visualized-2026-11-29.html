@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #194 · November 29, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #194 · November 29, 2026</div>
+    <div class="masthead-sub">Embodied AI Funding Halves From June · Yin Qi's Driving-as-Coding Pitch for Qianli and StepFun · Week Ahead: November PMI</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · CAPITAL</div>
+      <div class="card-num">¥17.4<span class="card-num-unit">bn</span></div>
+      <div class="card-label">October embodied-AI financing ($2.6 billion), about half June's ¥35 billion ($5.3 billion) peak, per GGII</div>
+      <div class="card-delta delta-red">¥1bn+ rounds: 10 in June, 2 in September</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · DRIVING</div>
+      <div class="card-num">2–3<span class="card-num-unit">carmakers</span></div>
+      <div class="card-label">Customers Qianli plans to bind to as a "Tier 0.5" supplier, with Geely named as the alpha customer</div>
+      <div class="card-delta delta-amber">No revenue or vehicle counts given</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE · WEEK AHEAD</div>
+      <div class="card-num">49.4</div>
+      <div class="card-label">Reuters median for Monday's official November manufacturing PMI, vs 49.3 in October</div>
+      <div class="card-delta delta-amber">Second month below 50 expected</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH · EMBODIED AI CAPITAL</div>
+    <div class="story-headline">Embodied AI Funding Halves From June's ¥35 Billion ($5.3 Billion) Peak as Early Backers Look to Sell Old Shares</div>
+    <div class="story-insight">
+      <p>GGII Robotics (高工机器人) data published by China Business Journal on Nov 28 show monthly embodied-AI financing (融资) fell from about ¥35 billion ($5.3 billion) in June to ¥13.4 billion ($2.0 billion) in September, with a partial October rebound to ¥17.4 billion ($2.6 billion). The first half had brought ¥93.5 billion ($14.1 billion) across 322 deals and more than 20 companies valued above ¥10 billion ($1.5 billion), per IT Juzi.</p>
+      <br>
+      <p>HongShan (红杉中国) went from six deals in February to one in October; Hillhouse Venture (高瓴创投) from seven in April to none. Companies with products in use, such as dexterous-hand maker OYMotion (傲意科技), still close rounds, while one investor said early backers are rushing to sell existing shares (老股转让).</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Valuations set in a ¥93.5 billion first half now face a market raising half as much per month, so flat or down rounds and discounted secondary sales are likely for companies without revenue. GGII calls its count incomplete, and single large rounds swing the monthly totals.</div>
+    <div class="chart-box">
+      <div class="chart-title">Monthly Embodied-AI Financing, 2026 (¥ billion)</div>
+      <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg">
+<line x1="90" y1="290" x2="760" y2="290" stroke="#c8beb2" stroke-width="1"/>
+<rect x="120" y="45" width="80" height="245" fill="#c0392b"/><text x="160" y="37" font-size="13" font-weight="700" fill="#c0392b" text-anchor="middle">~35.0</text><text x="160" y="310" font-size="12" fill="#1a1a2e" text-anchor="middle">Jun</text>
+<rect x="250" y="68" width="80" height="222" fill="#d9776b"/><text x="290" y="60" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">31.7</text><text x="290" y="310" font-size="12" fill="#1a1a2e" text-anchor="middle">Jul</text>
+<rect x="380" y="110" width="80" height="180" fill="#d9776b"/><text x="420" y="102" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">25.7</text><text x="420" y="310" font-size="12" fill="#1a1a2e" text-anchor="middle">Aug</text>
+<rect x="510" y="196" width="80" height="94" fill="#9a8a7a"/><text x="550" y="188" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">13.4</text><text x="550" y="310" font-size="12" fill="#1a1a2e" text-anchor="middle">Sep</text>
+<rect x="640" y="168" width="80" height="122" fill="#b45309"/><text x="680" y="160" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">17.4</text><text x="680" y="310" font-size="12" fill="#1a1a2e" text-anchor="middle">Oct</text>
+<line x1="200" y1="45" x2="640" y2="168" stroke="#5a6a8a" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="600" y="70" font-size="11" fill="#5a6a8a" text-anchor="middle">Oct ≈ 50% of June</text>
+<text x="600" y="86" font-size="11" fill="#5a6a8a" text-anchor="middle">H1 total: ¥93.5bn ($14.1bn), 322 deals</text>
+<text x="90" y="332" font-size="10" fill="#9a8a7a">Source: GGII via China Business Journal (Nov 28, 2026); H1 from IT Juzi. Incomplete count. USD at ¥6.65/$ (Nov 27, 2026).</text>
+      </svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · PRODUCTS RAISE</div>
+        <div class="annotation-card-zh">傲意科技<span class="annotation-card-en">Àoyì Kējì · OYMotion</span></div>
+        <div class="annotation-card-body">D round on Nov 23, its second this year; component makers still fund.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · NOVEMBER TOTAL</div>
+        <div class="annotation-card-zh">融资<span class="annotation-card-en">róngzī · financing</span></div>
+        <div class="annotation-card-body">Whether October's ¥17.4bn ($2.6bn) holds as a floor.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · DOWN ROUNDS</div>
+        <div class="annotation-card-zh">老股转让<span class="annotation-card-en">lǎogǔ zhuǎnràng · sale of existing shares</span></div>
+        <div class="annotation-card-body">Secondary supply below last-round prices resets marks.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 2 · AI &amp; TECH · AUTONOMOUS DRIVING</div>
+    <div class="story-headline">Yin Qi Calls Driving the "Coding" of Physical AI as Qianli and StepFun Build a Driving Model Into Pretraining</div>
+    <div class="story-insight">
+      <p>Yin Qi (印奇), who chairs Qianli Technology (千里科技) and StepFun (阶跃星辰), told a Qianli investor meeting on Nov 27 that autonomous driving is the first physical AI (物理AI) use case that will scale. The two firms train a native driving foundation model (原生智驾基座模型) with driving data in pretraining, not a fine-tuned open-source model.</p>
+      <br>
+      <p>Qianli calls itself a "Tier 0.5" supplier, limited to two or three leading carmakers with Geely (吉利) as the alpha customer. One model serves L2 on a production fleet it puts at million-vehicle scale and L4 robotaxi testing with about 100 cars in Hangzhou and Chongqing. No revenue, vehicle counts or dates were given.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Qianli is the nearest listed exposure to StepFun's model work, but the case rests on fleet data it did not quantify and on one dominant customer, while Huawei, Momenta and XPeng already sell full driving stacks.</div>
+    <div class="chart-box">
+      <div class="chart-title">The Qianli–StepFun Stack as Described on Nov 27</div>
+      <svg viewBox="0 0 820 320" xmlns="http://www.w3.org/2000/svg">
+<rect x="30" y="30" width="220" height="80" rx="6" fill="#1a1a2e"/><text x="140" y="62" font-size="13" font-weight="700" fill="#e8d5b0" text-anchor="middle">StepFun 阶跃星辰</text><text x="140" y="84" font-size="11" fill="#8a9bb5" text-anchor="middle">driving data in pretraining</text>
+<rect x="300" y="30" width="220" height="80" rx="6" fill="#c0392b"/><text x="410" y="62" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Qianli 千里科技</text><text x="410" y="84" font-size="11" fill="#fde2e2" text-anchor="middle">"Tier 0.5" engineering</text>
+<rect x="570" y="30" width="220" height="80" rx="6" fill="#fff" stroke="#c0392b"/><text x="680" y="62" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">2–3 carmakers</text><text x="680" y="84" font-size="11" fill="#5a6a8a" text-anchor="middle">Geely 吉利 = alpha customer</text>
+<line x1="250" y1="70" x2="300" y2="70" stroke="#5a6a8a" stroke-width="2"/><line x1="520" y1="70" x2="570" y2="70" stroke="#5a6a8a" stroke-width="2"/>
+<line x1="410" y1="110" x2="410" y2="150" stroke="#5a6a8a" stroke-width="2"/><line x1="200" y1="150" x2="620" y2="150" stroke="#5a6a8a" stroke-width="2"/>
+<line x1="200" y1="150" x2="200" y2="175" stroke="#5a6a8a" stroke-width="2"/><line x1="620" y1="150" x2="620" y2="175" stroke="#5a6a8a" stroke-width="2"/>
+<rect x="60" y="175" width="280" height="90" rx="6" fill="#fef3e2" stroke="#b45309"/><text x="200" y="203" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">L2 · mass production</text><text x="200" y="226" font-size="11" fill="#3a3a3a" text-anchor="middle">"million-vehicle-scale" fleet</text><text x="200" y="245" font-size="11" fill="#3a3a3a" text-anchor="middle">feeds road data back to the model</text>
+<rect x="480" y="175" width="280" height="90" rx="6" fill="#e8f0fe" stroke="#1a56db"/><text x="620" y="203" font-size="13" font-weight="700" fill="#1a56db" text-anchor="middle">L4 · robotaxi testing</text><text x="620" y="226" font-size="11" fill="#3a3a3a" text-anchor="middle">~100-car fleets</text><text x="620" y="245" font-size="11" fill="#3a3a3a" text-anchor="middle">Hangzhou + Chongqing</text>
+<text x="410" y="300" font-size="10" fill="#9a8a7a" text-anchor="middle">Source: Yin Qi at Qianli investor meeting, via PEdaily / Sina Finance (Nov 28, 2026). Company claims; fleet sizes not independently verified.</text>
+      </svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · MODEL-FIRST</div>
+        <div class="annotation-card-zh">原生智驾基座模型<span class="annotation-card-en">yuánshēng zhìjià jīzuò móxíng · native driving foundation model</span></div>
+        <div class="annotation-card-body">Driving data enters pretraining, not just fine-tuning.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · GEELY LAUNCHES</div>
+        <div class="annotation-card-zh">吉利<span class="annotation-card-en">Jílì · Geely</span></div>
+        <div class="annotation-card-body">Models naming Qianli as driving supplier, and fleet counts.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · COMPUTE</div>
+        <div class="annotation-card-zh">算力<span class="annotation-card-en">suànlì · compute</span></div>
+        <div class="annotation-card-body">Full pretraining costs more under US curbs (Issue #192).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 3 · FINANCE · WEEK AHEAD</div>
+    <div class="story-headline">Week Ahead: Economists Expect Monday's PMI to Show a Second Month of Factory Contraction</div>
+    <div class="story-insight">
+      <p>The NBS (国家统计局) publishes the official November PMI (采购经理指数) on Monday, Nov 30. A Reuters poll of 13 economists has a 49.4 median against 49.3 in October, still below the 50 line (荣枯线). RatingDog's private manufacturing PMI follows on Dec 1 (forecast 51.5, October 52.0), and its services index on Dec 3. Lundgreen's Investor Insights expects about 48.7.</p>
+      <br>
+      <p>Lundgreen's strategic emerging industries (战略性新兴产业) index read 50.6, the lowest November since 2023, and its export orders (出口订单) component fell 3.5 points. The gap between surveys reflects state-owned upstream producers facing high energy costs and private exporters riding strong foreign demand.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> A print at or above 49.4 supports the no-big-stimulus consensus with the 4.5-5% target in reach; a print near 48.7 adds pressure into December's Central Economic Work Conference (中央经济工作会议). Export orders and input prices are the sub-indices to read.</div>
+    <div class="chart-box">
+      <div class="chart-title">November Manufacturing PMI: October Readings vs Forecasts</div>
+      <svg viewBox="0 0 820 320" xmlns="http://www.w3.org/2000/svg">
+<line x1="200" y1="270" x2="760" y2="270" stroke="#c8beb2"/>
+<text x="200" y="288" font-size="10" fill="#5a6a8a" text-anchor="middle">48</text><text x="312" y="288" font-size="10" fill="#5a6a8a" text-anchor="middle">49</text><text x="424" y="288" font-size="10" fill="#c0392b" font-weight="700" text-anchor="middle">50</text><text x="536" y="288" font-size="10" fill="#5a6a8a" text-anchor="middle">51</text><text x="648" y="288" font-size="10" fill="#5a6a8a" text-anchor="middle">52</text><text x="760" y="288" font-size="10" fill="#5a6a8a" text-anchor="middle">53</text>
+<line x1="424" y1="25" x2="424" y2="270" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5 4"/><text x="430" y="22" font-size="10" fill="#c0392b">荣枯线 expansion line</text>
+<text x="20" y="54" font-size="12" fill="#1a1a2e">Official · Oct actual</text><line x1="200" y1="50" x2="345.6" y2="50" stroke="#e0d8d0"/><circle cx="345.6" cy="50" r="7" fill="#9a8a7a"/><text x="360" y="54" font-size="12" font-weight="700" fill="#1a1a2e">49.3</text>
+<text x="20" y="99" font-size="12" fill="#1a1a2e">Official · Nov Reuters median</text><line x1="200" y1="95" x2="356.8" y2="95" stroke="#e0d8d0"/><circle cx="356.8" cy="95" r="7" fill="#b45309"/><text x="372" y="99" font-size="12" font-weight="700" fill="#b45309">49.4</text>
+<text x="20" y="144" font-size="12" fill="#1a1a2e">Official · Nov Lundgreen est.</text><line x1="200" y1="140" x2="278.4" y2="140" stroke="#e0d8d0"/><circle cx="278.4" cy="140" r="7" fill="#c0392b"/><text x="292" y="144" font-size="12" font-weight="700" fill="#c0392b">48.7</text>
+<text x="20" y="199" font-size="12" fill="#1a1a2e">RatingDog · Oct actual</text><line x1="200" y1="195" x2="648" y2="195" stroke="#e0d8d0"/><circle cx="648" cy="195" r="7" fill="#9a8a7a"/><text x="662" y="199" font-size="12" font-weight="700" fill="#1a1a2e">52.0</text>
+<text x="20" y="244" font-size="12" fill="#1a1a2e">RatingDog · Nov forecast</text><line x1="200" y1="240" x2="592" y2="240" stroke="#e0d8d0"/><circle cx="592" cy="240" r="7" fill="#1a56db"/><text x="606" y="244" font-size="12" font-weight="700" fill="#1a56db">51.5</text>
+<text x="20" y="312" font-size="10" fill="#9a8a7a">Source: Reuters poll of 13 economists (Nov 27, 2026); Lundgreen's Investor Insights (Nov 27, 2026). Official PMI due Nov 30, RatingDog Dec 1.</text>
+      </svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · EXPORTERS HOLD</div>
+        <div class="annotation-card-zh">出口订单<span class="annotation-card-en">chūkǒu dìngdān · export orders</span></div>
+        <div class="annotation-card-body">Down 3.5 pts in the EPMI but still above 50.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · DECEMBER CEWC</div>
+        <div class="annotation-card-zh">中央经济工作会议<span class="annotation-card-en">Zhōngyāng Jīngjì Gōngzuò Huìyì · CEWC</span></div>
+        <div class="annotation-card-body">Sets the 2027 deficit and special-bond framework.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · ENERGY COSTS</div>
+        <div class="annotation-card-zh">荣枯线<span class="annotation-card-en">róngkū xiàn · 50-point line</span></div>
+        <div class="annotation-card-body">A 48.7 print would mean a deeper upstream squeeze.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #194 · NOVEMBER 29, 2026 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.65/$ (NOV 27, 2026)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
