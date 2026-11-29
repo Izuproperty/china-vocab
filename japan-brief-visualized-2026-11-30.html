@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #184 · Monday, November 30, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #184 · November 30, 2026</div>
+    <div class="masthead-sub">Sakana Trains Sawara · TEPCO's ¥10.2tn AI Power Plan · MoF Leans Toward Shorter Bonds</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · SAKANA</div>
+      <div class="card-num">Early 2027</div>
+      <div class="card-label">Small Sawara model for on-premises security use</div>
+      <div class="card-delta delta-amber">No parameter count or budget given</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-robotics">INDUSTRIAL · TEPCO</div>
+      <div class="card-num">¥10.2<span class="card-num-unit">tn</span></div>
+      <div class="card-label">Grid and nuclear investment through FY2035</div>
+      <div class="card-delta delta-amber">Outside capital, no partner named</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · JGB</div>
+      <div class="card-num">~¥40<span class="card-num-unit">tn</span></div>
+      <div class="card-label">FY2027 new-issuance benchmark</div>
+      <div class="card-delta delta-red">About ¥10tn above FY2026</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Sakana AI Starts Training Its Own Foundation Model This Month and Says Security Customers Come Before Factories</div>
+    <div class="story-insight"><p>サカナAI (Sakana Ē-Ai, Sakana AI) CEO David Ha told TechCrunch in an interview published on November 28 that work on Sawara, the company's first model trained from random weights, begins this month. A smaller model is due in early 2027 and a larger one later, with no date. When Sakana announced Sawara on October 26 (Issue #150), it pitched the model at manufacturing and physical AI. Ha now says manufacturing is the long-term goal and that Japan's near-term demand is for security work. Sakana signed a research contract in July with 防衛省 (Bōei-shō, Ministry of Defense) to study how AI can analyze and combine information from several sources, and it works with 総務省 (Sōmushō, Ministry of Internal Affairs and Communications) on detecting 偽情報 (nisejōhō, disinformation). The small model is designed for オンプレミス (onpuremisu, on-premises) deployment, which government buyers want along with training data they can audit.</p>
+      <br>
+      <p>Ha said 事前学習 (jizen gakushū, pre-training) is the last piece Sakana needs to become a フルスタック (furu sutakku, full-stack) company. Today it sells Fugu, a system that routes tasks across other labs' models, including US ones, and Namazu, which fine-tunes open-weight models from Meta and DeepSeek. A ministry handling classified data has trouble buying a Japanese layer built on a Chinese base model, so owning the weights removes the main objection to Sakana in 安全保障 (anzen hoshō, national security) procurement. Ha gave no parameter count, compute source or training budget.</p>
+      <br>
+      <p>Ha also said Sakana has no near-term plan to list, though he expects an eventual IPO in Japan. Jiji reported on November 10 that Sakana was preparing an autumn 2027 IPO and weighing Tokyo and US listings (Issue #166). Without a listing, Sakana has to fund pre-training from private rounds, and the roughly ¥66 billion it has raised is small against the cost of training a large model. The Defense AI Vision published November 27 tells the ministry to avoid excessive reliance on any single technology or vendor (Issue #182), which gives a domestic supplier a written basis to win part of the work. Sakana competes for the same sovereign budget with Noetra, whose cost estimate is seen rising to ¥1.8 trillion (Issue #176). Listed exposure runs through investor Mitsubishi Electric and distribution partners Sumitomo Corporation and SCSK (Issue #104).</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Sawara moves Sakana from reselling other labs' models toward owning its own weights, and the first version targets on-premises security and defense buyers. Ha's comments push back the IPO timing reported in November, so training must be paid for privately, and Sakana still faces Noetra for the same government money.</div>
+    <div class="chart-box">
+      <div class="chart-title">Sakana AI: from orchestration to its own weights</div>
+<svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg">
+<line x1="40" y1="130" x2="820" y2="130" stroke="#c7cbe0" stroke-width="3"/>
+<circle cx="60" cy="130" r="7" fill="#818cf8"/>
+<text x="60" y="160" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">Jun 2026</text>
+<text x="60" y="177" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">Fugu launches</text>
+<circle cx="200" cy="130" r="7" fill="#818cf8"/>
+<text x="200" y="160" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">Jul 2026</text>
+<text x="200" y="177" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">MoD research contract</text>
+<circle cx="340" cy="130" r="7" fill="#818cf8"/>
+<text x="340" y="160" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">Oct 26</text>
+<text x="340" y="177" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">Sawara announced (#150)</text>
+<circle cx="480" cy="130" r="7" fill="#b45309"/>
+<text x="480" y="160" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">Nov 10</text>
+<text x="480" y="177" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">IPO prep report (#166)</text>
+<circle cx="620" cy="130" r="10" fill="#3730a3"/>
+<text x="620" y="160" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Nov 2026</text>
+<text x="620" y="177" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">Training starts</text>
+<circle cx="760" cy="130" r="8" fill="#166534"/>
+<text x="760" y="160" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">Early 2027</text>
+<text x="760" y="177" font-size="10" font-weight="400" fill="#3a4a6a" text-anchor="middle">Small on-prem model</text>
+<text x="820" y="110" font-size="10" font-weight="600" fill="#5a6a8a" text-anchor="end">Larger model: no date</text>
+<rect x="60" y="22" width="240" height="56" rx="6" fill="#eef0f5" stroke="#5a6a8a" stroke-width="1.5"/>
+<text x="180" y="46" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">Fugu</text>
+<text x="180" y="64" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">routes tasks across other labs' models</text>
+<rect x="330" y="22" width="240" height="56" rx="6" fill="#eef0f5" stroke="#5a6a8a" stroke-width="1.5"/>
+<text x="450" y="46" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">Namazu</text>
+<text x="450" y="64" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">fine-tunes Meta / DeepSeek open weights</text>
+<rect x="600" y="22" width="240" height="56" rx="6" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.5"/>
+<text x="720" y="46" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">Sawara</text>
+<text x="720" y="64" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">own weights, pre-trained from scratch</text>
+<text x="430" y="230" font-size="11" font-weight="600" fill="#3730a3" text-anchor="middle">Stack today → full stack: Ha says pre-training is the last missing layer</text>
+</svg>
+      <div class="chart-note">Source: TechCrunch (Nov 28, 2026); Issues #150, #166.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">事前学習<span class="annotation-card-en">pre-training</span></div>
+        <div class="annotation-card-body">Own weights for sovereign buyers.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">小型モデル<span class="annotation-card-en">small model</span></div>
+        <div class="annotation-card-body">Early 2027 on-prem release.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">資金調達<span class="annotation-card-en">funding</span></div>
+        <div class="annotation-card-body">No near-term IPO to pay for training.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · INDUSTRIAL</div>
+    <div class="story-headline">TEPCO Plans ¥10.2 Trillion for Grids and Nuclear Through FY2035 to Draw US Cloud Data Centers, With Outside Capital</div>
+    <div class="story-insight"><p>東京電力ホールディングス (Tōkyō Denryoku Hōrudingusu, TEPCO Holdings) plans to invest about ¥10.2 trillion over nine years through FY2035 in 送電網 (sōdenmō, transmission grids) and nuclear plants that serve AI infrastructure, Nikkei reported in its November 27 morning edition. The goal is to attract data centers from US cloud companies, sell more electricity, and use the profit to pay for the 廃炉 (hairo, decommissioning) of 福島第一原子力発電所 (Fukushima Daiichi Genshiryoku Hatsudensho, Fukushima Daiichi nuclear plant). Nikkei said TEPCO intends to take investment from other companies and use 外部資本 (gaibu shihon, outside capital). TEPCO said it has nothing to announce on reports of a capital tie-up. The shares rose for a second day to ¥436.4 at midday on November 27, up ¥14.2 or about 3.4%.</p>
+      <br>
+      <p>The plan averages a little over ¥1.1 trillion a year. Data centers in Japan cluster in Inzai in Chiba and in Tama in western Tokyo, both inside TEPCO's service area, where grid capacity is tight and new connections can take years. Power and a grid connection now decide where an AI data center goes, so the utility that can offer both first wins the tenant. TEPCO's nuclear assets sit at 柏崎刈羽原子力発電所 (Kashiwazaki-Kariwa Genshiryoku Hatsudensho, Kashiwazaki-Kariwa nuclear plant) in Niigata, the world's largest by capacity. JERA, TEPCO's 50-50 venture with Chubu Electric, is already pairing a 400 MW AI data center with its Chiba gas plant (Issue #126) and is weighing an IPO to fund AI-driven demand (Issue #178).</p>
+      <br>
+      <p>The state controls TEPCO through the Nuclear Damage Compensation and Decommissioning Facilitation Corporation, and Fukushima costs absorb much of its cash, so the company cannot fund ¥10 trillion alone. Outside money will likely come as stakes in grid or generation projects, or as new shares that dilute current holders; Nikkei named no partner and no split between grid and nuclear spending. Cable and grid suppliers moved on the same Friday: Furukawa Electric rose 9.8%, Sumitomo Electric 6.6% and Fujikura 5.9%, and Chubu Electric gained 3.6% on the TEPCO report. Tokyo-area grid spending at this scale means multi-year orders for transformers and high-voltage cable, while TEPCO's own returns depend on the pace of nuclear restarts and on signed data-center tenants.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> TEPCO wants to sell power to US hyperscalers in the Tokyo area, where grid capacity is the bottleneck, and to use the earnings for Fukushima. The plan relies on outside capital that has not been named, so dilution and project-level terms matter for TEPCO shareholders; cable and grid-equipment makers have the clearer order upside.</div>
+    <div class="chart-box">
+      <div class="chart-title">Grid and utility stocks on Nov 27, the day the TEPCO plan was reported</div>
+<svg viewBox="0 0 860 270" xmlns="http://www.w3.org/2000/svg">
+<line x1="220" y1="20" x2="220" y2="200" stroke="#e8eaf2"/>
+<text x="220" y="216" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">0%</text>
+<line x1="330" y1="20" x2="330" y2="200" stroke="#e8eaf2"/>
+<text x="330" y="216" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">2%</text>
+<line x1="440" y1="20" x2="440" y2="200" stroke="#e8eaf2"/>
+<text x="440" y="216" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">4%</text>
+<line x1="550" y1="20" x2="550" y2="200" stroke="#e8eaf2"/>
+<text x="550" y="216" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">6%</text>
+<line x1="660" y1="20" x2="660" y2="200" stroke="#e8eaf2"/>
+<text x="660" y="216" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">8%</text>
+<line x1="770" y1="20" x2="770" y2="200" stroke="#e8eaf2"/>
+<text x="770" y="216" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">10%</text>
+<text x="210" y="45" font-size="11" font-weight="600" fill="#1a1a2e" text-anchor="end">Furukawa Electric</text>
+<rect x="220" y="30" width="538.4" height="20" rx="2" fill="#0e7490"/>
+<text x="764.4499999999999" y="45" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="start">+9.8%</text>
+<text x="210" y="79" font-size="11" font-weight="600" fill="#1a1a2e" text-anchor="end">Sumitomo Electric</text>
+<rect x="220" y="64" width="361.9" height="20" rx="2" fill="#0e7490"/>
+<text x="587.9" y="79" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="start">+6.6%</text>
+<text x="210" y="113" font-size="11" font-weight="600" fill="#1a1a2e" text-anchor="end">Fujikura</text>
+<rect x="220" y="98" width="324.5" height="20" rx="2" fill="#0e7490"/>
+<text x="550.5" y="113" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="start">+5.9%</text>
+<text x="210" y="147" font-size="11" font-weight="600" fill="#1a1a2e" text-anchor="end">Chubu Electric</text>
+<rect x="220" y="132" width="195.2" height="20" rx="2" fill="#0e7490"/>
+<text x="421.25" y="147" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="start">+3.5%</text>
+<text x="210" y="181" font-size="11" font-weight="600" fill="#1a1a2e" text-anchor="end">TEPCO (midday)</text>
+<rect x="220" y="166" width="187.0" height="20" rx="2" fill="#3730a3"/>
+<text x="413.0" y="181" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="start">+3.4%</text>
+<text x="430" y="250" font-size="11" font-weight="600" fill="#3730a3" text-anchor="middle">TEPCO plan: ¥10.2tn over 9 years through FY2035 ≈ ¥1.13tn a year · JERA plan: ¥5tn to 2035</text>
+</svg>
+      <div class="chart-note">Source: Nikkei via Fisco (Nov 27, 2026); kabu-news-lab / Minkabu closing data (Nov 27, 2026). TEPCO figure is the 12:18 JST price.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">送電網<span class="annotation-card-en">grid</span></div>
+        <div class="annotation-card-body">Multi-year cable and transformer orders.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">外部資本<span class="annotation-card-en">outside capital</span></div>
+        <div class="annotation-card-body">Partner names and deal terms.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">希薄化<span class="annotation-card-en">dilution</span></div>
+        <div class="annotation-card-body">New shares would dilute holders.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">The Finance Ministry Tells Primary Dealers Super-Long Demand Has Improved and Steers Any Extra Borrowing Toward Shorter Bonds</div>
+    <div class="story-insight"><p>Senior 財務省 (Zaimushō, Ministry of Finance) officials told a meeting of 国債市場特別参加者 (kokusai shijō tokubetsu sankasha, primary dealers) on November 26 that the 需給 (jukyū, supply-demand balance) for 超長期債 (chō-chōki-sai, super-long bonds) has shown signs of improvement and that demand for shorter maturities should stay strong. In drafting the FY2027 issuance plan they will weigh size, liquidity and funding cost, and if routine issuance has to rise, 短期債 (tanki-sai, shorter-dated bonds) are the preferred place to add it. The officials gave no figures. The ministry met investors on November 27, and the plan is set with the budget in December. The upbeat view on super-longs comes after two soft sales: a 20-year auction with a tail of about 2.6 basis points on November 18 and a 40-year sale with a 2.63 bid-to-cover on November 25 (Issue #180).</p>
+      <br>
+      <p>The size of new borrowing is the larger question. Prime Minister Takaichi told the Yomiuri in August that new issuance had been held to around ¥40 trillion and that the government would make similar efforts; Finance Minister Satsuki Katayama called that a common-sense benchmark in September. MUFG says ¥40 trillion is about ¥10 trillion above FY2026. Kinyu Facsimile News reported on November 10 that the government is considering つなぎ国債 (tsunagi kokusai, bridge bonds) of ¥3-5 trillion a year from FY2027, backed by unrealized gains on the BOJ's ETF holdings. MUFG says dealers expect total issuance including bridge bonds to rise by somewhere between the low ¥10 trillions and about ¥20 trillion. For comparison, the FY2026 plan cut 20-, 30- and 40-year sales by ¥7.2 trillion to ¥17.4 trillion, the lowest since 2009, within ¥168.5 trillion of auctions.</p>
+      <br>
+      <p>Adding supply at the short end keeps pressure off 30- and 40-year yields, where life insurers have stepped back, and suits banks, which buy short and medium bonds to park deposits. It also shortens the average maturity of the debt while the BOJ is raising rates, so interest costs rise faster with each hike; swaps price roughly a 70% chance of a move to 1.50% on December 17-18. The new 10-year JGB yielded 2.640% on November 27. The 10-year auction on December 3 and the 30-year on December 8 will show whether dealers believe the ministry's read on long-end demand.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The ministry is preparing the market for more borrowing in FY2027 and wants it concentrated in shorter maturities, which shields super-long yields but raises sensitivity to BOJ hikes. The December plan, the size of any bridge bonds and the December 3 and 8 auctions are the next checks.</div>
+    <div class="chart-box">
+      <div class="chart-title">JGB borrowing: the FY2027 benchmark against FY2026</div>
+<svg viewBox="0 0 860 280" xmlns="http://www.w3.org/2000/svg">
+<line x1="280" y1="20" x2="280" y2="200" stroke="#e8eaf2"/>
+<text x="280" y="216" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">¥0tn</text>
+<line x1="400" y1="20" x2="400" y2="200" stroke="#e8eaf2"/>
+<text x="400" y="216" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">¥10tn</text>
+<line x1="520" y1="20" x2="520" y2="200" stroke="#e8eaf2"/>
+<text x="520" y="216" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">¥20tn</text>
+<line x1="640" y1="20" x2="640" y2="200" stroke="#e8eaf2"/>
+<text x="640" y="216" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">¥30tn</text>
+<line x1="760" y1="20" x2="760" y2="200" stroke="#e8eaf2"/>
+<text x="760" y="216" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">¥40tn</text>
+<text x="270" y="43" font-size="11" font-weight="600" fill="#1a1a2e" text-anchor="end">FY2026 new issuance (approx.)</text>
+<rect x="280" y="28" width="360.0" height="20" rx="2" fill="#c7cbe0"/>
+<text x="646" y="43" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="start">~¥30tn</text>
+<text x="270" y="77" font-size="11" font-weight="600" fill="#1a1a2e" text-anchor="end">FY2027 benchmark (Takaichi)</text>
+<rect x="280" y="62" width="480.0" height="20" rx="2" fill="#b45309"/>
+<text x="766" y="77" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="start">~¥40tn</text>
+<text x="270" y="111" font-size="11" font-weight="600" fill="#1a1a2e" text-anchor="end">Bridge bonds under study</text>
+<rect x="280" y="96" width="36" height="20" rx="2" fill="#f59e0b"/>
+<rect x="316" y="96" width="24" height="20" rx="2" fill="#f59e0b" opacity="0.45"/>
+<text x="346" y="111" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="start">¥3-5tn/yr</text>
+<text x="270" y="145" font-size="11" font-weight="600" fill="#1a1a2e" text-anchor="end">FY2026 super-long, prior plan</text>
+<rect x="280" y="130" width="295.2" height="20" rx="2" fill="#c7cbe0"/>
+<text x="581.2" y="145" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="start">¥24.6tn</text>
+<text x="270" y="179" font-size="11" font-weight="600" fill="#1a1a2e" text-anchor="end">FY2026 super-long, after cut</text>
+<rect x="280" y="164" width="208.8" height="20" rx="2" fill="#b45309"/>
+<text x="494.79999999999995" y="179" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="start">¥17.4tn</text>
+<text x="430" y="250" font-size="11" font-weight="600" fill="#b45309" text-anchor="middle">MoF to dealers (Nov 26): super-long demand improving; extra routine issuance would favor shorter bonds</text>
+<text x="430" y="268" font-size="10" font-weight="400" fill="#5a6a8a" text-anchor="middle">10-year auction Dec 3 · 30-year Dec 8 · BOJ Dec 17-18</text>
+</svg>
+      <div class="chart-note">Source: MUFG Research (Nov 24, 2026); Reuters via FXBrokerTrust (Nov 26, 2026); MoF FY2026 plan (Dec 2025). FY2026 new issuance approximated from MUFG's "about ¥10tn above" comparison.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">超長期債<span class="annotation-card-en">super-long</span></div>
+        <div class="annotation-card-body">MoF sees demand improving.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">国債発行計画<span class="annotation-card-en">issuance plan</span></div>
+        <div class="annotation-card-body">Set with the December budget.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">金利上昇<span class="annotation-card-en">rising rates</span></div>
+        <div class="annotation-card-body">Shorter debt reprices faster.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #184 · NOVEMBER 30, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
