@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #197 · December 2, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #197 · December 2, 2026</div>
+    <div class="masthead-sub">Huawei Cloud Takes Ascend 950 Overseas · NDRC Outbound Rules in Force · Developer Stocks Jump as Sales Fall</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · CHIPS</div>
+      <div class="card-num">+20<span class="card-num-unit">%</span></div>
+      <div class="card-label">Token throughput gain Huawei claims for its Ascend 950 cluster service, live for overseas customers since Nov 30</div>
+      <div class="card-delta delta-amber">No regions, prices or customers named</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · CAPITAL</div>
+      <div class="card-num">10<span class="card-num-unit">working days</span></div>
+      <div class="card-label">Advance notice NDRC Order No. 49 now requires for any offshore reinvestment, with the $300M threshold removed, from Dec 1</div>
+      <div class="card-delta delta-red">US advisory flags six decrees</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE · PROPERTY</div>
+      <div class="card-num">−11.9<span class="card-num-unit">%</span></div>
+      <div class="card-label">50-city new-home sales in November, year on year (CRIC), as Sunac rose 15.6% and Vanke 12.5% in Hong Kong on Dec 1</div>
+      <div class="card-delta delta-red">Tier-1 the only tier up</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH · CHIPS / CLOUD COMPUTE</div>
+    <div class="story-headline">Huawei Cloud Rents Ascend 950 Clusters to Overseas Customers While Eric Xu Says Chip Supply Still Trails Demand at Home</div>
+    <div class="story-insight">
+      <p>Huawei Cloud (华为云) opened its Ascend (昇腾) 950 cluster service to overseas customers on Nov 30, two months after the domestic launch and on CEO Zhou Yuefeng's (周跃峰) September schedule. It runs on the Lingqu (灵衢) interconnect; Huawei claims 40-day stable training runs, 10-minute fault recovery and 20% higher token throughput.</p>
+      <br>
+      <p>The 950PR inference chip ships in volumes Wallstreetcn calls "not yet significant," and the 950DT training chip reaches scale only at end-2026 or early 2027. Eric Xu (徐直军) says domestic supply falls far short of demand and expects global balance around 2029.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Renting compute lets Huawei serve foreign customers without exporting scarce chips. US guidance from May 2025 says using Ascend anywhere may breach US export controls, so early buyers are likely Chinese firms abroad and governments close to Beijing, and capacity will stay small through 2027.</div>
+    <div class="chart-box">
+      <div class="chart-title">Scale Gap: Estimated 2027 AI Chip Shipments and 2026 AI PCB Demand</div>
+      <svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="22" font-size="11" font-weight="700" fill="#5a6a8a">2027 AI chip shipments, est. (million units)</text>
+<line x1="220" y1="32" x2="220" y2="124" stroke="#c8beb2"/>
+<text x="20" y="57" font-size="12" fill="#1a1a2e" font-weight="700">Huawei-related</text>
+<rect x="220" y="40" width="120" height="24" fill="#c0392b"/><text x="348" y="57" font-size="12" font-weight="700" fill="#c0392b">~2M</text>
+<text x="20" y="101" font-size="12" fill="#1a1a2e">Nvidia</text>
+<rect x="220" y="84" width="420" height="24" fill="#1a1a2e"/><rect x="640" y="84" width="60" height="24" fill="#1a1a2e" opacity="0.35"/><text x="708" y="101" font-size="12" font-weight="700" fill="#1a1a2e">7–8M</text>
+<text x="20" y="160" font-size="11" font-weight="700" fill="#5a6a8a">2026 AI PCB demand, est. (¥ billion)</text>
+<line x1="220" y1="170" x2="220" y2="262" stroke="#c8beb2"/>
+<text x="20" y="195" font-size="12" fill="#1a1a2e" font-weight="700">Domestic AI platforms</text>
+<rect x="220" y="178" width="48" height="24" fill="#c0392b"/><text x="276" y="195" font-size="12" font-weight="700" fill="#c0392b">&lt;¥10B ($1.5B)</text>
+<text x="20" y="239" font-size="12" fill="#1a1a2e">Overseas AI platforms</text>
+<rect x="220" y="222" width="480" height="24" fill="#1a1a2e"/><text x="708" y="239" font-size="12" font-weight="700" fill="#1a1a2e">~¥100B ($15B)</text>
+<text x="20" y="288" font-size="10" fill="#9a8a7a">Source: analyst estimates cited by Wallstreetcn via Longbridge (Dec 1, 2026). Not Huawei figures. USD at ¥6.65/$ (Dec 1, 2026).</text>
+      </svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · ON SCHEDULE</div>
+        <div class="annotation-card-zh">华为云<span class="annotation-card-en">Huáwéi Yún · Huawei Cloud</span></div>
+        <div class="annotation-card-body">Overseas launch landed on the date set in September.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · FIRST CUSTOMER</div>
+        <div class="annotation-card-zh">算力<span class="annotation-card-en">suànlì · computing power</span></div>
+        <div class="annotation-card-body">Named regions, pricing and a non-Chinese buyer.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · US EXPOSURE</div>
+        <div class="annotation-card-zh">昇腾<span class="annotation-card-en">Shēngténg · Ascend</span></div>
+        <div class="annotation-card-body">US guidance warns Ascend use anywhere may breach export controls.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 2 · AI &amp; TECH · CROSS-BORDER CAPITAL</div>
+    <div class="story-headline">NDRC's New Outbound Investment Rules Take Effect a Day After Washington Warns US Firms About Six Chinese Decrees</div>
+    <div class="story-insight">
+      <p>NDRC (国家发展和改革委员会) Order No. 49, the new Outbound Investment Measures (境外投资管理办法), took effect Dec 1. It covers individuals, universities and research institutes, counts data, algorithms and datasets as investment, and requires 10 working days' notice for any offshore reinvestment, including round-trip investment (返程投资), with no size threshold.</p>
+      <br>
+      <p>On Nov 30, the US State Department, DHS and USTR warned that six State Council decrees, including the outbound-investment provisions, expose US firms and staff to asset seizures, prosecution and exit bans (出境限制).</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Moving model weights or training data to an offshore entity now counts as outbound investment, which makes the Manus unwinding a written procedure. Dollar funds using VIE and red-chip structures face a 10-working-day notice on every reinvestment into China.</div>
+    <div class="chart-box">
+      <div class="chart-title">Order No. 49 Clocks (working days)</div>
+      <svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg">
+<rect x="250" y="8" width="14" height="10" fill="#c0392b"/><text x="270" y="17" font-size="11" fill="#1a1a2e">New rule</text>
+<rect x="350" y="8" width="14" height="10" fill="#9a8a7a"/><text x="370" y="17" font-size="11" fill="#1a1a2e">2017 rule</text>
+<rect x="450" y="8" width="14" height="10" fill="#c0392b" opacity="0.35"/><text x="470" y="17" font-size="11" fill="#1a1a2e">Possible extension</text>
+<line x1="250" y1="28" x2="250" y2="250" stroke="#c8beb2"/>
+<text x="20" y="50" font-size="12" fill="#1a1a2e">Offshore reinvestment notice</text>
+<rect x="250" y="36" width="160" height="20" fill="#c0392b"/><text x="418" y="51" font-size="12" font-weight="700" fill="#c0392b">10 · any size (was $300M+)</text>
+<text x="20" y="92" font-size="12" fill="#1a1a2e">Pre-signing report ($100M+)</text>
+<rect x="250" y="78" width="160" height="20" fill="#c0392b"/><text x="418" y="93" font-size="12" font-weight="700" fill="#c0392b">10 before agreements</text>
+<text x="20" y="136" font-size="12" fill="#1a1a2e">Completion / exit report</text>
+<rect x="250" y="118" width="320" height="12" fill="#9a8a7a"/><text x="578" y="128" font-size="11" fill="#9a8a7a">20</text>
+<rect x="250" y="132" width="160" height="12" fill="#c0392b"/><text x="418" y="142" font-size="12" font-weight="700" fill="#c0392b">10</text>
+<text x="20" y="180" font-size="12" fill="#1a1a2e">Filing review (non-sensitive)</text>
+<rect x="250" y="166" width="112" height="20" fill="#c0392b"/><rect x="362" y="166" width="112" height="20" fill="#c0392b" opacity="0.35"/><text x="482" y="181" font-size="12" font-weight="700" fill="#c0392b">7 (+7)</text>
+<text x="20" y="224" font-size="12" fill="#1a1a2e">Approval (sensitive)</text>
+<rect x="250" y="210" width="320" height="20" fill="#c0392b"/><rect x="570" y="210" width="160" height="20" fill="#c0392b" opacity="0.35"/><text x="738" y="225" font-size="12" font-weight="700" fill="#c0392b">20 (+10)</text>
+<text x="20" y="272" font-size="11" fill="#5a6a8a">Penalties: 0.1–0.5% fines, rising to 0.5–1.0% plus forced divestiture; individuals ¥20,000–50,000 ($3,000–7,500) and 1–3 year bans.</text>
+<text x="20" y="292" font-size="10" fill="#9a8a7a">Source: NDRC Order No. 49 (effective Dec 1, 2026) via CASRAI summary. External assessments of 30–90 working days excluded. USD at ¥6.65/$ (Dec 1, 2026).</text>
+      </svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · RULES WRITTEN DOWN</div>
+        <div class="annotation-card-zh">境外投资<span class="annotation-card-en">jìngwài tóuzī · outbound investment</span></div>
+        <div class="annotation-card-body">Clear clocks replace case-by-case pressure such as the Manus order.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · FIRST PENALTY</div>
+        <div class="annotation-card-zh">技术外流<span class="annotation-card-en">jìshù wàiliú · technology outflow</span></div>
+        <div class="annotation-card-body">First published case and how Moonshot and StepFun IPOs handle offshore entities.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · DEAL FRICTION</div>
+        <div class="annotation-card-zh">返程投资<span class="annotation-card-en">fǎnchéng tóuzī · round-trip investment</span></div>
+        <div class="annotation-card-body">Every offshore-holdco injection into China now needs advance notice.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 3 · FINANCE · PROPERTY</div>
+    <div class="story-headline">Developer Stocks Jump as the Top-100 Sales Decline Narrows, but 50-City New-Home Sales Fall 11.9% in November</div>
+    <div class="story-insight">
+      <p>China Index Academy (中指研究院) put top-100 developer (百强房企) sales at ¥2.77 trillion ($417 billion) for January to November, with the decline 0.4 points narrower than through October. Poly led at ¥212.2 billion ($31.9 billion). On Dec 1, Sunac rose 15.6% and Vanke (万科) 12.5% in Hong Kong while the Hang Seng fell 0.4%.</p>
+      <br>
+      <p>CRIC (克而瑞) data shows 50-city new-home sales down 11.9% year on year and 15.8% month on month in November. Only tier-1 cities grew. CRIC says bottoming (筑底) is not complete.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Equity moves of 12% to 16% on a 0.4-point improvement point to policy-headline trading. Support has gone to developer funding through the ¥8.4 trillion ($1.26 trillion) white list, while tier-2 and lower-tier volumes keep falling. The CEWC and mid-December price data are the next tests.</div>
+    <div class="chart-box">
+      <div class="chart-title">50-City New-Home Sales by Tier, November 2026 (% year on year)</div>
+      <svg viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg">
+<line x1="460" y1="24" x2="460" y2="236" stroke="#1a1a2e"/>
+<text x="460" y="252" font-size="10" fill="#9a8a7a" text-anchor="middle">0%</text>
+<text x="340" y="252" font-size="10" fill="#9a8a7a" text-anchor="middle">−10%</text>
+<text x="220" y="252" font-size="10" fill="#9a8a7a" text-anchor="middle">−20%</text>
+<text x="580" y="252" font-size="10" fill="#9a8a7a" text-anchor="middle">+10%</text>
+<line x1="340" y1="24" x2="340" y2="236" stroke="#e0d8d0" stroke-dasharray="3 3"/>
+<line x1="220" y1="24" x2="220" y2="236" stroke="#e0d8d0" stroke-dasharray="3 3"/>
+<line x1="580" y1="24" x2="580" y2="236" stroke="#e0d8d0" stroke-dasharray="3 3"/>
+<text x="20" y="48" font-size="12" fill="#1a1a2e">Tier-1 (4 cities)</text><rect x="460" y="32" width="50" height="22" fill="#166534"/><text x="518" y="48" font-size="12" font-weight="700" fill="#166534">+4.2%</text>
+<text x="20" y="90" font-size="12" fill="#1a1a2e">Tier-2 (23 cities)</text><rect x="294" y="74" width="166" height="22" fill="#c0392b"/><text x="286" y="90" font-size="12" font-weight="700" fill="#c0392b" text-anchor="end">−13.8%</text>
+<text x="20" y="132" font-size="12" fill="#1a1a2e">Tier-3/4 (23 cities)</text><rect x="263" y="116" width="197" height="22" fill="#c0392b"/><text x="255" y="132" font-size="12" font-weight="700" fill="#c0392b" text-anchor="end">−16.4%</text>
+<text x="20" y="174" font-size="12" fill="#1a1a2e" font-weight="700">All 50 cities, Nov</text><rect x="317" y="158" width="143" height="22" fill="#1a1a2e"/><text x="309" y="174" font-size="12" font-weight="700" fill="#1a1a2e" text-anchor="end">−11.9%</text>
+<text x="20" y="216" font-size="12" fill="#1a1a2e">All 50 cities, Jan–Nov</text><rect x="335" y="200" width="125" height="22" fill="#9a8a7a"/><text x="327" y="216" font-size="12" font-weight="700" fill="#9a8a7a" text-anchor="end">−10.4%</text>
+<text x="20" y="272" font-size="10" fill="#9a8a7a">Source: CRIC via NBD (Dec 1, 2026). November volume ~9.94M sq m, −15.8% month on month. Top-100 sales: China Index Academy (Nov 30, 2026).</text>
+      </svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · TIER-1 HOLDS</div>
+        <div class="annotation-card-zh">百强房企<span class="annotation-card-en">bǎiqiáng fángqǐ · top-100 developers</span></div>
+        <div class="annotation-card-body">Decline narrowing; tier-1 volumes up 4.2% y/y.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · YEAR-END UPTICK</div>
+        <div class="annotation-card-zh">翘尾<span class="annotation-card-en">qiàowěi · year-end uptick</span></div>
+        <div class="annotation-card-body">December sales, CEWC housing language and 70-city prices.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · NO FLOOR YET</div>
+        <div class="annotation-card-zh">筑底<span class="annotation-card-en">zhùdǐ · bottoming out</span></div>
+        <div class="annotation-card-body">Tier-2 and lower-tier sales down 14–16% y/y.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #197 · DECEMBER 2, 2026 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.65/$ (DEC 1, 2026)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
