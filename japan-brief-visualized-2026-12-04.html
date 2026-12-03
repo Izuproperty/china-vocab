@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #188 · Friday, December 4, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head><body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #188 · December 4, 2026</div>
+    <div class="masthead-sub">OpenAI's Round Stalls · Rapidus Splits Its 2nm Launch · Bessent and Katayama Talk Yen</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · SOFTBANK</div>
+      <div class="card-num">$20<span class="card-num-unit">bn</span></div>
+      <div class="card-label">OpenAI round ceiling at $1.25tn; about $15bn committed by Nov 12</div>
+      <div class="card-delta delta-red">Cut from $30bn in Sept</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMIS · RAPIDUS</div>
+      <div class="card-num">FY2028<span class="card-num-unit">+</span></div>
+      <div class="card-label">AI data center 2nm chips, moved from 2H FY2027</div>
+      <div class="card-delta delta-amber">Standard chips stay FY2027</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · YEN</div>
+      <div class="card-num">160.60<span class="card-num-unit"></span></div>
+      <div class="card-label">USD/JPY in early NY trading after the Dec 3 call</div>
+      <div class="card-delta delta-amber">No intervention in US readout</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">OpenAI's $20 Billion Round Stalls and SB Energy Weighs High-Teen Debt for an OpenAI Chip Site, Raising the Cost of SoftBank Group's Bet</div>
+    <div class="story-insight"><p>The Financial Times reported on December 1 that OpenAI is struggling to close a funding round of up to $20 billion at a $1.25 trillion valuation. Reuters said it could not verify the report. OpenAI first sought $30 billion at $1.4 trillion or more in September and cut both after demand came in weaker than expected, and CNBC reported on November 12 that commitments had reached about $15 billion. ソフトバンクグループ (Sofutobanku Gurūpu, SoftBank Group) (TSE: 9984) is expected to take part alongside MGX, Coatue, Founders Fund, Sequoia and Andreessen Horowitz. The FT said some investors question OpenAI's annualized revenue figures and its non-binding spending commitments, and that Anthropic's November 18 listing, priced below early expectations, has made private valuations harder to defend.</p>
+      <br>
+      <p>The same day, The Information reported that OpenAI is in talks to install about 300 megawatts of its Jalapeño 推論チップ (suiron chippu, inference chips), co-designed with Broadcom, at a data center it would lease from SB Energy, SoftBank's US power and data center developer. The site is part of SB Energy's 1.2-gigawatt campus in Milam County, Texas, which OpenAI agreed to lease under Stargate in January, when OpenAI and SoftBank each put $500 million into SB Energy. SB Energy is discussing a multibillion-dollar loan for the project, and lenders have floated interest rates in the high teens. No rate is set, Broadcom is weighing some credit support, and none of the companies commented.</p>
+      <br>
+      <p>SoftBank Group completed a $30 billion follow-on investment in OpenAI in three $10 billion installments in April, July and October, taking its total to about $64.6 billion for roughly 13% of the company. Much of that money was borrowed: a $25 billion margin loan secured on Arm shares and a $10 billion loan with OpenAI preferred shares as 担保 (tanpo, collateral). If the round closes short of $20 billion or slips into next year, lenders lose a fresh price for that collateral at the valuation SoftBank has been carrying. High-teen pricing on SB Energy's debt shows what lenders charge to finance a data center tied to one tenant whose own fundraising has stalled, and SB Energy plans about 8.8 gigawatts of US capacity. The shares are already about 60% below their June level (Issue #174). The next markers are whether OpenAI closes the round by year-end and where SB Energy's loan finally prices.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> SoftBank Group financed most of its roughly 13% OpenAI stake with loans secured on Arm and OpenAI shares. A stalled round at $1.25 trillion weakens the mark on that collateral, and high-teen rates on SB Energy's loan raise the cost of building for OpenAI. Watch whether the round closes by year-end and the final rate on SB Energy's debt.</div>
+    <div class="chart-box">
+      <div class="chart-title">OpenAI valuation path and the round SoftBank Group is expected to join ($bn)</div>
+<svg viewBox="0 0 860 276" xmlns="http://www.w3.org/2000/svg">
+<line x1="330.0" y1="14" x2="330.0" y2="230" stroke="#e8eaf2" stroke-width="1"/>
+<text x="330.0" y="244" font-size="9" fill="#5a6a8a" text-anchor="middle">$0bn</text>
+<line x1="442.5" y1="14" x2="442.5" y2="230" stroke="#e8eaf2" stroke-width="1"/>
+<text x="442.5" y="244" font-size="9" fill="#5a6a8a" text-anchor="middle">$400bn</text>
+<line x1="555.0" y1="14" x2="555.0" y2="230" stroke="#e8eaf2" stroke-width="1"/>
+<text x="555.0" y="244" font-size="9" fill="#5a6a8a" text-anchor="middle">$800bn</text>
+<line x1="667.5" y1="14" x2="667.5" y2="230" stroke="#e8eaf2" stroke-width="1"/>
+<text x="667.5" y="244" font-size="9" fill="#5a6a8a" text-anchor="middle">$1,200bn</text>
+<line x1="780.0" y1="14" x2="780.0" y2="230" stroke="#e8eaf2" stroke-width="1"/>
+<text x="780.0" y="244" font-size="9" fill="#5a6a8a" text-anchor="middle">$1,600bn</text>
+<text x="310" y="37" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Mar 2025 round (SoftBank-led)</text>
+<rect x="330" y="20" width="84.4" height="24" rx="3" fill="#818cf8" opacity="0.85"/>
+<text x="420.4" y="37" font-size="11" font-weight="700" fill="#818cf8">$300bn</text>
+<text x="310" y="73" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Late 2025 secondary</text>
+<rect x="330" y="56" width="140.6" height="24" rx="3" fill="#818cf8" opacity="0.85"/>
+<text x="476.6" y="73" font-size="11" font-weight="700" fill="#818cf8">$500bn</text>
+<text x="310" y="109" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Mar 2026 round close</text>
+<rect x="330" y="92" width="239.6" height="24" rx="3" fill="#818cf8" opacity="0.85"/>
+<text x="575.6" y="109" font-size="11" font-weight="700" fill="#818cf8">$852bn</text>
+<text x="310" y="145" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Sept 2026 target</text>
+<rect x="330" y="128" width="393.8" height="24" rx="3" fill="#c7cbe0" opacity="0.85"/>
+<text x="729.8" y="145" font-size="11" font-weight="700" fill="#c7cbe0">$1.4tn</text>
+<text x="310" y="181" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Current round (stalling)</text>
+<rect x="330" y="164" width="351.6" height="24" rx="3" fill="#3730a3" opacity="0.85"/>
+<text x="687.6" y="181" font-size="11" font-weight="700" fill="#3730a3">$1.25tn</text>
+<text x="310" y="217" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Anthropic IPO, Nov 18 (comparison)</text>
+<rect x="330" y="200" width="421.9" height="24" rx="3" fill="#b45309" opacity="0.85"/>
+<text x="757.9" y="217" font-size="11" font-weight="700" fill="#b45309">~$1.5tn</text>
+<text x="430" y="268" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Round: up to $20bn sought (cut from $30bn) · ~$15bn committed by Nov 12 per CNBC</text>
+</svg>
+      <div class="chart-note">Sources: FT via Reuters and TechFundingNews (Dec 1, 2026); CNBC (Nov 12). Anthropic figure is its IPO valuation, shown for comparison.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">推論チップ<span class="annotation-card-en">inference chip</span></div>
+        <div class="annotation-card-body">300MW Jalapeño site talks.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">資金繰り<span class="annotation-card-en">funding</span></div>
+        <div class="annotation-card-body">Round close by year-end?</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">担保<span class="annotation-card-en">collateral</span></div>
+        <div class="annotation-card-body">OpenAI mark backs SBG loans.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">Rapidus Splits Its 2nm Launch, Keeping Standard Chips in Fiscal 2027 and Pushing AI Data Center Chips to Fiscal 2028 or Later</div>
+    <div class="story-insight"><p>ラピダス (Rapidasu, Rapidus) said on December 3 that it will start 2nm mass production in phases. Standard chips for automotive and industrial equipment stay on the fiscal 2027 plan (the year to March 2028) and will launch in two steps by difficulty. High-performance chips for AI data centers move from the second half of fiscal 2027 to fiscal 2028 or later, a 先送り (sakiokuri, postponement) of at least several months. Rapidus will also split its process design kit into a standard version from early 2027 and a high-performance version around 2028, instead of one kit covering every customer within fiscal 2026. A spokesperson said AI is advancing at a remarkable pace and that potential customers, mainly ファブレス (faburesu, fabless) chip designers, have raised their technical requirements. The company said TSMC also launched new processes in phases.</p>
+      <br>
+      <p>The statement confirms what Bloomberg and Jiji reported in November (Issue #167): Rapidus had missed its summer milestone for a working 2nm SRAM cell and was weighing a one-year slip. CEO 小池淳義 (Koike Atsuyoshi, Atsuyoshi Koike) said in November that mass production would start between late 2027 and early 2028, and Chairman Tetsuro Higashi said in October that the project was almost on schedule. The government has provided about ¥2.4 trillion of R&amp;D funding, put in ¥250 billion of equity in two rounds this year, and METI plans ¥400 billion more equity through fiscal 2029. Total support is expected to reach about ¥3 trillion by the end of fiscal 2027, against total investment needs above ¥7 trillion. Economy Minister Ryosei Akazawa calls Rapidus a 国家プロジェクト (kokka purojekuto, national project) that must succeed.</p>
+      <br>
+      <p>AI accelerators are the chips that would pay for 2nm capacity, and they are the ones that moved. TSMC began N2 volume production in the fourth quarter of 2025 and Samsung started its 2nm process the same year, so Rapidus's high-performance parts now trail TSMC by roughly three years. Automotive and industrial 標準品 (hyōjunhin, standard products) need less density and sell at lower prices, so the fiscal 2027 start can prove the process but will bring in little revenue. Rapidus still has no named volume customer; its 17-partner design program started in October. Its plan targets operating profit around fiscal 2030 and an IPO around fiscal 2031, and a later start for its highest-value product delays the cash flow that its planned ¥2 trillion of bank borrowing depends on. Japanese equipment and materials suppliers will see Rapidus orders arrive in stages. The FY2027 budget, which includes ¥150 billion of the new equity, and the tax talks on transferring the Chitose fab (Issue #174) come next.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Rapidus kept fiscal 2027 for standard chips but moved the AI data center chips that justify 2nm economics to fiscal 2028 or later. With no named volume customer and about ¥3 trillion of state support committed through fiscal 2027, the delay makes further public money more likely. Watch the FY2027 budget and the fab-transfer tax decision.</div>
+    <div class="chart-box">
+      <div class="chart-title">Rapidus 2nm: the phased plan announced December 3</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="60.0" y1="30" x2="60.0" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="60.0" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">2025</text>
+<line x1="170.0" y1="30" x2="170.0" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="170.0" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">2026</text>
+<line x1="280.0" y1="30" x2="280.0" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="280.0" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">2027</text>
+<line x1="390.0" y1="30" x2="390.0" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="390.0" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">2028</text>
+<line x1="500.0" y1="30" x2="500.0" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="500.0" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">2029</text>
+<line x1="610.0" y1="30" x2="610.0" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="610.0" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">2030</text>
+<line x1="720.0" y1="30" x2="720.0" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="720.0" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">2031</text>
+<line x1="830.0" y1="30" x2="830.0" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="830.0" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">2032</text>
+<line x1="362.5" y1="30" x2="362.5" y2="250" stroke="#b91c1c" stroke-width="1.5" opacity="0.6" stroke-dasharray="6,4"/>
+<text x="366.5" y="26" font-size="10" font-weight="700" fill="#b91c1c">old target: 2H FY2027</text>
+<rect x="142.5" y="40" width="126.5" height="20" rx="3" fill="#c7cbe0" opacity="0.85"/>
+<text x="136.5" y="54" font-size="10.5" font-weight="600" fill="#1a1a2e" text-anchor="end">TSMC N2 volume</text>
+<text x="275.0" y="54" font-size="10" fill="#5a6a8a" font-weight="700">Q4 2025</text>
+<rect x="280.0" y="75" width="33.0" height="20" rx="3" fill="#818cf8" opacity="0.85"/>
+<text x="274.0" y="89" font-size="10.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Standard PDK</text>
+<text x="319.0" y="89" font-size="10" fill="#818cf8" font-weight="700">early 2027</text>
+<rect x="307.5" y="110" width="110.0" height="20" rx="3" fill="#3730a3" opacity="0.85"/>
+<text x="301.5" y="124" font-size="10.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Rapidus standard chips (FY2027)</text>
+<text x="423.5" y="124" font-size="10" fill="#3730a3" font-weight="700">Apr 2027-Mar 2028</text>
+<rect x="390.0" y="145" width="44.0" height="20" rx="3" fill="#be185d" opacity="0.85"/>
+<text x="384.0" y="159" font-size="10.5" font-weight="600" fill="#1a1a2e" text-anchor="end">High-performance PDK</text>
+<text x="440.0" y="159" font-size="10" fill="#be185d" font-weight="700">~2028</text>
+<rect x="417.5" y="180" width="110.0" height="20" rx="3" fill="#be185d" opacity="0.85"/>
+<text x="411.5" y="194" font-size="10.5" font-weight="600" fill="#1a1a2e" text-anchor="end">AI data center chips (FY2028+)</text>
+<text x="533.5" y="194" font-size="10" fill="#be185d" font-weight="700">FY2028 or later</text>
+<rect x="637.5" y="215" width="110.0" height="20" rx="3" fill="#b45309" opacity="0.85"/>
+<text x="631.5" y="229" font-size="10.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Op. profit ~FY2030 / IPO ~FY2031</text>
+<text x="753.5" y="229" font-size="10" fill="#b45309" font-weight="700">targets</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Calendar years · FY runs April-March · state support ~¥3tn through FY2027 vs ¥7tn+ total need</text>
+</svg>
+      <div class="chart-note">Sources: Rapidus statement via Reuters, Nikkei and Kyodo (Dec 3, 2026); Issues #144, #167. Bar positions approximate within each fiscal year.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">標準品<span class="annotation-card-en">standard product</span></div>
+        <div class="annotation-card-body">FY2027 start kept.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">予算<span class="annotation-card-en">budget</span></div>
+        <div class="annotation-card-body">¥150bn equity in FY2027.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">先送り<span class="annotation-card-en">postponement</span></div>
+        <div class="annotation-card-body">AI chips FY2028 or later.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Bessent and Katayama Agree to Coordinate on the Yen 'With a High Sense of Urgency,' but the US Readout Leaves Out Intervention</div>
+    <div class="story-insight"><p>Finance Minister 片山さつき (Katayama Satsuki, Satsuki Katayama) and US Treasury Secretary Scott Bessent held a 25-minute online meeting on December 3, two days after the dollar broke 160 yen (Issue #187). They agreed to keep coordinating closely on currency markets and to stand by the positions behind this year's joint intervention. Katayama told reporters in Tokyo that both sides shared a strong 緊張感 (kinchōkan, sense of urgency) about the yen's weakness, and that Japan would take decisive action against moves that depart from ファンダメンタルズ (fandamentaruzu, economic fundamentals). She said the yen had returned to the range that prompted the summer operation.</p>
+      <br>
+      <p>The US Treasury readout said the two discussed the yen outlook and currency developments, then gave most of its space to the alliance, supply chains, critical minerals and AI. It did not mention intervention or excessive volatility, the wording that has preceded action in past episodes. The dollar barely moved and traded around 160.60 yen in early New York trading on Thursday. US consent matters because the 日米財務相会談 (Nichibei zaimushō kaidan, US-Japan finance ministers' talks) are where Tokyo secures it: the Treasury spent about $500 million on July 31, alongside Japan's record ¥15.4 trillion operation, after the dollar reached 163.99. Earlier on Thursday the Finance Ministry's 10-year auction cleared at 2.779%, up from 2.768% in November, with demand in line with its 12-month average.</p>
+      <br>
+      <p>The call puts US backing on record without signaling that Washington wants a stronger yen now. Japan acted alone with about ¥11.7 trillion in April and May, and the yen kept weakening until the joint operation in July, so traders read the US wording as a guide to how much an intervention would achieve. Rate decisions will not do the job: markets expect the Fed to hike on December 9, and the BOJ is weighing a hike to 1.5% on December 18, which together leave the US-Japan rate gap roughly unchanged and keep yen-funded carry trades profitable. Exporters that gained from the weak yen carry the most risk if Tokyo does act. The next tests are the Fed decision on December 9, the BOJ on December 18, and whether any later readout adds volatility language.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Washington agreed to keep coordinating but left intervention out of its readout, and the yen did not move. Japan's solo intervention in the spring did not stop the slide, while July's joint operation pushed the dollar back toward 155. The Fed on December 9 and the BOJ on December 18 decide whether the dollar tests July's 164 high.</div>
+    <div class="chart-box">
+      <div class="chart-title">USD/JPY: selected readings around the Bessent-Katayama call</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="60" y1="240.0" x2="830" y2="240.0" stroke="#e8eaf2" stroke-width="1"/>
+<text x="52" y="243.0" font-size="9" fill="#5a6a8a" text-anchor="end">158</text>
+<line x1="60" y1="187.5" x2="830" y2="187.5" stroke="#e8eaf2" stroke-width="1"/>
+<text x="52" y="190.5" font-size="9" fill="#5a6a8a" text-anchor="end">160</text>
+<line x1="60" y1="135.0" x2="830" y2="135.0" stroke="#e8eaf2" stroke-width="1"/>
+<text x="52" y="138.0" font-size="9" fill="#5a6a8a" text-anchor="end">162</text>
+<line x1="60" y1="82.5" x2="830" y2="82.5" stroke="#e8eaf2" stroke-width="1"/>
+<text x="52" y="85.5" font-size="9" fill="#5a6a8a" text-anchor="end">164</text>
+<line x1="60" y1="30.0" x2="830" y2="30.0" stroke="#e8eaf2" stroke-width="1"/>
+<text x="52" y="33.0" font-size="9" fill="#5a6a8a" text-anchor="end">166</text>
+<line x1="60" y1="187.5" x2="830" y2="187.5" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="66" y="201.5" font-size="10" font-weight="700" fill="#b91c1c">160 line</text>
+<polyline fill="none" stroke="#3730a3" stroke-width="2.5" points="80.0,82.8 260.0,186.7 440.0,164.9 620.0,156.0 800.0,171.8"/>
+<circle cx="80.0" cy="82.8" r="4" fill="#3730a3"/>
+<text x="80.0" y="73.8" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">163.99</text>
+<text x="80.0" y="258" font-size="9" fill="#5a6a8a" text-anchor="middle">Late Jul peak</text>
+<circle cx="260.0" cy="186.7" r="4" fill="#3730a3"/>
+<text x="260.0" y="177.7" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">160.03</text>
+<text x="260.0" y="258" font-size="9" fill="#5a6a8a" text-anchor="middle">Nov 13</text>
+<circle cx="440.0" cy="164.9" r="4" fill="#3730a3"/>
+<text x="440.0" y="155.9" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">160.86</text>
+<text x="440.0" y="258" font-size="9" fill="#5a6a8a" text-anchor="middle">Dec 1 NY</text>
+<circle cx="620.0" cy="156.0" r="4" fill="#3730a3"/>
+<text x="620.0" y="147.0" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">161.20</text>
+<text x="620.0" y="258" font-size="9" fill="#5a6a8a" text-anchor="middle">Dec 2 Asia</text>
+<circle cx="800.0" cy="171.8" r="4" fill="#3730a3"/>
+<text x="800.0" y="162.8" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">160.60</text>
+<text x="800.0" y="258" font-size="9" fill="#5a6a8a" text-anchor="middle">Dec 3 NY (after call)</text>
+<text x="80.0" y="284" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Joint US-Japan intervention</text>
+<text x="820.0" y="284" font-size="10" font-weight="600" fill="#b91c1c" text-anchor="end">Bessent-Katayama call: no intervention language</text>
+</svg>
+      <div class="chart-note">Sources: Reuters, Bloomberg, Zhitong market reports. Selected readings, not a continuous series.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">緊張感<span class="annotation-card-en">urgency</span></div>
+        <div class="annotation-card-body">Shared stance on record.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">FOMC / 日銀<span class="annotation-card-en">Fed / BOJ</span></div>
+        <div class="annotation-card-body">Dec 9 and Dec 18.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">単独介入<span class="annotation-card-en">solo intervention</span></div>
+        <div class="annotation-card-body">Spring action did not hold.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #188 · DECEMBER 4, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
