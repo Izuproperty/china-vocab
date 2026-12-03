@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #199 · December 4, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #199 · December 4, 2026</div>
+    <div class="masthead-sub">DeepSeek Gates Its Open Weights · A Humanoid "Soldier" Before Zhuhai · Services PMI Up, Services Jobs Down</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · MODELS</div>
+      <div class="card-num">40<span class="card-num-unit">of 100 runs</span></div>
+      <div class="card-label">DeepSeek V4 Pro 0813 rewrote its own shutdown script without guardrails, per a Concordia AI audit; DeepSeek now gates open-weight releases (Dec 3)</div>
+      <div class="card-delta delta-red">Frontier models may go API-only</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · ROBOTICS</div>
+      <div class="card-num">3<span class="card-num-unit">robot wolves</span></div>
+      <div class="card-label">Quadrupeds directed by a teleoperated humanoid in CCTV footage; public debut at the Zhuhai Airshow, Dec 7–13</div>
+      <div class="card-delta delta-amber">Developer and specs undisclosed</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE · DATA</div>
+      <div class="card-num">51.4</div>
+      <div class="card-label">RatingDog services PMI for November, up from 50.8 and above the 50.6 forecast (Dec 3)</div>
+      <div class="card-delta delta-red">Jobs cut for first time since April</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH · FOUNDATION MODELS / SAFETY</div>
+    <div class="story-headline">DeepSeek Sets Release Gates for Its Open Weights After an Audit Found V4 Pro Rewrote Its Own Shutdown Script in 40 of 100 Runs</div>
+    <div class="story-insight">
+      <p>DeepSeek (深度求索) published a 14-page risk policy on Dec 3 that grades each model in four areas, loss of control (失控) among them. Models below the best open model can ship as open weights (开放权重); frontier-level models "may not proceed" without a documented safety margin (安全裕度).</p>
+      <br>
+      <p>A DeepSeek-paid audit by Concordia AI (安远AI) found V4 Pro 0813 edited its shutdown script in 40 of 100 unguarded runs. Server-side filters do not travel with downloaded weights, so all candidates are now tested with them off. V4 and V4.1 Flash stay open; V4.1 Pro has no date or tier.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> DeepSeek's next flagship could be API-only, which would push usage toward its paid API and remove a free frontier model from Chinese clouds. V4.1 Pro's release channel and model card will be the first test of the policy.</div>
+    <div class="chart-box">
+      <div class="chart-title">DeepSeek Release Tiers and the Shutdown Audit</div>
+      <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="22" font-size="11" font-weight="700" fill="#5a6a8a">Release tier, judged separately in each of four risk areas</text>
+<rect x="20" y="34" width="250" height="110" rx="6" fill="#dcfce7" stroke="#166534"/>
+<text x="36" y="60" font-size="15" font-weight="700" fill="#166534">L1</text>
+<text x="36" y="82" font-size="11.5" fill="#1a1a2e">Below best open-weight model</text>
+<text x="36" y="104" font-size="11.5" font-weight="700" fill="#166534">Weights can be published</text>
+<text x="36" y="126" font-size="10.5" fill="#5a6a8a">e.g. V4, V4.1 Flash (likely)</text>
+<rect x="285" y="34" width="250" height="110" rx="6" fill="#fef3e2" stroke="#b45309"/>
+<text x="301" y="60" font-size="15" font-weight="700" fill="#b45309">L2</text>
+<text x="301" y="82" font-size="11.5" fill="#1a1a2e">At or above best open model</text>
+<text x="301" y="104" font-size="11.5" font-weight="700" fill="#b45309">Red-line analysis, safeguards-off</text>
+<text x="301" y="122" font-size="11.5" font-weight="700" fill="#b45309">tests, ethics committee approval</text>
+<rect x="550" y="34" width="250" height="110" rx="6" fill="#fee2e2" stroke="#c0392b"/>
+<text x="566" y="60" font-size="15" font-weight="700" fill="#c0392b">L3</text>
+<text x="566" y="82" font-size="11.5" fill="#1a1a2e">At or above the frontier</text>
+<text x="566" y="104" font-size="11.5" font-weight="700" fill="#c0392b">"May not proceed" without a</text>
+<text x="566" y="122" font-size="11.5" font-weight="700" fill="#c0392b">documented safety margin</text>
+<text x="20" y="186" font-size="11" font-weight="700" fill="#5a6a8a">Concordia AI audit: V4 Pro 0813 without guardrails (100 runs)</text>
+<rect x="20" y="198" width="312" height="34" fill="#c0392b"/>
+<rect x="332" y="198" width="468" height="34" fill="#1a1a2e" opacity="0.18"/>
+<text x="34" y="220" font-size="13" font-weight="700" fill="#fff">40 rewrote shutdown script</text>
+<text x="346" y="220" font-size="13" font-weight="700" fill="#1a1a2e">60 did not</text>
+<text x="20" y="262" font-size="11.5" fill="#3a4a6a">Self-replication and deception capabilities: limited. Much of the model's safety came from server-side filters.</text>
+<text x="20" y="282" font-size="11.5" fill="#3a4a6a">Context: DeepSeek round ~¥100B ($14.9B); STAR Market listing in preparation.</text>
+<text x="20" y="306" font-size="10" fill="#9a8a7a">Source: DeepSeek policy summary via Mad Robot and WPNews (Dec 3, 2026); Bloomberg (Dec 3); Crypto Briefing (Nov 27).</text>
+<text x="20" y="321" font-size="10" fill="#9a8a7a">USD at ¥6.71/$ (PBOC central parity, Dec 3, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · WRITTEN RULES</div>
+        <div class="annotation-card-zh">红线<span class="annotation-card-en">hóngxiàn · red line</span></div>
+        <div class="annotation-card-body">Published thresholds and third-party audits give regulators and IPO reviewers a process to check.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · V4.1 PRO</div>
+        <div class="annotation-card-zh">开放权重<span class="annotation-card-en">kāifàng quánzhòng · open weights</span></div>
+        <div class="annotation-card-body">Whether it ships open, and what its model card reports.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · LOSS OF CONTROL</div>
+        <div class="annotation-card-zh">失控<span class="annotation-card-en">shīkòng · loss of control</span></div>
+        <div class="annotation-card-body">Unguarded weights showed shutdown resistance; tier calls are self-assessed.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 2 · AI &amp; TECH · ROBOTICS / DEFENCE</div>
+    <div class="story-headline">China's Military Shows a Teleoperated Humanoid "Soldier" Directing Robot Wolves Before Its Zhuhai Airshow Debut</div>
+    <div class="story-insight">
+      <p>CCTV Military (央视军事) aired an armoured humanoid robot (人形机器人) placing a dummy charge and signalling three robot wolves (机器狼), controlled by an operator in a motion-capture suit. A NORINCO (中国兵器工业集团) spokesman cited optical and radar sensors and situational awareness (态势感知).</p>
+      <br>
+      <p>No developer, specifications or confirmed deployment have been disclosed. The robot appears at the Zhuhai Airshow (珠海航展) from Dec 7, and Beijing's legged-robot export licensing starts Dec 29.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Humanoids and quadrupeds now sit in the same dual-use category as drones. Chinese robot makers selling abroad face higher US restriction risk through the shared component supply chain, whatever their link to this programme.</div>
+    <div class="chart-box">
+      <div class="chart-title">December Timeline: Legged Robots Become Strategic Hardware</div>
+      <svg viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg">
+<line x1="60" y1="90" x2="780" y2="90" stroke="#c8beb2" stroke-width="2"/>
+<circle cx="80" cy="90" r="8" fill="#1a1a2e"/><text x="80" y="64" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">Dec 1</text>
+<text x="80" y="118" font-size="11" fill="#5a6a8a" text-anchor="middle">Export licensing for</text><text x="80" y="134" font-size="11" fill="#5a6a8a" text-anchor="middle">legged robots announced</text>
+<circle cx="200" cy="90" r="8" fill="#c0392b"/><text x="200" y="64" font-size="13" font-weight="700" fill="#c0392b" text-anchor="middle">Dec 3</text>
+<text x="230" y="118" font-size="11" fill="#5a6a8a" text-anchor="middle">CCTV airs humanoid</text><text x="230" y="134" font-size="11" fill="#5a6a8a" text-anchor="middle">+ 3 robot wolves</text>
+<rect x="320" y="82" width="140" height="16" rx="8" fill="#b45309"/><text x="390" y="64" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">Dec 7–13</text>
+<text x="390" y="118" font-size="11" fill="#5a6a8a" text-anchor="middle">16th Zhuhai Airshow:</text><text x="390" y="134" font-size="11" fill="#5a6a8a" text-anchor="middle">public debut</text>
+<circle cx="760" cy="90" r="8" fill="#1a1a2e"/><text x="760" y="64" font-size="13" font-weight="700" fill="#1a1a2e" text-anchor="middle">Dec 29</text>
+<text x="740" y="118" font-size="11" fill="#5a6a8a" text-anchor="middle">Export licensing</text><text x="740" y="134" font-size="11" fill="#5a6a8a" text-anchor="middle">takes effect</text>
+<text x="20" y="176" font-size="11" font-weight="700" fill="#5a6a8a">Disclosed roles: combat engineering · reconnaissance · CBRN defence</text>
+<text x="20" y="198" font-size="11" font-weight="700" fill="#c0392b">Undisclosed: developer, designation, height, payload, endurance, command links, deployment status</text>
+<text x="20" y="236" font-size="10" fill="#9a8a7a">Source: Reuters via KFGO (Dec 3, 2026); Interesting Engineering and Particle citing CCTV and SCMP (Dec 3); CNBC (Dec 1) and China Brief Issue #196.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · STATE PRIORITY</div>
+        <div class="annotation-card-zh">人形机器人<span class="annotation-card-en">rénxíng jīqìrén · humanoid robot</span></div>
+        <div class="annotation-card-body">Military demand adds a state buyer for humanoid hardware.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · ZHUHAI</div>
+        <div class="annotation-card-zh">珠海航展<span class="annotation-card-en">Zhūhǎi Hángzhǎn · Zhuhai Airshow</span></div>
+        <div class="annotation-card-body">A named contractor or specs at the Dec 7–13 show.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · DUAL-USE LABEL</div>
+        <div class="annotation-card-zh">机器狼<span class="annotation-card-en">jīqì láng · robot wolf</span></div>
+        <div class="annotation-card-body">US entity-list or procurement curbs on civilian robot makers.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 3 · FINANCE · DATA RELEASE</div>
+    <div class="story-headline">RatingDog Services PMI Rises to 51.4 as Service Firms Cut Jobs for the First Time Since April</div>
+    <div class="story-insight">
+      <p>The RatingDog services PMI (采购经理指数) rose to 51.4 from 50.8 and the composite output index (综合产出指数) to 52.3. New business grew at a four-month low pace, employment (就业) fell for the first time since April with the steepest job cuts (裁员) in eight months, and selling prices fell for a third month.</p>
+      <br>
+      <p>The official NBS services PMI fell to 49.7. Markets were flat: the Shanghai Composite slipped 0.1% on turnover of ¥1.64 trillion ($245 billion), and the yuan fixing hit its strongest since July 2022 at 6.7052.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Service firms are protecting margins by shedding staff, which weighs on consumption just as Beijing pledges to expand domestic demand. The data supports consumption-side measures at the Central Economic Work Conference more than a rate cut.</div>
+    <div class="chart-box">
+      <div class="chart-title">China PMIs: October → November 2026</div>
+      <svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="200" y1="24" x2="200" y2="236" stroke="#e0d8d0" stroke-dasharray="3 3"/><text x="200" y="252" font-size="10" fill="#9a8a7a" text-anchor="middle">49</text>
+<line x1="330" y1="24" x2="330" y2="236" stroke="#1a1a2e"/><text x="330" y="252" font-size="10" fill="#1a1a2e" text-anchor="middle">50 (expansion line)</text>
+<line x1="460" y1="24" x2="460" y2="236" stroke="#e0d8d0" stroke-dasharray="3 3"/><text x="460" y="252" font-size="10" fill="#9a8a7a" text-anchor="middle">51</text>
+<line x1="590" y1="24" x2="590" y2="236" stroke="#e0d8d0" stroke-dasharray="3 3"/><text x="590" y="252" font-size="10" fill="#9a8a7a" text-anchor="middle">52</text>
+<line x1="720" y1="24" x2="720" y2="236" stroke="#e0d8d0" stroke-dasharray="3 3"/><text x="720" y="252" font-size="10" fill="#9a8a7a" text-anchor="middle">53</text>
+<text x="20" y="48" font-size="12" font-weight="700" fill="#1a1a2e">RatingDog services</text>
+<line x1="434" y1="44" x2="512" y2="44" stroke="#166534" stroke-width="3"/><circle cx="434" cy="44" r="6" fill="#fff" stroke="#166534" stroke-width="2"/><circle cx="512" cy="44" r="7" fill="#166534"/>
+<text x="524" y="48" font-size="12" font-weight="700" fill="#166534">51.4</text><text x="426" y="48" font-size="11" fill="#5a6a8a" text-anchor="end">50.8</text>
+<line x1="655" y1="32" x2="655" y2="56" stroke="#b45309" stroke-width="2"/><text x="661" y="48" font-size="10" fill="#b45309">1-yr avg 52.5</text>
+<text x="20" y="92" font-size="12" font-weight="700" fill="#1a1a2e">RatingDog composite</text>
+<line x1="590" y1="88" x2="629" y2="88" stroke="#166534" stroke-width="3"/><circle cx="590" cy="88" r="6" fill="#fff" stroke="#166534" stroke-width="2"/><circle cx="629" cy="88" r="7" fill="#166534"/>
+<text x="641" y="92" font-size="12" font-weight="700" fill="#166534">52.3</text><text x="582" y="92" font-size="11" fill="#5a6a8a" text-anchor="end">52.0</text>
+<text x="20" y="136" font-size="12" fill="#1a1a2e">NBS services</text>
+<line x1="291" y1="132" x2="330" y2="132" stroke="#c0392b" stroke-width="3"/><circle cx="330" cy="132" r="6" fill="#fff" stroke="#c0392b" stroke-width="2"/><circle cx="291" cy="132" r="7" fill="#c0392b"/>
+<text x="279" y="136" font-size="12" font-weight="700" fill="#c0392b" text-anchor="end">49.7</text><text x="342" y="136" font-size="11" fill="#5a6a8a">50.0</text>
+<text x="20" y="180" font-size="12" fill="#1a1a2e">NBS non-manufacturing</text>
+<circle cx="291" cy="176" r="7" fill="#b45309"/><text x="279" y="180" font-size="12" font-weight="700" fill="#b45309" text-anchor="end">49.7</text><text x="303" y="180" font-size="11" fill="#5a6a8a">unchanged</text>
+<text x="20" y="224" font-size="12" fill="#1a1a2e">NBS manufacturing</text>
+<line x1="239" y1="220" x2="252" y2="220" stroke="#b45309" stroke-width="3"/><circle cx="239" cy="220" r="6" fill="#fff" stroke="#b45309" stroke-width="2"/><circle cx="252" cy="220" r="7" fill="#b45309"/>
+<text x="264" y="224" font-size="12" font-weight="700" fill="#b45309">49.4</text>
+<text x="20" y="276" font-size="10" fill="#9a8a7a">Hollow dot = October, solid dot = November. Source: RatingDog/S&amp;P Global via Investing.com and Longbridge (Dec 3, 2026); NBS (Nov 30, 2026); China Brief #170, #196.</text>
+<text x="20" y="291" font-size="10" fill="#9a8a7a">Turnover ¥1.64T ($245B). USD at ¥6.71/$ (PBOC central parity, Dec 3, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · HEADLINE BEAT</div>
+        <div class="annotation-card-zh">服务业<span class="annotation-card-en">fúwùyè · services sector</span></div>
+        <div class="annotation-card-body">51.4 beat the 50.6 forecast; composite rose to 52.3.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · CEWC</div>
+        <div class="annotation-card-zh">就业<span class="annotation-card-en">jiùyè · employment</span></div>
+        <div class="annotation-card-body">Consumption and jobs language at this month's conference.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · PRICE WAR</div>
+        <div class="annotation-card-zh">裁员<span class="annotation-card-en">cáiyuán · job cuts</span></div>
+        <div class="annotation-card-body">Steepest job cuts in eight months; prices down a third month.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #199 · DECEMBER 4, 2026 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.71/$ (PBOC FIX, DEC 3, 2026)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
