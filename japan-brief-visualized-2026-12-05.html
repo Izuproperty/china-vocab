@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #189 · Saturday, December 5, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #189 · December 5, 2026</div>
+    <div class="masthead-sub">AI Becomes a Construction Requirement · Kioxia's ¥2.2tn Buyback · Week Ahead: GDP, Wages, PPI</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · CONSTRUCTION</div>
+      <div class="card-num">48,000<span class="card-num-unit">workers</span></div>
+      <div class="card-label">Labor saving targeted by the AI requirement on state-backed construction</div>
+      <div class="card-delta delta-green">Draft plan due next week</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMIS · KIOXIA</div>
+      <div class="card-num">¥2.2<span class="card-num-unit">tn</span></div>
+      <div class="card-label">Buyback ceiling: 400m shares, 25% of issued stock, Dec 21 to Mar 31</div>
+      <div class="card-delta delta-amber">~14% of Friday's market value</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · WEEK AHEAD</div>
+      <div class="card-num">-0.1<span class="card-num-unit">% ann.</span></div>
+      <div class="card-label">Consensus for Tuesday's revised Q3 GDP, unchanged from the first estimate</div>
+      <div class="card-delta delta-red">Consumption seen -0.4% q/q</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Tokyo Will Make AI Use a Condition for State-Backed Construction Projects, Aiming to Save the Work of 48,000 People</div>
+    <div class="story-insight"><p>Nikkei reported on December 3 that the government's draft five-year investment plan will make AI-driven changes to construction work a requirement for building projects that receive government support. The plan puts the labor saved at the equivalent of about 48,000 workers. It answers an order Prime Minister 高市早苗 (Takaichi Sanae, Sanae Takaichi) gave at the 日本成長戦略会議 (Nihon Seichō Senryaku Kaigi, Japan Growth Strategy Council) on October 1, when she told ministers to draw up an AI adoption plan for construction by year-end because a shortage of builders could hold back public and private investment. The council is due to publish its draft 実行計画 (jikkō keikaku, implementation plan) next week. The growth strategy targets more than ¥370 trillion of public and private investment through FY2040, ¥101.6 trillion of it in AI and semiconductors, and opens a five-year 集中投資期間 (shūchū tōshi kikan, concentrated investment period) in FY2027.</p>
+      <br>
+      <p>The rule builds on work already under way at 国土交通省 (Kokudo Kōtsūshō, MLIT, the infrastructure ministry). On December 1 the ministry launched a 213-member consortium on フィジカルAI (fijikaru AI, physical AI) in construction. One project team will work on AI-driven construction machinery and a second on manual work such as on-site hauling, structural inspection and disaster surveys. MLIT's September strategy sets around 2030 for field trials in eight priority areas and around 2040 for wider deployment, and its i-Construction 2.0 program targets a 30% cut in site labor by FY2040. The ministry also plans to build AI into the document system it uses on directly managed projects from FY2027.</p>
+      <br>
+      <p>Labor has become the binding constraint on Japan's investment push. Chip fabs and data centers draw on the same shrinking pool of site workers, and one estimate puts the construction shortfall at about 1.29 million people by FY2035. Writing AI into procurement turns that shortage into a spending requirement: general contractors bidding for state-backed work will have to buy AI tools and adopt common data formats, which creates demand for construction-machinery makers and site-software vendors that meet government specifications. Next week's draft should show which projects qualify and what counts as AI use. Smaller subcontractors will need subsidies to comply, and the plan's funding for them is the detail to check.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Tokyo is turning its construction labor shortage into a procurement rule: projects that take state money will have to use AI. That gives automated machinery and site software a guaranteed buyer once the five-year investment window opens in FY2027. Next week's draft implementation plan shows how large the covered project pool is and whether small subcontractors get help to comply.</div>
+    <div class="chart-box">
+      <div class="chart-title">Construction AI: from Takaichi's order to the FY2040 target</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="60" y1="150" x2="820" y2="150" stroke="#c7cbe0" stroke-width="3"/>
+<line x1="70" y1="150" x2="70" y2="95" stroke="#818cf8" stroke-width="1.5"/>
+<circle cx="70" cy="150" r="6" fill="#818cf8"/>
+<text x="60" y="70" font-size="11" font-weight="700" fill="#818cf8" text-anchor="start">Oct 1, 2026</text>
+<text x="60" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="start">Takaichi orders</text>
+<text x="60" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="start">construction AI plan</text>
+<line x1="185" y1="150" x2="185" y2="205" stroke="#818cf8" stroke-width="1.5"/>
+<circle cx="185" cy="150" r="6" fill="#818cf8"/>
+<text x="185" y="225" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">Dec 1, 2026</text>
+<text x="185" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">MLIT physical AI</text>
+<text x="185" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">consortium (213</text>
+<text x="185" y="263" font-size="9.5" fill="#3a4a6a" text-anchor="middle">members)</text>
+<line x1="300" y1="150" x2="300" y2="95" stroke="#3730a3" stroke-width="1.5"/>
+<circle cx="300" cy="150" r="6" fill="#3730a3"/>
+<text x="300" y="70" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 3, 2026</text>
+<text x="300" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Draft plan: AI</text>
+<text x="300" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="middle">required, 48,000</text>
+<text x="300" y="108" font-size="9.5" fill="#3a4a6a" text-anchor="middle">workers saved</text>
+<line x1="415" y1="150" x2="415" y2="205" stroke="#3730a3" stroke-width="1.5"/>
+<circle cx="415" cy="150" r="6" fill="#3730a3"/>
+<text x="415" y="225" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Next week</text>
+<text x="415" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Draft implementation</text>
+<text x="415" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">plan published</text>
+<line x1="530" y1="150" x2="530" y2="95" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="530" cy="150" r="6" fill="#b45309"/>
+<text x="530" y="70" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">FY2027-31</text>
+<text x="530" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Five-year concentrated</text>
+<text x="530" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="middle">investment window</text>
+<line x1="660" y1="150" x2="660" y2="205" stroke="#be185d" stroke-width="1.5"/>
+<circle cx="660" cy="150" r="6" fill="#be185d"/>
+<text x="660" y="225" font-size="11" font-weight="700" fill="#be185d" text-anchor="middle">~2030</text>
+<text x="660" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Field trials in 8</text>
+<text x="660" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">priority areas</text>
+<line x1="800" y1="150" x2="800" y2="95" stroke="#be185d" stroke-width="1.5"/>
+<circle cx="800" cy="150" r="6" fill="#be185d"/>
+<text x="810" y="70" font-size="11" font-weight="700" fill="#be185d" text-anchor="end">FY2040</text>
+<text x="810" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="end">i-Construction 2.0:</text>
+<text x="810" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="end">site labor -30%</text>
+<text x="430" y="292" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Not to scale · growth strategy: ¥370tn+ investment to FY2040, ¥101.6tn in AI and semiconductors</text>
+</svg>
+      <div class="chart-note">Sources: Nikkei (Dec 3, 2026); Kyodo (Oct 1); MLIT and Kensetsu trade press (Nov 27-Dec 1). Spacing is schematic.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">省力化<span class="annotation-card-en">labor saving</span></div>
+        <div class="annotation-card-body">48,000 workers' worth.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">実行計画<span class="annotation-card-en">implementation plan</span></div>
+        <div class="annotation-card-body">Draft due next week.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">下請け<span class="annotation-card-en">subcontractors</span></div>
+        <div class="annotation-card-body">Cost of compliance.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">Kioxia Plans to Buy Back Up to ¥2.2 Trillion of Shares, a Quarter of Its Stock, and Files Confidentially for a US Listing</div>
+    <div class="story-insight"><p>キオクシアホールディングス (Kiokushia Hōrudingusu, Kioxia Holdings) (TSE: 285A) said after the close on December 4 that it will buy back up to 400 million shares, 25% of its issued stock, for up to ¥2.2 trillion ($13.7 billion) through market purchases on the Tokyo Stock Exchange between December 21 and March 31. The same day it submitted a draft Form F-1 to the US SEC to list 米国預託証券 (Beikoku yotaku shōken, American depositary receipts), with size, timing and price undecided. A ¥2.2149 trillion dividend from its operating subsidiary funds the buyback, and Kioxia will run a 臨時決算 (rinji kessan, special interim closing) for April to November so that profit counts toward its 分配可能額 (bunpai kanō gaku, distributable amount). Its first buyback this year, ¥800 billion authorized on July 31, was used up by August 10.</p>
+      <br>
+      <p>The listing and the buyback are designed to work together. Kioxia said it may supply the US offering from the 自己株式 (jiko kabushiki, treasury shares) it buys and may spend the offering proceeds on buying back more stock, which limits 希薄化 (kihakuka, dilution) for Tokyo holders. The AI memory boom pays for both: April-September operating profit was ¥3.26 trillion on revenue of ¥4.25 trillion, a margin near 77%, and free cash flow was about ¥2.19 trillion. Kioxia has promised to return all surplus cash to shareholders. SK hynix became its largest shareholder at 14.1% in November after converting bonds into the vehicle Bain Capital used to hold its stake (Issue #176).</p>
+      <br>
+      <p>The announcement followed a bad day. Kioxia fell 6% to ¥9,743 on Friday as the Nikkei dropped 2.7% to 59,944.73 on reports that OpenAI was missing revenue targets, with Advantest and Tokyo Electron alone taking about 694 points off the index. The stock is about 74% below its split-adjusted June high of ¥37,567. At Friday's close the company was worth about ¥15.6 trillion, so the full ¥2.2 trillion would retire about 14% of its market value, and the 400 million share cap leaves room to keep buying if the price falls further. A US line would let American funds trade Kioxia in their own hours alongside SanDisk and Micron. The cash behind future returns depends on NAND prices, and Kioxia's October-December guidance already assumed they would flatten.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Kioxia is using a ¥2.2 trillion dividend from its operating company to retire up to a quarter of its shares, equal to about 14% of its market value at Friday's close. Treasury shares can feed the US ADR offering, so the listing need not dilute Tokyo holders. Monday's open shows whether the buyback outweighs Friday's 6% drop on OpenAI revenue worries.</div>
+    <div class="chart-box">
+      <div class="chart-title">Kioxia: the cash behind the ¥2.2 trillion buyback (¥tn)</div>
+<svg viewBox="0 0 860 286" xmlns="http://www.w3.org/2000/svg">
+<line x1="330.0" y1="14" x2="330.0" y2="236" stroke="#e8eaf2" stroke-width="1"/>
+<text x="330.0" y="250" font-size="9" fill="#5a6a8a" text-anchor="middle">¥0</text>
+<line x1="437.5" y1="14" x2="437.5" y2="236" stroke="#e8eaf2" stroke-width="1"/>
+<text x="437.5" y="250" font-size="9" fill="#5a6a8a" text-anchor="middle">¥1.25tn</text>
+<line x1="545.0" y1="14" x2="545.0" y2="236" stroke="#e8eaf2" stroke-width="1"/>
+<text x="545.0" y="250" font-size="9" fill="#5a6a8a" text-anchor="middle">¥2.50tn</text>
+<line x1="652.5" y1="14" x2="652.5" y2="236" stroke="#e8eaf2" stroke-width="1"/>
+<text x="652.5" y="250" font-size="9" fill="#5a6a8a" text-anchor="middle">¥3.75tn</text>
+<line x1="760.0" y1="14" x2="760.0" y2="236" stroke="#e8eaf2" stroke-width="1"/>
+<text x="760.0" y="250" font-size="9" fill="#5a6a8a" text-anchor="middle">¥5.0tn</text>
+<text x="310" y="37" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Apr-Sep revenue</text>
+<rect x="330" y="20" width="365.2" height="24" rx="3" fill="#c7cbe0" opacity="0.85"/>
+<text x="701.2" y="37" font-size="11" font-weight="700" fill="#c7cbe0">¥4.25tn</text>
+<text x="310" y="73" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Apr-Sep operating profit</text>
+<rect x="330" y="56" width="280.8" height="24" rx="3" fill="#818cf8" opacity="0.85"/>
+<text x="616.8" y="73" font-size="11" font-weight="700" fill="#818cf8">¥3.26tn</text>
+<text x="310" y="109" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Apr-Sep free cash flow</text>
+<rect x="330" y="92" width="188.1" height="24" rx="3" fill="#818cf8" opacity="0.85"/>
+<text x="524.1" y="109" font-size="11" font-weight="700" fill="#818cf8">¥2.19tn</text>
+<text x="310" y="145" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Dividend from operating subsidiary</text>
+<rect x="330" y="128" width="190.5" height="24" rx="3" fill="#b45309" opacity="0.85"/>
+<text x="526.5" y="145" font-size="11" font-weight="700" fill="#b45309">¥2.21tn</text>
+<text x="310" y="181" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Buyback #1 (Jul 31, done by Aug 10)</text>
+<rect x="330" y="164" width="68.8" height="24" rx="3" fill="#c7cbe0" opacity="0.85"/>
+<text x="404.8" y="181" font-size="11" font-weight="700" fill="#c7cbe0">¥0.8tn · 5.5% of shares</text>
+<text x="310" y="217" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Buyback #2 (Dec 4 ceiling)</text>
+<rect x="330" y="200" width="189.2" height="24" rx="3" fill="#3730a3" opacity="0.85"/>
+<text x="525.2" y="217" font-size="11" font-weight="700" fill="#3730a3">¥2.2tn · 25% of shares</text>
+<text x="430" y="270" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Friday close ¥9,743 x ~1.6bn shares = ~¥15.6tn market value; buyback = ~14%</text>
+</svg>
+      <div class="chart-note">Sources: Kioxia TSE filing and H1 results via BigGo and Bloomberg; MarketScreener (Dec 4, 2026). Market value estimated from the 25% = 400m share ratio.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">自己株式取得<span class="annotation-card-en">buyback</span></div>
+        <div class="annotation-card-body">25% of shares, ¥2.2tn.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">米国預託証券<span class="annotation-card-en">ADRs</span></div>
+        <div class="annotation-card-body">Size and timing undecided.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">NAND価格<span class="annotation-card-en">NAND prices</span></div>
+        <div class="annotation-card-body">Flat guide for Oct-Dec.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Week Ahead: Tuesday's Revised GDP, Wages and Spending Data Arrive With the Yen Near 161 and a December BOJ Hike Mostly Priced</div>
+    <div class="story-insight"><p>Most of Japan's data for the coming week lands on Tuesday, December 8, at 8:30 a.m. Tokyo time. The Cabinet Office's 二次速報 (niji sokuhō, revised estimate) of July-September GDP is expected to confirm a 0.1% annualized contraction, according to the average of 10 private forecasters compiled by Jiji. They see business investment revised up to 1.7% from 1.6%, after the Finance Ministry's corporate survey showed capex up 5.4% (Issue #186), and private consumption revised down to a 0.4% fall from 0.3%. The October 毎月勤労統計 (maitsuki kinrō tōkei, monthly labor survey) comes the same morning. ING expects nominal cash earnings to slow to 3.8% from 4.4% and 実質賃金 (jisshitsu chingin, real wages) to 1.1% from 2.0%. The 家計調査 (kakei chōsa, household spending survey) is seen down 2.1% from a year earlier after a 6.8% drop in September, and the October current-account surplus is expected to widen to ¥2.81 trillion.</p>
+      <br>
+      <p>On Thursday, December 10, the November 企業物価指数 (kigyō bukka shisū, corporate goods price index) is forecast to stay at 7.1% year on year, with the monthly rise slowing to 0.4% from 0.7%. The Fed announces its decision a few hours earlier, before dawn in Tokyo. The Growth Strategy Council is also due to publish its draft implementation plan during the week (see Story 1). The BOJ's Tankan survey follows on December 14, and the policy board meets on December 17-18.</p>
+      <br>
+      <p>The yen ended Friday near 160.7 per dollar after touching 161.13, and the Nikkei finished the week up about 2.1% despite Friday's 2.7% drop. Swaps priced about 86% odds of a hike to 1.5% after Governor Ueda said on November 30 that the board would decide 'including at the next meeting' (Issue #185). Wage growth near 4% and producer prices above 7% support a December move. A deeper consumption cut in the GDP revision, together with another fall in household spending, would give board members who prefer to wait a reason to push the hike to January. Holding with the dollar above 160 would weaken the yen further and raise import prices, which is why the currency now carries as much weight in the decision as domestic demand.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Tuesday's data decide whether the BOJ can hike on December 18 while consumption is shrinking. Wages near 4% and producer prices at 7.1% support a hike; a weaker consumption revision would give the board a reason to wait for January. With the yen near 161, a hold carries more currency risk than a hike carries growth risk.</div>
+    <div class="chart-box">
+      <div class="chart-title">Week ahead: consensus vs prior for Japan's main releases (%)</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="320.0" y1="14" x2="320.0" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="320.0" y="264" font-size="9" fill="#5a6a8a" text-anchor="middle">-8%</text>
+<line x1="440.0" y1="14" x2="440.0" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="440.0" y="264" font-size="9" fill="#5a6a8a" text-anchor="middle">-4%</text>
+<line x1="560.0" y1="14" x2="560.0" y2="250" stroke="#c7cbe0" stroke-width="1"/>
+<text x="560.0" y="264" font-size="9" fill="#5a6a8a" text-anchor="middle">0%</text>
+<line x1="680.0" y1="14" x2="680.0" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="680.0" y="264" font-size="9" fill="#5a6a8a" text-anchor="middle">+4%</text>
+<line x1="800.0" y1="14" x2="800.0" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="800.0" y="264" font-size="9" fill="#5a6a8a" text-anchor="middle">+8%</text>
+<text x="222" y="41" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Q3 GDP, annualized (Tue)</text>
+<rect x="557.0" y="22" width="3.0" height="14" rx="2" fill="#3730a3"/>
+<text x="552.0" y="33" font-size="10" font-weight="700" fill="#3730a3" text-anchor="end">-0.1% forecast</text>
+<rect x="557.0" y="38" width="3.0" height="14" rx="2" fill="#c7cbe0"/>
+<text x="552.0" y="49" font-size="10" font-weight="700" fill="#5a6a8a" text-anchor="end">-0.1% prior</text>
+<text x="222" y="87" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Nominal wages y/y (Tue)</text>
+<rect x="560.0" y="68" width="114.0" height="14" rx="2" fill="#3730a3"/>
+<text x="679.0" y="79" font-size="10" font-weight="700" fill="#3730a3" text-anchor="start">+3.8% forecast</text>
+<rect x="560.0" y="84" width="132.0" height="14" rx="2" fill="#c7cbe0"/>
+<text x="697.0" y="95" font-size="10" font-weight="700" fill="#5a6a8a" text-anchor="start">+4.4% prior</text>
+<text x="222" y="133" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Real wages y/y (Tue)</text>
+<rect x="560.0" y="114" width="33.0" height="14" rx="2" fill="#3730a3"/>
+<text x="598.0" y="125" font-size="10" font-weight="700" fill="#3730a3" text-anchor="start">+1.1% forecast</text>
+<rect x="560.0" y="130" width="60.0" height="14" rx="2" fill="#c7cbe0"/>
+<text x="625.0" y="141" font-size="10" font-weight="700" fill="#5a6a8a" text-anchor="start">+2.0% prior</text>
+<text x="222" y="179" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Household spending y/y (Tue)</text>
+<rect x="497.0" y="160" width="63.0" height="14" rx="2" fill="#3730a3"/>
+<text x="492.0" y="171" font-size="10" font-weight="700" fill="#3730a3" text-anchor="end">-2.1% forecast</text>
+<rect x="356.0" y="176" width="204.0" height="14" rx="2" fill="#c7cbe0"/>
+<text x="351.0" y="187" font-size="10" font-weight="700" fill="#5a6a8a" text-anchor="end">-6.8% prior</text>
+<text x="222" y="225" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Corporate goods prices y/y (Thu)</text>
+<rect x="560.0" y="206" width="213.0" height="14" rx="2" fill="#3730a3"/>
+<text x="778.0" y="217" font-size="10" font-weight="700" fill="#3730a3" text-anchor="start">+7.1% forecast</text>
+<rect x="560.0" y="222" width="213.0" height="14" rx="2" fill="#c7cbe0"/>
+<text x="778.0" y="233" font-size="10" font-weight="700" fill="#5a6a8a" text-anchor="start">+7.1% prior</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Fed decision early Thu Tokyo time · Tankan Dec 14 · BOJ Dec 17-18 · USD/JPY ~160.7</text>
+</svg>
+      <div class="chart-note">Sources: Jiji average of 10 forecasters via Nippon.com (Dec 4); ING Asia Week Ahead (Dec 3). GDP prior is the preliminary estimate.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">企業物価指数<span class="annotation-card-en">PPI</span></div>
+        <div class="annotation-card-body">Seen at 7.1% Thursday.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">二次速報<span class="annotation-card-en">revised GDP</span></div>
+        <div class="annotation-card-body">Tuesday 8:30 a.m.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">個人消費<span class="annotation-card-en">consumption</span></div>
+        <div class="annotation-card-body">Seen -0.4% q/q.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #189 · DECEMBER 5, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
