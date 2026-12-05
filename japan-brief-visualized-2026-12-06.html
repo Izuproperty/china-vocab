@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #190 · Sunday, December 6, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #190 · December 6, 2026</div>
+    <div class="masthead-sub">Dai-ichi Life Adopts Mythos · NGK's ¥206.5bn Chip-Parts Expansion · Record Retail JGB Sales</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · CYBER</div>
+      <div class="card-num">36.5<span class="card-num-unit">m customers</span></div>
+      <div class="card-label">Dai-ichi Life records Mythos will help protect, from as early as February 2027</div>
+      <div class="card-delta delta-green">First Japanese insurer cleared</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMIS · NGK</div>
+      <div class="card-num">¥206.5<span class="card-num-unit">bn</span></div>
+      <div class="card-label">Capex to lift susceptor and chamber-part capacity by about 70%</div>
+      <div class="card-delta delta-amber">New Japan plants start 2029</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · JGBs</div>
+      <div class="card-num">¥10.3<span class="card-num-unit">tn</span></div>
+      <div class="card-label">Retail JGBs sold January-November, a record since 2003</div>
+      <div class="card-delta delta-red">Deposits grow 1.4% vs loans 5.2%</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Dai-ichi Life Will Point Anthropic's Mythos at the Systems Holding 36.5 Million Customers' Records, Starting as Early as February</div>
+    <div class="story-insight"><p>第一生命グループ (Daiichi Seimei Gurūpu, Dai-ichi Life Group) (TSE: 8750) plans to start using Anthropic's Claude Mythos as early as February 2027, Nikkei reported on December 4. The model will scan the systems that hold policyholder data, including addresses, email addresses and medical records for about 36.5 million domestic customers, and flag weaknesses so the insurer can patch them before an attacker finds them. Dai-ichi would be the first Japanese insurer publicly known to have been cleared to use Mythos. Anthropic limits the model to vetted organizations because the capability that finds 脆弱性 (zeijakusei, vulnerabilities) can also be used to exploit them. Financial terms and hosting arrangements were not disclosed.</p>
+        <br>
+        <p>Japanese access started with the banks. The three megabanks were cleared in May after a visit by US Treasury Secretary Scott Bessent, and in June the Japanese government and several banks were among about 150 organizations added to the program. The 金融庁 (Kin'yūchō, Financial Services Agency) has since set up a forum on Mythos-class threats. Insurers have their own reasons to follow. A breach at Aflac Life Insurance Japan earlier this year exposed the names and addresses of about 4.4 million people, and Trend Micro counted a record 233 reported サイバー攻撃 (saibā kōgeki, cyberattack) incidents in Japan in October, more than double the previous monthly high set in September 2024.</p>
+        <br>
+        <p>A life insurer sells contracts that run for decades, so a leak of medical records costs it in notification, compensation and FSA remediation and then again in lost new business. Dai-ichi's deployment gives the FSA a reference point when it asks other life and non-life insurers what tools they use to find holes in their own systems. For Anthropic, it adds a second regulated sector in Japan after banking, alongside Hitachi's rollout of Claude to about 290,000 staff and NTT Data's talks on an Osaka data center (Issues #137, #156). Two things could slow the spread: Anthropic decides who gets Mythos, and Tokyo's draft amendments to the AI Promotion Act would put new cyber duties on providers of advanced models (Issue #183).</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Dai-ichi Life will use Mythos from as early as February to find holes in systems holding 36.5 million customers' records, the first Japanese insurer publicly cleared to do so. After the Aflac Japan breach and a record October for cyber incidents, the FSA now has a benchmark to hold other insurers to, and Anthropic gains a second regulated sector in Japan after the megabanks.</div>
+    <div class="chart-box">
+      <div class="chart-title">Mythos in Japan: from the megabanks to Dai-ichi Life</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="50" y1="150" x2="820" y2="150" stroke="#c7cbe0" stroke-width="3"/>
+<line x1="70" y1="150" x2="70" y2="100" stroke="#818cf8" stroke-width="1.5"/>
+<circle cx="70" cy="150" r="6" fill="#818cf8"/>
+<text x="60" y="70" font-size="11" font-weight="700" fill="#818cf8" text-anchor="start">May 2026</text>
+<text x="60" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="start">Megabanks cleared</text>
+<text x="60" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="start">after Bessent visit</text>
+<line x1="200" y1="150" x2="200" y2="205" stroke="#818cf8" stroke-width="1.5"/>
+<circle cx="200" cy="150" r="6" fill="#818cf8"/>
+<text x="200" y="225" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">Jun 2026</text>
+<text x="200" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Govt and banks among</text>
+<text x="200" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">~150 new entities</text>
+<line x1="330" y1="150" x2="330" y2="100" stroke="#b91c1c" stroke-width="1.5"/>
+<circle cx="330" cy="150" r="6" fill="#b91c1c"/>
+<text x="330" y="70" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">Oct 2026</text>
+<text x="330" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Record 233 cyber</text>
+<text x="330" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="middle">incidents (Trend Micro)</text>
+<line x1="460" y1="150" x2="460" y2="205" stroke="#818cf8" stroke-width="1.5"/>
+<circle cx="460" cy="150" r="6" fill="#818cf8"/>
+<text x="460" y="225" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">Oct 30, 2026</text>
+<text x="460" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Tokyo asks for wider</text>
+<text x="460" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">cyber-model access</text>
+<line x1="600" y1="150" x2="600" y2="100" stroke="#3730a3" stroke-width="1.5"/>
+<circle cx="600" cy="150" r="6" fill="#3730a3"/>
+<text x="600" y="70" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 4, 2026</text>
+<text x="600" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Nikkei: Dai-ichi Life</text>
+<text x="600" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="middle">cleared for Mythos</text>
+<line x1="790" y1="150" x2="790" y2="205" stroke="#3730a3" stroke-width="1.5"/>
+<circle cx="790" cy="150" r="6" fill="#3730a3"/>
+<text x="800" y="225" font-size="11" font-weight="700" fill="#3730a3" text-anchor="end">Feb 2027</text>
+<text x="800" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="end">Deployment on systems</text>
+<text x="800" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="end">for 36.5M customers</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Not to scale · Aflac Life Japan breach earlier in 2026: ~4.4M people affected</text></svg>
+      <div class="chart-note">Sources: Nikkei via Reuters (Dec 4, 2026); Bloomberg and Nikkei (May 13, 2026); Adnkronos (Jun 2, 2026); Trend Micro. Spacing is schematic.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">脆弱性<span class="annotation-card-en">vulnerability</span></div>
+        <div class="annotation-card-body">Scan before attackers do.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">金融庁<span class="annotation-card-en">FSA</span></div>
+        <div class="annotation-card-body">Peer insurers next.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">サイバー攻撃<span class="annotation-card-en">cyberattack</span></div>
+        <div class="annotation-card-body">Record 233 in October.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">NGK Commits ¥206.5 Billion to Raise Capacity for Chip-Tool Ceramics and Chamber Parts by About 70%, With New Japanese Plants Due in 2029</div>
+    <div class="story-insight"><p>日本ガイシ (Nihon Gaishi, NGK Corporation) (TSE: 5333) said on December 1 that it will invest about ¥206.5 billion to raise output of two parts used inside wafer-processing tools by roughly 70%. About ¥175 billion goes to ceramic サセプタ (saseputa, susceptors), the plates that hold a wafer and control its temperature during deposition and etching. A new plant in 能美市 (Nomi-shi, Nomi City), Ishikawa Prefecture, takes ¥120 billion, including ¥70 billion announced in April. A ¥47 billion plant in Komaki, Aichi Prefecture, reuses the land, buildings and workers of NGK's closed NAS battery operation. Both start production in 2029, and ¥8 billion for existing sites such as Tajimi and Chita comes online in 2028. The remaining ¥31.5 billion is for metal chamber components: ¥24 billion for a new plant in Kulim, Malaysia, from 2028 and ¥7.5 billion in Arizona and California from 2027.</p>
+        <br>
+        <p>The Ishikawa project was selected for the GX regional co-creation subsidy. NGK put eligible costs at about ¥81.1 billion and requested ¥25 billion, an amount that has not been confirmed. The company began mass-producing ceramics for 半導体製造装置 (handōtai seizō sōchi, semiconductor manufacturing equipment) in 1996 and changed its English name from NGK Insulators in April. It targets group sales of ¥900 billion in fiscal 2030 and ¥1.3 trillion in fiscal 2035, up from ¥670.1 billion in fiscal 2025. President 小林茂 (Kobayashi Shigeru) called semiconductors social infrastructure with long-term growth, and the shares rose for four straight sessions after the announcement.</p>
+        <br>
+        <p>NGK sells these parts to equipment makers it does not name, so the plan is a bet that fab-tool spending stays high into the 2030s. Tokyo Electron expects the market for wafer-fab equipment at about $160 billion in 2026 and above $210 billion in 2027 (Issue #154), and tool makers need more susceptors and chamber parts for every additional etch and deposition system they ship. NGK has not disclosed its current output, so the 70% has no stated baseline, and most of the new Japanese capacity arrives in 2029, after the current AI spending cycle has been tested. October's 7.5% monthly drop in production machinery output, led by chip equipment (Issue #185), showed how quickly orders can soften. If that becomes a trend, NGK will carry the fixed costs of two new plants into a weaker market.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> NGK is spending ¥206.5 billion to add about 70% capacity in susceptors and chamber parts, with most of the new Japanese output arriving in 2029. The plan assumes fab-tool demand stays high beyond the current AI cycle. Confirmation of the ¥25 billion subsidy and any customer disclosure would firm up the return case.</div>
+    <div class="chart-box">
+      <div class="chart-title">NGK's ¥206.5 billion plan by site and start year (¥bn)</div>
+<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
+<line x1="330.0" y1="14" x2="330.0" y2="194" stroke="#e8eaf2" stroke-width="1"/>
+<text x="330.0" y="208" font-size="9" fill="#5a6a8a" text-anchor="middle">¥0bn</text>
+<line x1="473.3" y1="14" x2="473.3" y2="194" stroke="#e8eaf2" stroke-width="1"/>
+<text x="473.3" y="208" font-size="9" fill="#5a6a8a" text-anchor="middle">¥50bn</text>
+<line x1="616.7" y1="14" x2="616.7" y2="194" stroke="#e8eaf2" stroke-width="1"/>
+<text x="616.7" y="208" font-size="9" fill="#5a6a8a" text-anchor="middle">¥100bn</text>
+<line x1="760.0" y1="14" x2="760.0" y2="194" stroke="#e8eaf2" stroke-width="1"/>
+<text x="760.0" y="208" font-size="9" fill="#5a6a8a" text-anchor="middle">¥150bn</text>
+<text x="310" y="37" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Nomi, Ishikawa: susceptors (2029)</text>
+<rect x="330" y="20" width="344.0" height="24" rx="3" fill="#3730a3" opacity="0.85"/>
+<text x="680.0" y="37" font-size="11" font-weight="700" fill="#3730a3">¥120bn</text>
+<text x="310" y="73" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Komaki, Aichi: susceptors (2029)</text>
+<rect x="330" y="56" width="134.7" height="24" rx="3" fill="#3730a3" opacity="0.85"/>
+<text x="470.7" y="73" font-size="11" font-weight="700" fill="#3730a3">¥47bn</text>
+<text x="310" y="109" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Existing Japan sites (2028)</text>
+<rect x="330" y="92" width="22.9" height="24" rx="3" fill="#818cf8" opacity="0.85"/>
+<text x="358.9" y="109" font-size="11" font-weight="700" fill="#818cf8">¥8bn</text>
+<text x="310" y="145" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Kulim, Malaysia: chamber parts (2028)</text>
+<rect x="330" y="128" width="68.8" height="24" rx="3" fill="#be185d" opacity="0.85"/>
+<text x="404.8" y="145" font-size="11" font-weight="700" fill="#be185d">¥24bn</text>
+<text x="310" y="181" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Arizona/California: chamber parts (2027)</text>
+<rect x="330" y="164" width="21.5" height="24" rx="3" fill="#be185d" opacity="0.85"/>
+<text x="357.5" y="181" font-size="11" font-weight="700" fill="#be185d">¥7.5bn</text>
+<text x="430" y="234" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Total ¥206.5bn · ~70% more capacity · ¥25bn GX subsidy requested for Ishikawa</text></svg>
+      <div class="chart-note">Sources: NGK release (Dec 1, 2026) via DigiTimes, KuCoin News and JAPAN.co.jp. Ishikawa total includes ¥70bn announced in April.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">サセプタ<span class="annotation-card-en">susceptor</span></div>
+        <div class="annotation-card-body">~70% more capacity.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">補助金<span class="annotation-card-en">subsidy</span></div>
+        <div class="annotation-card-body">¥25bn request pending.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">半導体製造装置<span class="annotation-card-en">chip equipment</span></div>
+        <div class="annotation-card-body">Orders dipped in October.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Households Buy a Record ¥10.3 Trillion of Retail JGBs Through November as Five-Year Coupons Pass 2%</div>
+    <div class="story-insight"><p>Japan sold ¥10.3 trillion of 個人向け国債 (kojin muke kokusai, retail JGBs) from January through November, the most for any year since the program began in 2003, Bloomberg reported on December 4. November alone brought ¥2.03 trillion, the largest monthly total since 2006. The bonds come as three- and five-year fixed-rate issues and a 10-year floater, sold in ¥10,000 units and generally not redeemable in the first year. November's five-year issue paid a pretax coupon of 2.39%. As of December 1, ordinary deposits at the three megabanks paid 0.5% and their 10-year time deposits 1.35%, so the bond beat the best 預金金利 (yokin kinri, deposit rate) by more than a point. SBI Securities said demand jumped once the five-year coupon passed 2%.</p>
+        <br>
+        <p>The 財務省 (Zaimushō, Ministry of Finance) needs new buyers. The BOJ is cutting its monthly JGB purchases by ¥200 billion each quarter through March 2027, and officials told primary dealers last month that any extra borrowing should lean toward shorter maturities (Issue #184), which is where retail bonds sit. Households hold ¥1,132 trillion in cash and deposits but only ¥21.9 trillion of government bonds, about 2.2% of the market. Barclays estimates their holdings could rise by up to ¥80 trillion, and Morgan Stanley MUFG Securities sees ¥50 trillion by fiscal 2030 if yields hold. Finance Minister 片山さつき (Katayama Satsuki) said meeting savers' 資産形成 (shisan keisei, asset building) needs would be very positive, while Mizuho Bank's Masayuki Nakajima said foreign investors, especially hedge funds, are hard to count on as stable buyers.</p>
+        <br>
+        <p>The money comes out of bank deposits. BOJ data show bank loans grew 5.2% in October while deposits grew 1.4%, so each trillion yen that savers move into government bonds widens a funding gap banks then have to close by paying more for deposits. Analysts say the buyers are conservative savers moving cash out of bank accounts, and few of them would have bought US stocks instead, so the flow gives the yen no support. A BOJ hike to 1.5% on December 18 would lift market yields and, with them, the coupons on the January retail issues, which makes deposit pricing at the megabanks the next figure to watch.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Retail JGB coupons now beat megabank deposit rates by more than a point, and households bought a record ¥10.3 trillion this year. That gives the Finance Ministry a buyer at the short end as the BOJ steps back, and the cost shows up as slower deposit growth at banks whose loans already grow 5.2% a year.</div>
+    <div class="chart-box">
+      <div class="chart-title">What savers can earn: deposits vs retail and market JGBs (%)</div>
+<svg viewBox="0 0 860 214" xmlns="http://www.w3.org/2000/svg">
+<line x1="330.0" y1="14" x2="330.0" y2="158" stroke="#e8eaf2" stroke-width="1"/>
+<text x="330.0" y="172" font-size="9" fill="#5a6a8a" text-anchor="middle">0%</text>
+<line x1="473.3" y1="14" x2="473.3" y2="158" stroke="#e8eaf2" stroke-width="1"/>
+<text x="473.3" y="172" font-size="9" fill="#5a6a8a" text-anchor="middle">1%</text>
+<line x1="616.7" y1="14" x2="616.7" y2="158" stroke="#e8eaf2" stroke-width="1"/>
+<text x="616.7" y="172" font-size="9" fill="#5a6a8a" text-anchor="middle">2%</text>
+<line x1="760.0" y1="14" x2="760.0" y2="158" stroke="#e8eaf2" stroke-width="1"/>
+<text x="760.0" y="172" font-size="9" fill="#5a6a8a" text-anchor="middle">3%</text>
+<text x="310" y="37" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Megabank ordinary deposit</text>
+<rect x="330" y="20" width="71.7" height="24" rx="3" fill="#c7cbe0" opacity="0.85"/>
+<text x="407.7" y="37" font-size="11" font-weight="700" fill="#5a6a8a">0.50%</text>
+<text x="310" y="73" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Megabank 10-yr time deposit</text>
+<rect x="330" y="56" width="193.5" height="24" rx="3" fill="#818cf8" opacity="0.85"/>
+<text x="529.5" y="73" font-size="11" font-weight="700" fill="#818cf8">1.35%</text>
+<text x="310" y="109" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">5-yr retail JGB coupon (Nov, pretax)</text>
+<rect x="330" y="92" width="342.6" height="24" rx="3" fill="#3730a3" opacity="0.85"/>
+<text x="678.6" y="109" font-size="11" font-weight="700" fill="#3730a3">2.39%</text>
+<text x="310" y="145" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">10-yr JGB yield (Dec 3)</text>
+<rect x="330" y="128" width="399.2" height="24" rx="3" fill="#b45309" opacity="0.85"/>
+<text x="735.2" y="145" font-size="11" font-weight="700" fill="#b45309">2.785%</text>
+<text x="430" y="198" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Retail JGB sales Jan-Nov: ¥10.3tn record · November ¥2.03tn, most since 2006</text></svg>
+      <div class="chart-note">Sources: Bloomberg via Seoul Economic Daily (Dec 4-5, 2026); megabank rates as of Dec 1; 10-yr JGB yield Dec 3.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">個人向け国債<span class="annotation-card-en">retail JGBs</span></div>
+        <div class="annotation-card-body">Record ¥10.3tn.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">預金金利<span class="annotation-card-en">deposit rate</span></div>
+        <div class="annotation-card-body">Bank repricing after Dec 18.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">資金流出<span class="annotation-card-en">deposit outflow</span></div>
+        <div class="annotation-card-body">Loans outpace deposits.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #190 · DECEMBER 6, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
