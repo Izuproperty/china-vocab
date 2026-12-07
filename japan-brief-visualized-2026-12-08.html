@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #192 · Tuesday, December 8, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #192 · December 8, 2026</div>
+    <div class="masthead-sub">NTT Data Seeks Lenders · SDF Ranges Open to Drone Makers · Forex Account Funds the Food Tax Cut</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · NTT DATA</div>
+      <div class="card-num">80<span class="card-num-unit">% debt</span></div>
+      <div class="card-label">Share of a US data center campus lenders could fund, per CEO Nakayama</div>
+      <div class="card-delta delta-green">3GW target by 2030</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-robotics">INDUSTRIAL · DRONES</div>
+      <div class="card-num">80,000<span class="card-num-unit">/yr</span></div>
+      <div class="card-label">METI goal for domestically made drones by 2030; SDF ranges to open</div>
+      <div class="card-delta delta-amber">No purchase volumes yet</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · FISCAL</div>
+      <div class="card-num">¥4.3<span class="card-num-unit">tn/yr</span></div>
+      <div class="card-label">Cost of the food tax cut, to be paid from the forex account surplus</div>
+      <div class="card-delta delta-red">No new deficit bonds</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">NTT Data Will Bring In Lenders and Equity Partners for Its Overseas Data Centers, With Debt Covering Up to 80% of a US Campus</div>
+    <div class="story-insight"><p>NTTデータ (NTT Dēta, NTT Data), wholly owned by NTT (TSE: 9432) since 2025, wants outside investors to share the cost of its data centers in the US, Europe and Asia. Chief executive 中山和彦 (Nakayama Kazuhiko) told Bloomberg at its Tokyo Invest event on December 7 that lenders could fund up to 80% of a US data center campus, and that the company is also weighing equity investors and joint ventures. He said an announcement on how one US site will be financed is coming soon. NTT Data has so far paid for most of its buildout from its own balance sheet, its 自己資金 (jiko shikin, own funds). It spent $634 million on capital expenditure in its latest quarter and expects to spend about $3.1 billion this year.</p>
+        <br>
+        <p>The financing change serves a target of 3 gigawatts online by 2030. NTT Data ran about 1,755MW in September and aims for about 2,040MW by March 2027 (Issue #159), so it still has to add roughly another gigawatt in the three years after that. Nakayama said "the whole game is changing" and described a market led more by finance firms than by operators. He named AirTrunk, which Blackstone bought in 2024, as the type of rival that can build quickly because a private equity owner funds it. Project-level 借入 (kariire, borrowing) lets a developer start each campus with a small equity check and repay lenders from tenant rents.</p>
+        <br>
+        <p>Outside money lets NTT Data keep adding capacity while holding down the group's own capital spending. In return it gives partners a share of the rent from each campus, so group earnings grow more slowly than capacity. AI infrastructure financing drew closer scrutiny in the past week, after OpenAI's funding round stalled and short sellers questioned SoftBank Group's leverage (Issues #188, #191). Most of NTT Data's signed capacity is leased to large cloud companies, which should make its projects easier to finance than campuses built for a single AI lab. At home, grid connections in Inzai take eight to ten years and the possible Osaka site for Anthropic of up to 500MW (Issue #137) depends on on-site power, so overseas sites, where power can be contracted faster, will supply most of the extra gigawatt.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> NTT Data will fund new overseas campuses with up to 80% debt plus outside equity, so it can chase 3GW by 2030 without NTT paying the whole bill. Partners take a share of each campus's rent, so earnings grow more slowly than capacity. The terms of the first US deal will show how much income NTT Data keeps.</div>
+    <div class="chart-box">
+      <div class="chart-title">NTT Data capacity online vs target</div>
+<svg viewBox="0 0 860 178" xmlns="http://www.w3.org/2000/svg">
+<line x1="330.0" y1="14" x2="330.0" y2="122" stroke="#e8eaf2" stroke-width="1"/>
+<text x="330.0" y="136" font-size="9" fill="#5a6a8a" text-anchor="middle">0 MW</text>
+<line x1="452.9" y1="14" x2="452.9" y2="122" stroke="#e8eaf2" stroke-width="1"/>
+<text x="452.9" y="136" font-size="9" fill="#5a6a8a" text-anchor="middle">1000</text>
+<line x1="575.7" y1="14" x2="575.7" y2="122" stroke="#e8eaf2" stroke-width="1"/>
+<text x="575.7" y="136" font-size="9" fill="#5a6a8a" text-anchor="middle">2000</text>
+<line x1="698.6" y1="14" x2="698.6" y2="122" stroke="#e8eaf2" stroke-width="1"/>
+<text x="698.6" y="136" font-size="9" fill="#5a6a8a" text-anchor="middle">3000</text>
+<text x="310" y="37" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Sep 2026 (actual)</text>
+<rect x="330" y="20" width="215.6" height="24" rx="3" fill="#818cf8" opacity="0.85"/>
+<text x="551.6" y="37" font-size="11" font-weight="700" fill="#818cf8">~1,755MW</text>
+<text x="310" y="73" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Mar 2027 (target)</text>
+<rect x="330" y="56" width="250.6" height="24" rx="3" fill="#3730a3" opacity="0.85"/>
+<text x="586.6" y="73" font-size="11" font-weight="700" fill="#3730a3">~2,040MW</text>
+<text x="310" y="109" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">2030 (target)</text>
+<rect x="330" y="92" width="368.6" height="24" rx="3" fill="#be185d" opacity="0.85"/>
+<text x="704.6" y="109" font-size="11" font-weight="700" fill="#be185d">3,000MW</text>
+<text x="430" y="162" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Megawatts online · lenders could fund up to 80% of a US campus</text></svg>
+      <div class="chart-note">Sources: Bloomberg via The Japan Times and WiseVoter (Dec 7, 2026); NTT Data H1 results (Nov 2026).</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">借入<span class="annotation-card-en">borrowing</span></div>
+        <div class="annotation-card-body">Up to 80% of a US campus.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">共同出資<span class="annotation-card-en">co-investment</span></div>
+        <div class="annotation-card-body">First US deal announcement.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">受電容量<span class="annotation-card-en">grid capacity</span></div>
+        <div class="annotation-card-body">Inzai waits of 8-10 years.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 2 · INDUSTRIAL</div>
+    <div class="story-headline">The Defense Ministry Will Let Drone Makers Test at SDF Ranges Without a Contract and Will Help Pay for Surge Production Lines</div>
+    <div class="story-insight"><p>The 防衛省 (Bōeishō, Ministry of Defense) will let drone makers use Self-Defense Force 演習場 (enshūjō, training grounds) for test flights even if they hold no development or production contract, the Nikkei reported in its December 7 morning edition. Under current rules a company can work on SDF land only after it signs a contract with the ministry. The ministry also plans to subsidize production equipment that companies can switch on for emergency surge output and to invest in startups. From fiscal 2027 it wants SDF units to try equipment still in development and send feedback to the makers. Companies would fly around the SDF's own exercise schedule, and the plan is expected to appear in the security documents due by the end of December.</p>
+        <br>
+        <p>Japan's drone startups have lacked places to fly. Civil aviation rules restrict flights beyond visual line of sight and over populated areas, so young companies have found it hard to test heavier airframes, groups of drones or jamming-resistant links before they win a ministry contract, and without test data they have trouble winning one. The ministry's plan builds on a METI program. METI listed drones as a 特定重要物資 (tokutei jūyō busshi, specified critical material) under the economic security law, set aside about ¥13.9 billion to cover up to half of R&amp;D and plant costs for airframes, motors, batteries and standard parts, and set a goal of about 80,000 domestically made 無人機 (mujinki, unmanned aircraft) a year by 2030. Chinese makers have supplied more than 90% of Japan's market. In August the 防衛装備庁 (Bōei Sōbichō, Acquisition, Technology and Logistics Agency) signed a mass-production contract under its fast-track program to buy interceptor drones.</p>
+        <br>
+        <p>Small listed drone makers moved on the report. テラドローン (Tera Dorōn, Terra Drone) (TSE: 278A) rebounded after three days of losses on December 7, and ACSL (TSE: 6232) and Blue Innovation (TSE: 5597) also rose. The subsidy for surge lines matters more for their margins than range access does, because the state would pay for capacity that sits idle in peacetime. The reports give no purchase volumes, and order volumes will decide these companies' revenue. Domestic airframes still rely on imported motors, batteries and flight controllers, which is why METI's subsidy targets those parts. The FY2027 budget, due in late December, will show whether Tokyo funds purchases at the scale its 2030 goal implies.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Free range access and subsidized surge lines cut the cost of becoming a defense drone supplier, and METI's goal of about 80,000 domestic units a year by 2030 sets the scale. Purchase volumes are still missing, so the late-December FY2027 budget and security documents will decide whether Terra Drone and ACSL get orders to match.</div>
+    <div class="chart-box">
+      <div class="chart-title">Japan's drone industrial policy, step by step</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="50" y1="150" x2="820" y2="150" stroke="#c7cbe0" stroke-width="3"/>
+<line x1="80" y1="150" x2="80" y2="100" stroke="#818cf8" stroke-width="1.5"/>
+<circle cx="80" cy="150" r="6" fill="#818cf8"/>
+<text x="70" y="70" font-size="11" font-weight="700" fill="#818cf8" text-anchor="start">FY2025 supp.</text>
+<text x="70" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="start">METI drone subsidy</text>
+<text x="70" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="start">~¥13.9bn</text>
+<line x1="220" y1="150" x2="220" y2="205" stroke="#818cf8" stroke-width="1.5"/>
+<circle cx="220" cy="150" r="6" fill="#818cf8"/>
+<text x="220" y="225" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">Aug 2026</text>
+<text x="220" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">ATLA interceptor</text>
+<text x="220" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">drone production deal</text>
+<line x1="360" y1="150" x2="360" y2="100" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="360" cy="150" r="6" fill="#b45309"/>
+<text x="360" y="70" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">Oct 2026</text>
+<text x="360" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="middle">MoD calls for</text>
+<text x="360" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="middle">drone startups</text>
+<line x1="500" y1="150" x2="500" y2="205" stroke="#3730a3" stroke-width="1.5"/>
+<circle cx="500" cy="150" r="6" fill="#3730a3"/>
+<text x="500" y="225" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 7, 2026</text>
+<text x="500" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Nikkei: SDF ranges</text>
+<text x="500" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">open, no contract</text>
+<line x1="640" y1="150" x2="640" y2="100" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="640" cy="150" r="6" fill="#b45309"/>
+<text x="640" y="70" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">FY2027</text>
+<text x="640" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="middle">SDF units test</text>
+<text x="640" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="middle">prototypes</text>
+<line x1="780" y1="150" x2="780" y2="205" stroke="#be185d" stroke-width="1.5"/>
+<circle cx="780" cy="150" r="6" fill="#be185d"/>
+<text x="790" y="225" font-size="11" font-weight="700" fill="#be185d" text-anchor="end">2030</text>
+<text x="790" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="end">Goal: ~80,000</text>
+<text x="790" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="end">units a year</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Not to scale · Chinese makers have supplied over 90% of Japan's drone market</text></svg>
+      <div class="chart-note">Sources: Nikkei (Dec 7, 2026) via Yahoo! Finance Japan; PNI News; METI; ATLA (Aug 25, 2026). Spacing is schematic.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">演習場<span class="annotation-card-en">training ground</span></div>
+        <div class="annotation-card-body">Open without a contract.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">防衛装備庁<span class="annotation-card-en">ATLA</span></div>
+        <div class="annotation-card-body">Purchase volumes in FY2027.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">無人機<span class="annotation-card-en">drones</span></div>
+        <div class="annotation-card-body">Motors and batteries imported.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Takaichi Says the Forex Reserve Account's Surplus Will Fund the Two-Year Food Tax Cut, With No New Deficit Bonds</div>
+    <div class="story-insight"><p>Prime Minister 高市早苗 (Takaichi Sanae) told an upper house special committee on December 7 that the government will not issue deficit bonds to pay for its two-year cut in the 食料品消費税 (shokuryōhin shōhizei, consumption tax on food), which Jiji puts at about ¥4.3 trillion a year. She said the government would move the entire surplus of the 外為特会 (Gaitame Tokkai, Foreign Exchange Fund Special Account), which holds Japan's currency reserves and pays for intervention, into the general budget for two or three years. Tax revenue above forecasts, cuts to special tax breaks and subsidies, and money returned from long-idle government funds would cover the rest, with details set during budget compilation. It was the first time she named the forex account as a source. Asked by Shuichi Hara of the Democratic Party for the People what happens if the money falls short, she said she was not working on that assumption.</p>
+        <br>
+        <p>The account posted a 剰余金 (jōyokin, surplus) of about ¥5.1 trillion in fiscal 2025, earned mostly as interest on its foreign bonds. Each year part of that surplus goes to the general budget and part stays in the account as 積立金 (tsumitatekin, reserve fund) to absorb currency losses. Handing over all of it would cover the tax cut in a year like fiscal 2025, but the surplus shrinks if foreign yields fall, and this year's record dollar sales (Issue #187) leave fewer bonds earning interest. Takaichi also sized the 給付付き税額控除 (kyūfu-tsuki zeigaku kōjo, refundable tax credit) meant to follow the cut: up to about ¥100,000 a year per working spouse plus about ¥40,000 per child, or ¥280,000 for a dual-income family of four, fully running in fiscal 2029 at ¥2.5 trillion to ¥3 trillion a year. The tax bill is now before the upper house, where the LDP lacks a majority, so the DPFP and Komeito will decide whether it passes.</p>
+        <br>
+        <p>Paying for the cut without new bonds keeps FY2027 issuance near the roughly ¥40 trillion benchmark the Finance Ministry has discussed (Issue #184), which helps super-long JGBs after weak auctions. The forex account absorbs the cost instead. If it hands over its whole surplus for two or three years, its reserve fund stops growing while USD/JPY trades near 160 and the Finance Ministry warns of intervention. The dollars available for intervention stay the same, but a thinner reserve fund gives the account less room to absorb losses if the yen later strengthens. The refundable credit has no named funding source, so the bond-supply question returns in fiscal 2029, when the forex transfers have ended and the credit's ¥2.5-3 trillion yearly cost begins. Today's revised July-September GDP and October wage data, both due before 9:00, will show how much support household spending needs.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Takaichi is paying for a ¥4.3 trillion-a-year tax cut with interest earned in the forex account, so JGB supply stays steady during the cut. The account's reserve fund stops growing while the yen sits near 160, and the refundable credit costing ¥2.5-3 trillion a year from fiscal 2029 has no funding source yet.</div>
+    <div class="chart-box">
+      <div class="chart-title">Annual cost vs the forex account surplus</div>
+<svg viewBox="0 0 860 178" xmlns="http://www.w3.org/2000/svg">
+<line x1="330.0" y1="14" x2="330.0" y2="122" stroke="#e8eaf2" stroke-width="1"/>
+<text x="330.0" y="136" font-size="9" fill="#5a6a8a" text-anchor="middle">¥0</text>
+<line x1="473.3" y1="14" x2="473.3" y2="122" stroke="#e8eaf2" stroke-width="1"/>
+<text x="473.3" y="136" font-size="9" fill="#5a6a8a" text-anchor="middle">¥2tn</text>
+<line x1="616.7" y1="14" x2="616.7" y2="122" stroke="#e8eaf2" stroke-width="1"/>
+<text x="616.7" y="136" font-size="9" fill="#5a6a8a" text-anchor="middle">¥4tn</text>
+<line x1="760.0" y1="14" x2="760.0" y2="122" stroke="#e8eaf2" stroke-width="1"/>
+<text x="760.0" y="136" font-size="9" fill="#5a6a8a" text-anchor="middle">¥6tn</text>
+<text x="310" y="37" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Food tax cut, cost per year</text>
+<rect x="330" y="20" width="308.2" height="24" rx="3" fill="#b45309" opacity="0.85"/>
+<text x="644.2" y="37" font-size="11" font-weight="700" fill="#b45309">~¥4.3tn</text>
+<text x="310" y="73" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Forex account surplus, FY2025</text>
+<rect x="330" y="56" width="365.5" height="24" rx="3" fill="#3730a3" opacity="0.85"/>
+<text x="701.5" y="73" font-size="11" font-weight="700" fill="#3730a3">~¥5.1tn</text>
+<text x="310" y="109" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Refundable credit from FY2029</text>
+<rect x="330" y="92" width="215.0" height="24" rx="3" fill="#be185d" opacity="0.85"/>
+<text x="551.0" y="109" font-size="11" font-weight="700" fill="#be185d">¥2.5-3tn, no funding named</text>
+<text x="430" y="162" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">¥ trillion per year · surplus to go to the budget for 2-3 years</text></svg>
+      <div class="chart-note">Sources: Jiji via Nippon.com (Dec 7, 2026); TV Asahi via KSB; Bloomberg.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">剰余金<span class="annotation-card-en">surplus</span></div>
+        <div class="annotation-card-body">All of it to the budget.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">食料品消費税<span class="annotation-card-en">food tax</span></div>
+        <div class="annotation-card-body">DPFP and Komeito votes.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">積立金<span class="annotation-card-en">reserve fund</span></div>
+        <div class="annotation-card-body">Stops growing at ¥160.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #192 · DECEMBER 8, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
