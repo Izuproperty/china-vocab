@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #203 · December 8, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #203 · December 8, 2026</div>
+    <div class="masthead-sub">DeepSeek Buys Into a Robot Start-Up · BI Sees the AI Gap Reopening · Reserves Dip as Gold Buying Slows</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · EMBODIED AI</div>
+      <div class="card-num">1.25<span class="card-num-unit">%</span></div>
+      <div class="card-label">DeepSeek's stake in Shanghai robot start-up Wenyu Walli, founded Aug 2026 (registered Dec 7)</div>
+      <div class="card-delta delta-amber">Round size undisclosed</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · CHIPS</div>
+      <div class="card-num">3<span class="card-num-unit">%</span></div>
+      <div class="card-label">US-China top-model performance gap in September, per Bloomberg Intelligence (Dec 6)</div>
+      <div class="card-delta delta-red">Seen widening in 2027</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE · RESERVES</div>
+      <div class="card-num">−$21.0<span class="card-num-unit">B</span></div>
+      <div class="card-label">Change in FX reserves in November, to $3.3841T; gold +640K oz, 25th month (Dec 7)</div>
+      <div class="card-delta delta-green">Driven by valuation</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH · EMBODIED AI</div>
+    <div class="story-headline">DeepSeek Takes a 1.25% Stake in Wenyu Walli, a Four-Month-Old Shanghai Robotics Start-Up, Adding to Its Unitree Bet</div>
+    <div class="story-insight">
+      <p>DeepSeek (深度求索) appears on the register of Shanghai Wenyu Walli (温宇瓦力) with 1.25%, for ¥13,789 ($2,060) of registered capital. The founder-controller (实际控制人) He Mu holds 45.37%; Centurium and Ancient Spark also joined.</p>
+      <br>
+      <p>It follows a ¥140.8M ($21.0M) Unitree IPO placement and Dec 1 embodied-intelligence (具身智能) hiring. No price, valuation or product disclosed.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> A cheap seed stake gives DeepSeek early access to robot hardware and data. A disclosed round size, named team, or a DeepSeek robot model would show how far it intends to go.</div>
+    <div class="chart-box">
+      <div class="chart-title">Who Owns Wenyu Walli, and How DeepSeek Got Here</div>
+      <svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">WENYU WALLI REGISTERED CAPITAL ¥1.102M ($164,000), BY HOLDER</text>
+<rect x="30" y="38" width="344.8" height="38" fill="#1a1a2e" opacity="0.75"/>
+<text x="202.4" y="62" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">He Mu (actual controller) 45.37%</text>
+<rect x="374.8" y="38" width="405.7" height="38" fill="#9a8a7a" opacity="0.6"/>
+<text x="577.7" y="62" font-size="11.5" fill="#1a1a2e" text-anchor="middle">Walli No.1 LP, Ancient Spark, Centurium: 53.38% combined</text>
+<rect x="780.5" y="38" width="9.5" height="38" fill="#c0392b"/>
+<line x1="785.0" y1="78" x2="785.0" y2="96" stroke="#c0392b"/>
+<text x="790.0" y="110" font-size="12" font-weight="700" fill="#c0392b" text-anchor="end">DeepSeek 1.25% · ¥13,789 ($2,060) registered capital</text>
+<text x="30" y="148" font-size="11" font-weight="700" fill="#5a6a8a">DEEPSEEK'S EMBODIED-AI STEPS, 2026</text>
+<line x1="60" y1="200" x2="780" y2="200" stroke="#1a1a2e"/>
+<circle cx="90" cy="200" r="7" fill="#9a8a7a"/><text x="90" y="182" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">May</text><text x="90" y="222" font-size="10.5" fill="#5a6a8a" text-anchor="middle">Liang: embodied AI</text><text x="90" y="236" font-size="10.5" fill="#5a6a8a" text-anchor="middle">"ultimate direction"</text>
+<circle cx="300" cy="200" r="9" fill="#b45309"/><text x="300" y="182" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">Aug</text><text x="300" y="222" font-size="10.5" fill="#5a6a8a" text-anchor="middle">Unitree IPO placement</text><text x="300" y="236" font-size="10.5" fill="#5a6a8a" text-anchor="middle">¥140.8M ($21.0M)</text>
+<circle cx="540" cy="200" r="7" fill="#9a8a7a"/><text x="540" y="182" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">Dec 1</text><text x="540" y="222" font-size="10.5" fill="#5a6a8a" text-anchor="middle">Embodied-AI</text><text x="540" y="236" font-size="10.5" fill="#5a6a8a" text-anchor="middle">job postings</text>
+<circle cx="740" cy="200" r="9" fill="#c0392b"/><text x="740" y="182" font-size="11" font-weight="700" fill="#c0392b" text-anchor="middle">Dec 7</text><text x="740" y="222" font-size="10.5" fill="#5a6a8a" text-anchor="middle">Wenyu Walli stake</text><text x="740" y="236" font-size="10.5" fill="#5a6a8a" text-anchor="middle">registered</text>
+<text x="30" y="270" font-size="10" fill="#9a8a7a">Source: Qichacha records via Securities Times and AIBase (Dec 7, 2026). Registered capital is par value, not the price paid; round size undisclosed.</text>
+<text x="30" y="286" font-size="10" fill="#9a8a7a">USD at ¥6.71/$ (PBOC central parity 6.7050, Dec 4, 2026). Timeline spacing is illustrative.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · DIRECTION</div>
+        <div class="annotation-card-zh">具身智能<span class="annotation-card-en">jùshēn zhìnéng · embodied intelligence</span></div>
+        <div class="annotation-card-body">Stake, hiring and Unitree tie point the same way.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · DISCLOSURE</div>
+        <div class="annotation-card-zh">实际控制人<span class="annotation-card-en">shíjì kòngzhìrén · actual controller</span></div>
+        <div class="annotation-card-body">Founding team, product and round size.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · CAPITAL SOURCE</div>
+        <div class="annotation-card-zh">温宇瓦力<span class="annotation-card-en">Wēnyǔ Wǎlì · Wenyu Walli</span></div>
+        <div class="annotation-card-body">Offshore co-investors may draw NDRC LP scrutiny.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 2 · AI &amp; TECH · CHIPS</div>
+    <div class="story-headline">Bloomberg Intelligence Says China's AI Gap With the US, Down to 3% in September, Will Widen Again in 2027 Under the November Chip Curbs</div>
+    <div class="story-insight">
+      <p>Bloomberg Intelligence (彭博行业研究) said on Dec 6 the US-China model gap, as small as 3% in September, will widen in 2027 under November export controls (出口管制) that also limit remote access (远程访问).</p>
+      <br>
+      <p>It sees China's AI industry cash-negative through 2030 and flags IPO delays at Moonshot (月之暗面) and DeepSeek.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Compute-renting independents carry the most risk. Frontier models trained wholly on domestic chips would be the strongest evidence against the forecast.</div>
+    <div class="chart-box">
+      <div class="chart-title">The Gap BI Says Will Reopen</div>
+      <svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">TOP CHINESE MODEL VS TOP US MODEL: PERFORMANCE GAP</text>
+<line x1="40" y1="220" x2="470" y2="220" stroke="#1a1a2e"/>
+<rect x="60" y="70.0" width="70" height="150.0" fill="#9a8a7a"/><text x="95" y="62.0" font-size="14" font-weight="700" fill="#9a8a7a" text-anchor="middle">15%</text><text x="95" y="238" font-size="11" fill="#1a1a2e" text-anchor="middle">Early 2026</text><text x="95" y="252" font-size="9.5" fill="#9a8a7a" text-anchor="middle">benchmark tracker</text>
+<rect x="180" y="130.0" width="70" height="90.0" fill="#b45309"/><text x="215" y="122.0" font-size="14" font-weight="700" fill="#b45309" text-anchor="middle">9%</text><text x="215" y="238" font-size="11" fill="#1a1a2e" text-anchor="middle">May 2026</text><text x="215" y="252" font-size="9.5" fill="#9a8a7a" text-anchor="middle">benchmark tracker</text>
+<rect x="300" y="190.0" width="70" height="30.0" fill="#166534"/><text x="335" y="182.0" font-size="14" font-weight="700" fill="#166534" text-anchor="middle">3%</text><text x="335" y="238" font-size="11" fill="#1a1a2e" text-anchor="middle">Sep 2026</text><text x="335" y="252" font-size="9.5" fill="#9a8a7a" text-anchor="middle">Bloomberg Intelligence</text>
+<rect x="400" y="60" width="70" height="160" fill="none" stroke="#c0392b" stroke-dasharray="5 4"/>
+<text x="435" y="140" font-size="22" font-weight="700" fill="#c0392b" text-anchor="middle">↑</text>
+<text x="435" y="238" font-size="11" fill="#c0392b" text-anchor="middle" font-weight="700">2027</text>
+<text x="435" y="252" font-size="9.5" fill="#c0392b" text-anchor="middle">BI: widens</text>
+<rect x="500" y="40" width="300" height="200" rx="6" fill="#fff" stroke="#e0d8d0"/>
+<text x="516" y="64" font-size="11" font-weight="700" fill="#b45309">EXPOSURE CITED BY BI</text>
+<circle cx="522" cy="86" r="4" fill="#c0392b"/><text x="534" y="90" font-size="11" fill="#1a1a2e">Moonshot, DeepSeek: IPO plans may slip</text>
+<circle cx="522" cy="110" r="4" fill="#b45309"/><text x="534" y="114" font-size="11" fill="#1a1a2e">ByteDance: 300MW Brazil site, loans delayed</text>
+<circle cx="522" cy="134" r="4" fill="#b45309"/><text x="534" y="138" font-size="11" fill="#1a1a2e">Tencent: training to slow</text>
+<circle cx="522" cy="158" r="4" fill="#b45309"/><text x="534" y="162" font-size="11" fill="#1a1a2e">Alibaba: cloud slower until T-Head ramps</text>
+<text x="516" y="196" font-size="24" font-weight="700" fill="#c0392b">2030</text>
+<text x="590" y="190" font-size="10.5" fill="#1a1a2e">China AI industry stays</text>
+<text x="590" y="204" font-size="10.5" fill="#1a1a2e">cash-negative at least until then</text>
+<text x="30" y="276" font-size="10" fill="#9a8a7a">Source: Bloomberg Intelligence (Dec 6, 2026) via Bloomberg, Seoul Economic Daily (Dec 7).</text>
+<text x="30" y="292" font-size="10" fill="#9a8a7a">Early-2026 and May bars come from a separate tracker with a different method, so bars are not strictly comparable.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · DOMESTIC SHIFT</div>
+        <div class="annotation-card-zh">国产芯片<span class="annotation-card-en">guóchǎn xīnpiàn · domestic chips</span></div>
+        <div class="annotation-card-body">M4 and V4 already run on Ascend and T-Head.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · FEB 17</div>
+        <div class="annotation-card-zh">远程访问<span class="annotation-card-en">yuǎnchéng fǎngwèn · remote access</span></div>
+        <div class="annotation-card-body">BIS licence deadline for offshore compute.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · CASH BURN</div>
+        <div class="annotation-card-zh">烧钱<span class="annotation-card-en">shāoqián · cash burn</span></div>
+        <div class="annotation-card-body">Cash-negative to 2030 means repeated equity raises.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 3 · FINANCE · RESERVES</div>
+    <div class="story-headline">China's FX Reserves Fall $21 Billion to $3.384 Trillion in November as the PBOC Adds Gold for a 25th Month at a Slower Pace</div>
+    <div class="story-insight">
+      <p>SAFE (国家外汇管理局) said FX reserves (外汇储备) fell $21.0B to $3.3841T in November on a stronger dollar index (美元指数) and asset prices.</p>
+      <br>
+      <p>The PBOC added 640K oz of gold (黄金储备), its 25th straight month but below October's 830K. The gold holding's value still fell $18.0B.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> The drop tracks valuation moves, and a fixing at its strongest since July 2022 shows no sign of yuan-support selling. Today's trade data, with a $122B surplus expected, will add to dollar inflows.</div>
+    <div class="chart-box">
+      <div class="chart-title">Gold Buying Slows as Valuations Cut Reserves</div>
+      <svg viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">PBOC GOLD ADDED (THOUSAND OZ)</text>
+<line x1="30" y1="210" x2="290" y2="210" stroke="#1a1a2e"/>
+<rect x="50" y="94.9" width="56" height="115.1" fill="#9a8a7a"/><text x="78" y="86.9" font-size="13" font-weight="700" fill="#9a8a7a" text-anchor="middle">740K</text><text x="78" y="228" font-size="11" fill="#1a1a2e" text-anchor="middle">Sep</text>
+<rect x="130" y="80.9" width="56" height="129.1" fill="#b45309"/><text x="158" y="72.9" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">830K</text><text x="158" y="228" font-size="11" fill="#1a1a2e" text-anchor="middle">Oct</text>
+<rect x="210" y="110.4" width="56" height="99.6" fill="#c0392b"/><text x="238" y="102.4" font-size="13" font-weight="700" fill="#c0392b" text-anchor="middle">640K</text><text x="238" y="228" font-size="11" fill="#1a1a2e" text-anchor="middle">Nov</text>
+<text x="30" y="246" font-size="10.5" fill="#3a4a6a">Holdings 78.94M oz · 25th straight month</text>
+<rect x="320" y="40" width="230" height="190" rx="6" fill="#fff" stroke="#e0d8d0"/>
+<text x="435" y="64" font-size="11" font-weight="700" fill="#c0392b" text-anchor="middle">FX RESERVES ($T)</text>
+<text x="435" y="104" font-size="15" fill="#9a8a7a" text-anchor="middle">Oct 3.4051</text>
+<text x="435" y="140" font-size="26" font-weight="700" fill="#1a1a2e" text-anchor="middle">3.3841</text>
+<text x="435" y="160" font-size="11" fill="#5a6a8a" text-anchor="middle">end-November</text>
+<text x="435" y="192" font-size="13" font-weight="700" fill="#c0392b" text-anchor="middle">−$21.0B (−0.62%)</text>
+<text x="435" y="214" font-size="10.5" fill="#166534" text-anchor="middle">+$37.7B vs Nov 2025</text>
+<rect x="570" y="40" width="230" height="190" rx="6" fill="#fff" stroke="#e0d8d0"/>
+<text x="685" y="64" font-size="11" font-weight="700" fill="#c0392b" text-anchor="middle">GOLD HOLDING VALUE ($B)</text>
+<line x1="600" y1="200" x2="770" y2="200" stroke="#1a1a2e"/>
+<rect x="615" y="100" width="55" height="100" fill="#9a8a7a"/><text x="642" y="92" font-size="12" font-weight="700" fill="#1a1a2e" text-anchor="middle">306.4</text><text x="642" y="216" font-size="10.5" fill="#5a6a8a" text-anchor="middle">Oct</text>
+<rect x="700" y="105.9" width="55" height="94.1" fill="#c0392b"/><text x="727" y="97.9" font-size="12" font-weight="700" fill="#c0392b" text-anchor="middle">288.4</text><text x="727" y="216" font-size="10.5" fill="#5a6a8a" text-anchor="middle">Nov</text>
+<text x="30" y="266" font-size="10" fill="#9a8a7a">Source: SAFE and PBOC data (Dec 7, 2026) via Xinhua, Business Today, SMM. Gold share of reserves 8.1% → 7.7%.</text>
+<text x="30" y="282" font-size="10" fill="#9a8a7a">Implied gold price ~$3,913 → ~$3,653/oz on SAFE values. All figures in US dollars.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · STEADY BID</div>
+        <div class="annotation-card-zh">连续增持<span class="annotation-card-en">liánxù zēngchí · consecutive additions</span></div>
+        <div class="annotation-card-body">25 months of buying into falling prices.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · TRADE DATA</div>
+        <div class="annotation-card-zh">海关总署<span class="annotation-card-en">Hǎiguān Zǒngshǔ · Customs</span></div>
+        <div class="annotation-card-body">Poll: exports +30.5%, surplus $122B today.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · VALUATION</div>
+        <div class="annotation-card-zh">估值效应<span class="annotation-card-en">gūzhí xiàoyìng · valuation effect</span></div>
+        <div class="annotation-card-body">Gold down ~30% since Feb on SAFE values.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #203 · DECEMBER 8, 2026 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.71/$ (PBOC FIX, DEC 4, 2026)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
