@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #193 · Wednesday, December 9, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #193 · December 9, 2026</div>
+    <div class="masthead-sub">Physical AI Targets for 2030 · Japanese Toolmakers for Tata's Fab · Q3 GDP Cut to -0.8%</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · GROWTH PLAN</div>
+      <div class="card-num">30<span class="card-num-unit">% share</span></div>
+      <div class="card-label">Target share of the global physical AI robot market by 2030, worth over ¥2 trillion</div>
+      <div class="card-delta delta-amber">No yen amounts yet</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMIS · INDIA</div>
+      <div class="card-num">50,000<span class="card-num-unit">wafers/mo</span></div>
+      <div class="card-label">Planned capacity of Tata's Dholera fab, which Tokyo Electron, Screen and HTL will support</div>
+      <div class="card-delta delta-amber">Local tool output only requested</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · GDP</div>
+      <div class="card-num">-0.8<span class="card-num-unit">% ann.</span></div>
+      <div class="card-label">Revised July-September real GDP, down from a -0.1% preliminary reading</div>
+      <div class="card-delta delta-red">Net exports -0.7pt</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Tokyo's Draft Growth Plan Targets 30% of the Global Physical AI Robot Market and 350,000 AI Robots in Japan by 2030</div>
+    <div class="story-insight"><p>The government presented the draft 実行計画 (jikkō keikaku, implementation plan) for its growth strategy at the 日本成長戦略会議 (Nihon Seichō Senryaku Kaigi, Japan Growth Strategy Council) on December 8. The plan runs from fiscal 2027 to fiscal 2031 and covers 55 products and technologies in the 17 strategic fields of July's public-private investment roadmap. Jiji reports that 28 of them, including semiconductors and AI, are marked as priorities because they spill over into the rest of the economy. The lead target is in フィジカルAI (fijikaru AI, physical AI), meaning robots that move and work on their own using AI. Japan wants about 30% of the 世界シェア (sekai shea, global market share), worth more than ¥2 trillion, by 2030, and 350,000 AI-controlled robots installed at home by the same year. Prime Minister 高市早苗 (Takaichi Sanae) told ministers to "hammer out mechanisms" for 官民連携 (kanmin renkei, public-private collaboration) that move company resources into growth sectors. Investment sizes for each sector come next, and the cabinet is due to adopt the plan before year-end.</p>
+        <br>
+        <p>The draft sets numbers for its other 重点分野 (jūten bun'ya, priority fields) too. Kyodo lists domestic chip sales of ¥15 trillion by 2030, three times the 2020 level, 10,000 self-driving vehicles by 2030, and a domestic market for 両用技術 (ryōyō gijutsu, dual-use technology) of about ¥9 trillion by 2031, with shipbuilding and materials such as rare earths also named. The robot count comes from METI's June revision of its AI robotics strategy, which set a goal of about 10 million AI robots by 2040 and named manufacturing, construction, retail and security for early use. A ¥2 trillion slice equal to 30% implies a global physical AI market of roughly ¥6.7 trillion in 2030. Japanese makers hold about 70% of the industrial robot market but little more than 10% of service robots, so most of the gain has to come from the newer category.</p>
+        <br>
+        <p>The targets help Japan's robot hardware makers first. ファナック (Fanakku, Fanuc) (TSE: 6954), 安川電機 (Yasukawa Denki, Yaskawa Electric) (TSE: 6506) and 川崎重工業 (Kawasaki Jūkōgyō, Kawasaki Heavy Industries) (TSE: 7012) already sell the arms, and Kawasaki has started a five-day trial of its Home LEO eldercare robot at a Kobe care home, aiming to sell it from fiscal 2028. Japan trails in the software that lets robots see and act. Those models are being built mostly in the US and China, and the domestic efforts, Noetra's sovereign foundation model (Issue #176) and Preferred Networks' package of chips, models and robots (Issue #181), are still early. The draft names no yen amounts, so its value to these companies depends on how much of the ¥370 trillion-plus roadmap the cabinet assigns to robots and AI in the sector budgets due this month.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Tokyo has put numbers on physical AI: 30% of the global market, worth over ¥2 trillion, and 350,000 robots at home by 2030. The draft names no money, so the sector budgets set before cabinet adoption at year-end will decide how much demand reaches Fanuc, Yaskawa and Kawasaki Heavy. Robot software is Japan's weak point, and Noetra and Preferred Networks are still early there.</div>
+    <div class="chart-box">
+      <div class="chart-title">The growth plan's timeline of targets</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="50" y1="150" x2="820" y2="150" stroke="#c7cbe0" stroke-width="3"/>
+<line x1="80" y1="150" x2="80" y2="100" stroke="#818cf8" stroke-width="1.5"/>
+<circle cx="80" cy="150" r="6" fill="#818cf8"/>
+<text x="70" y="70" font-size="11" font-weight="700" fill="#818cf8" text-anchor="start">Jun 2026</text>
+<text x="70" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="start">METI robotics strategy</text>
+<text x="70" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="start">10m AI robots by 2040</text>
+<line x1="220" y1="150" x2="220" y2="205" stroke="#3730a3" stroke-width="1.5"/>
+<circle cx="220" cy="150" r="6" fill="#3730a3"/>
+<text x="220" y="225" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 8, 2026</text>
+<text x="220" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Draft plan: 55 items,</text>
+<text x="220" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">17 fields, 28 priorities</text>
+<line x1="360" y1="150" x2="360" y2="100" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="360" cy="150" r="6" fill="#b45309"/>
+<text x="360" y="70" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">End-2026</text>
+<text x="360" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Cabinet adoption,</text>
+<text x="360" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="middle">sector budgets set</text>
+<line x1="500" y1="150" x2="500" y2="205" stroke="#be185d" stroke-width="1.5"/>
+<circle cx="500" cy="150" r="6" fill="#be185d"/>
+<text x="500" y="225" font-size="11" font-weight="700" fill="#be185d" text-anchor="middle">2030</text>
+<text x="500" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">30% physical AI share,</text>
+<text x="500" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">350,000 robots, ¥15tn chips</text>
+<line x1="640" y1="150" x2="640" y2="100" stroke="#be185d" stroke-width="1.5"/>
+<circle cx="640" cy="150" r="6" fill="#be185d"/>
+<text x="640" y="70" font-size="11" font-weight="700" fill="#be185d" text-anchor="middle">2031</text>
+<text x="640" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Dual-use market</text>
+<text x="640" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="middle">~¥9 trillion</text>
+<line x1="780" y1="150" x2="780" y2="205" stroke="#818cf8" stroke-width="1.5"/>
+<circle cx="780" cy="150" r="6" fill="#818cf8"/>
+<text x="790" y="225" font-size="11" font-weight="700" fill="#818cf8" text-anchor="end">FY2040</text>
+<text x="790" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="end">¥370tn+ public-private</text>
+<text x="790" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="end">investment roadmap</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Not to scale · FY2027-31 is the concentrated investment period</text></svg>
+      <div class="chart-note">Sources: Jiji via Nippon.com and Kyodo via OANDA (Dec 8, 2026); METI AI robotics strategy (June 2026). Spacing is schematic.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">世界シェア<span class="annotation-card-en">market share</span></div>
+        <div class="annotation-card-body">30% of physical AI by 2030.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">官民連携<span class="annotation-card-en">public-private</span></div>
+        <div class="annotation-card-body">Sector budgets this month.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">重点分野<span class="annotation-card-en">priority fields</span></div>
+        <div class="annotation-card-body">Robot software built abroad.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">India's IT Minister Lines Up Tokyo Electron, Screen and HTL for Tata's Dholera Fab and Asks Them to Build Tools in India</div>
+    <div class="story-insight"><p>India's electronics and IT minister Ashwini Vaishnaw met three Japanese chip-equipment makers in Tokyo and said on X on December 8 that all three will help India's first commercial fab, the plant Tata Electronics is building in Dholera, Gujarat. He said SCREENホールディングス (Sukurīn Hōrudingusu, Screen Holdings) (TSE: 7735), the Kyoto maker of wafer 洗浄装置 (senjō sōchi, cleaning equipment), "will be supporting the first fab in India" and wants to train Indian students on its machines. HTL Co., a Tokyo maker of フォトマスク (fotomasuku, photomask) equipment, will set up a facility to support the Dholera fab. 東京エレクトロン (Tōkyō Erekutoron, Tokyo Electron) (TSE: 8035) already supplies the project under a partnership it signed with Tata in September 2024, which also covers an assembly and test plant in Assam, and Vaishnaw said he asked it to consider a "bigger play in India." He asked all three to consider 現地生産 (genchi seisan, local production) of their 製造装置 (seizō sōchi, manufacturing equipment) and to help train Indian engineers.</p>
+        <br>
+        <p>Tata is building Dholera with Taiwan's Powerchip Semiconductor Manufacturing Corp. (PSMC). India's cabinet approved the project in February 2024 at more than ₹91,000 crore, roughly ¥1.6 trillion at today's rates, and it is designed for 50,000 wafer starts a month on mature nodes. Wafer cleaning runs between most process steps, so Screen's machines are needed along the whole line, while HTL's photomask tools serve the lithography stage. Vaishnaw posted a day before SEMICON Japan opened at Tokyo Big Sight, where it runs December 9-11 and toolmakers meet the chipmakers setting next year's purchases.</p>
+        <br>
+        <p>India gives the Japanese makers a buyer for mature-node tools outside China, where sales carry more export-control risk. China was 36.4% of Tokyo Electron's July-September sales, and METI extended licensing to advanced-packaging tools in August. A single 50,000-wafer fab adds orders worth a small fraction of what Chinese customers buy, so it diversifies revenue at the margin. The local-production request is harder to meet. Japanese toolmakers build most of their machines in Japan, and Vaishnaw gave no sign that any of them agreed, so a training or service center is a more likely first step than a factory. Screen fell 19% on November 2 after keeping its full-year operating profit forecast at ¥156.5 billion, and a new customer in India supports its order outlook into fiscal 2027.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> India wants Japanese toolmakers to equip Tata's first fab and eventually build equipment in India. Screen and HTL gain a new customer and Tokyo Electron a mature-node buyer outside China, which took 36.4% of its sales last quarter. No company has committed to manufacture in India, and one fab is small against China's spending.</div>
+    <div class="chart-box">
+      <div class="chart-title">From Tata's approval to Japanese tool support</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="50" y1="150" x2="820" y2="150" stroke="#c7cbe0" stroke-width="3"/>
+<line x1="80" y1="150" x2="80" y2="100" stroke="#818cf8" stroke-width="1.5"/>
+<circle cx="80" cy="150" r="6" fill="#818cf8"/>
+<text x="70" y="70" font-size="11" font-weight="700" fill="#818cf8" text-anchor="start">Feb 2024</text>
+<text x="70" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="start">India approves Tata-PSMC</text>
+<text x="70" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="start">Dholera fab, ₹91,000cr+</text>
+<line x1="220" y1="150" x2="220" y2="205" stroke="#3730a3" stroke-width="1.5"/>
+<circle cx="220" cy="150" r="6" fill="#3730a3"/>
+<text x="220" y="225" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Sep 2024</text>
+<text x="220" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Tokyo Electron signs</text>
+<text x="220" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Tata partnership</text>
+<line x1="360" y1="150" x2="360" y2="100" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="360" cy="150" r="6" fill="#b45309"/>
+<text x="360" y="70" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">Aug 2026</text>
+<text x="360" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="middle">METI licensing extends</text>
+<text x="360" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="middle">to packaging tools</text>
+<line x1="500" y1="150" x2="500" y2="205" stroke="#be185d" stroke-width="1.5"/>
+<circle cx="500" cy="150" r="6" fill="#be185d"/>
+<text x="500" y="225" font-size="11" font-weight="700" fill="#be185d" text-anchor="middle">Nov 2, 2026</text>
+<text x="500" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Screen -19% after</text>
+<text x="500" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">unchanged guide</text>
+<line x1="640" y1="150" x2="640" y2="100" stroke="#3730a3" stroke-width="1.5"/>
+<circle cx="640" cy="150" r="6" fill="#3730a3"/>
+<text x="640" y="70" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 8, 2026</text>
+<text x="640" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Vaishnaw in Tokyo: TEL,</text>
+<text x="640" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Screen, HTL to support</text>
+<line x1="780" y1="150" x2="780" y2="205" stroke="#818cf8" stroke-width="1.5"/>
+<circle cx="780" cy="150" r="6" fill="#818cf8"/>
+<text x="790" y="225" font-size="11" font-weight="700" fill="#818cf8" text-anchor="end">Dec 9-11</text>
+<text x="790" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="end">SEMICON Japan,</text>
+<text x="790" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="end">Tokyo Big Sight</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Not to scale · Dholera is planned at 50,000 wafer starts a month</text></svg>
+      <div class="chart-note">Sources: IANS via Punjab Kesari, BusinessToday, Nation Press (Dec 8, 2026); Tokyo Electron; SEMI. Spacing is schematic.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">洗浄装置<span class="annotation-card-en">cleaning tools</span></div>
+        <div class="annotation-card-body">Screen joins India's first fab.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">現地生産<span class="annotation-card-en">local production</span></div>
+        <div class="annotation-card-body">Any Japanese plant in India.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">製造装置<span class="annotation-card-en">equipment</span></div>
+        <div class="annotation-card-body">China still 36.4% of TEL sales.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Revised GDP Shows Japan Shrank 0.8% Annualized in July-September, but Capex Was Revised Up and the December Hike Stays Priced</div>
+    <div class="story-insight"><p>The 内閣府 (Naikakufu, Cabinet Office) cut its estimate of July-September real GDP on December 8 to a 0.2% fall from the previous quarter, or 0.8% at an annualized rate. The preliminary figure was a 0.1% annualized dip and economists' median forecast was zero, so the 下方修正 (kahō shūsei, downward revision) was larger than expected. 純輸出 (jun yushutsu, net exports) took 0.7 percentage point off growth, against 0.6 point in the first estimate, and domestic demand added 0.5 point instead of 0.6. Business investment was revised up to 1.8% from 1.6%, above the 1.7% forecast, after the Finance Ministry's corporate survey showed plant and equipment spending up 5.4% from a year earlier on AI and data center IT equipment (Issue #186). Private consumption fell 0.2%, slightly less than the 0.3% first reported. The GDPデフレーター (GDP defurētā, GDP deflator) rose 2.5% from a year earlier, above the 2.4% forecast.</p>
+        <br>
+        <p>Data released the same morning showed households under pressure. October 実質賃金 (jisshitsu chingin, real wages) rose 0.9% from a year earlier, the slowest gain since January, as inflation took more of nominal pay. Household spending fell 1.4%, a smaller drop than the 2.1% economists expected. The October current account surplus came in near ¥1.9 trillion against about ¥2.8 trillion forecast. July-September is the first contraction in four quarters, and exports caused most of it.</p>
+        <br>
+        <p>The revision is unlikely to change the 日本銀行 (Nihon Ginkō, Bank of Japan) decision on December 17-18. The board's case for a hike rests on prices and wages, and a 2.5% deflator with higher capex fits its view that the economy is "recovering moderately." Markets treat a 25 basis point hike to 1.5% as near certain after Kyodo reported the BOJ had told the government of its plan (Issue #191). The weaker numbers bear on the pace after December. Reuters reports the BOJ is reluctant to move again in January, and soft consumption with slowing real wages gives cautious board members a reason to wait, even as analysts expect 1.75% to 2.0% by June. A slower path would leave the yen, already near 160 per dollar, exposed to a more hawkish Federal Reserve. November corporate goods prices on Thursday and the Tankan on December 14 are the last major data before the meeting.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Q3 GDP was cut to -0.8% annualized on weaker exports, while capex was revised up and the deflator ran at 2.5%. The December hike to 1.5% stays priced. Slowing real wages and soft spending argue for a pause after December, which would keep pressure on a yen near 160.</div>
+    <div class="chart-box">
+      <div class="chart-title">July-September GDP: preliminary vs revised</div>
+<svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg">
+<line x1="440" y1="14" x2="440" y2="282" stroke="#e8eaf2" stroke-width="1"/>
+<text x="440" y="296" font-size="9" fill="#5a6a8a" text-anchor="middle">-1</text>
+<line x1="560" y1="14" x2="560" y2="282" stroke="#c7cbe0" stroke-width="1"/>
+<text x="560" y="296" font-size="9" fill="#5a6a8a" text-anchor="middle">0</text>
+<line x1="680" y1="14" x2="680" y2="282" stroke="#e8eaf2" stroke-width="1"/>
+<text x="680" y="296" font-size="9" fill="#5a6a8a" text-anchor="middle">+1</text>
+<line x1="800" y1="14" x2="800" y2="282" stroke="#e8eaf2" stroke-width="1"/>
+<text x="800" y="296" font-size="9" fill="#5a6a8a" text-anchor="middle">+2</text>
+<text x="300" y="42" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Real GDP, annualized %</text>
+<rect x="548.0" y="20" width="12.0" height="14" rx="2" fill="#818cf8" opacity="0.85"/>
+<text x="542.0" y="31" font-size="10" font-weight="700" fill="#818cf8" text-anchor="end">-0.1 prelim</text>
+<rect x="464.0" y="37" width="96.0" height="14" rx="2" fill="#b45309" opacity="0.85"/>
+<text x="458.0" y="48" font-size="10" font-weight="700" fill="#b45309" text-anchor="end">-0.8 revised</text>
+<text x="300" y="94" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Business investment, q/q %</text>
+<rect x="560.0" y="72" width="192.0" height="14" rx="2" fill="#818cf8" opacity="0.85"/>
+<text x="758.0" y="83" font-size="10" font-weight="700" fill="#818cf8" text-anchor="start">+1.6 prelim</text>
+<rect x="560.0" y="89" width="216.0" height="14" rx="2" fill="#b45309" opacity="0.85"/>
+<text x="782.0" y="100" font-size="10" font-weight="700" fill="#b45309" text-anchor="start">+1.8 revised</text>
+<text x="300" y="146" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Private consumption, q/q %</text>
+<rect x="524.0" y="124" width="36.0" height="14" rx="2" fill="#818cf8" opacity="0.85"/>
+<text x="518.0" y="135" font-size="10" font-weight="700" fill="#818cf8" text-anchor="end">-0.3 prelim</text>
+<rect x="536.0" y="141" width="24.0" height="14" rx="2" fill="#b45309" opacity="0.85"/>
+<text x="530.0" y="152" font-size="10" font-weight="700" fill="#b45309" text-anchor="end">-0.2 revised</text>
+<text x="300" y="198" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Net exports, contribution pt</text>
+<rect x="488.0" y="176" width="72.0" height="14" rx="2" fill="#818cf8" opacity="0.85"/>
+<text x="482.0" y="187" font-size="10" font-weight="700" fill="#818cf8" text-anchor="end">-0.6 prelim</text>
+<rect x="476.0" y="193" width="84.0" height="14" rx="2" fill="#b45309" opacity="0.85"/>
+<text x="470.0" y="204" font-size="10" font-weight="700" fill="#b45309" text-anchor="end">-0.7 revised</text>
+<text x="300" y="250" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Domestic demand, contribution pt</text>
+<rect x="560.0" y="228" width="72.0" height="14" rx="2" fill="#818cf8" opacity="0.85"/>
+<text x="638.0" y="239" font-size="10" font-weight="700" fill="#818cf8" text-anchor="start">+0.6 prelim</text>
+<rect x="560.0" y="245" width="60.0" height="14" rx="2" fill="#b45309" opacity="0.85"/>
+<text x="626.0" y="256" font-size="10" font-weight="700" fill="#b45309" text-anchor="start">+0.5 revised</text>
+<text x="430" y="320" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Preliminary (Nov 16) vs revised (Dec 8) · the deflator rose 2.5% y/y</text></svg>
+      <div class="chart-note">Sources: Cabinet Office (Dec 8, 2026) via Reuters/KFGO and FX Broker Trust. Components are q/q %, contributions in percentage points.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">設備投資<span class="annotation-card-en">capex</span></div>
+        <div class="annotation-card-body">Revised up to +1.8%.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">実質賃金<span class="annotation-card-en">real wages</span></div>
+        <div class="annotation-card-body">+0.9%, slowest since January.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">純輸出<span class="annotation-card-en">net exports</span></div>
+        <div class="annotation-card-body">-0.7pt drag on growth.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #193 · DECEMBER 9, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
