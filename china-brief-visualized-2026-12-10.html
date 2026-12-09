@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #205 · December 10, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #205 · December 10, 2026</div>
+    <div class="masthead-sub">Alibaba Builds an Enterprise AI Division · Galbot Prices ET1 and Targets 2028 · November CPI 0.6%, PPI 5.3%, Input Costs 8.4%</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · AGENTS</div>
+      <div class="card-num">46.7<span class="card-num-unit">M MAU</span></div>
+      <div class="card-label">Qwen Office users in October, now inside Alibaba's new Enterprise AI Division (Dec 9)</div>
+      <div class="card-delta delta-amber">No pricing or paid seats disclosed</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · ROBOTICS</div>
+      <div class="card-num">¥79K<span class="card-num-unit">($11.8K)</span></div>
+      <div class="card-label">Entry price of Galbot's ET1 learning robot; 200+ pre-orders in 24 hours, per Galbot (Dec 9)</div>
+      <div class="card-delta delta-green">2028 target: 10,000 autonomous units</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE · PRICES</div>
+      <div class="card-num">3.1<span class="card-num-unit">pt gap</span></div>
+      <div class="card-label">Factory input prices +8.4% vs output prices +5.3% in November; CPI +0.6% (Dec 9)</div>
+      <div class="card-delta delta-red">Margin squeeze downstream</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <!-- STORY 1 -->
+  <div class="story-card">
+    <div class="story-num">STORY 01 · AI &amp; TECH · ENTERPRISE AGENTS</div>
+    <div class="story-headline">Alibaba Folds DingTalk, Qwen Office, Qoder and Lingyang Into One Enterprise AI Division Under 34-Year-Old Chen Yusen</div>
+    <div class="story-insight">
+      <p>Alibaba's December 9 memo creates an Enterprise AI Division (企业AI事业部) in its ATH group, merging Qwen Office (千问办公), DingTalk (钉钉), the coding tool Qoder and data arm Lingyang (瓴羊). DingTalk CEO Chen Yusen (陈宇森), born 1992, runs it.</p>
+      <br>
+      <p>Qwen Office led China's AI office agents with 46.7 million monthly users in October, ahead of Tencent's WorkBuddy and ByteDance's Doubao Work. Both rivals reorganized their workplace AI teams earlier this year.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> One division can bundle agents into DingTalk seats that companies already pay for. Users of a free agent are not paid seats, and none of the three companies has published enterprise pricing.</div>
+    <div class="chart-box">
+      <div class="chart-title">China's AI Office Agents by Monthly Active Users</div>
+      <svg viewBox="0 0 820 320" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">OCTOBER 2026 MAU, MILLIONS</text>
+<rect x="200" y="42" width="373.6" height="28" fill="#c0392b"/><text x="190" y="61" font-size="11.5" fill="#1a1a2e" text-anchor="end">Alibaba Qwen Office</text><text x="582" y="61" font-size="12" font-weight="700" fill="#c0392b">46.7M</text>
+<rect x="200" y="80" width="293.6" height="28" fill="#9a8a7a"/><text x="190" y="99" font-size="11.5" fill="#1a1a2e" text-anchor="end">Tencent WorkBuddy</text><text x="502" y="99" font-size="12" font-weight="700" fill="#5a4a3a">36.7M</text>
+<rect x="200" y="118" width="154.4" height="28" fill="#9a8a7a" opacity="0.7"/><text x="190" y="137" font-size="11.5" fill="#1a1a2e" text-anchor="end">ByteDance Doubao Work</text><text x="363" y="137" font-size="12" font-weight="700" fill="#5a4a3a">19.3M</text>
+<text x="30" y="186" font-size="11" font-weight="700" fill="#5a6a8a">WHOLE AI OFFICE-ASSISTANT CATEGORY, MAU, MILLIONS</text>
+<rect x="200" y="200" width="217" height="26" fill="#b45309" opacity="0.55"/><text x="190" y="218" font-size="11.5" fill="#1a1a2e" text-anchor="end">July 2026 (implied)</text><text x="426" y="218" font-size="12" font-weight="700" fill="#b45309">~105M</text>
+<rect x="200" y="234" width="400" height="26" fill="#b45309"/><text x="190" y="252" font-size="11.5" fill="#1a1a2e" text-anchor="end">October 2026</text><text x="608" y="252" font-size="12" font-weight="700" fill="#b45309">193M (+84.4%)</text>
+<text x="30" y="290" font-size="10" fill="#9a8a7a">Source: QuestMobile via Wallstreetcn and Sina (Dec 9, 2026); Alibaba memo via 21st Century Business Herald. July figure derived from the 84.4% growth rate.</text>
+<text x="30" y="306" font-size="10" fill="#9a8a7a">Bars drawn to one linear scale per panel. No renminbi figures in this chart.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · ONE SALES TEAM</div>
+        <div class="annotation-card-zh">企业AI事业部<span class="annotation-card-en">qǐyè AI shìyèbù · Enterprise AI Division</span></div>
+        <div class="annotation-card-body">Four products, one P&amp;L, one enterprise pitch.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · PRICING</div>
+        <div class="annotation-card-zh">钉钉<span class="annotation-card-en">Dīngdīng · DingTalk</span></div>
+        <div class="annotation-card-body">Agent pricing inside DingTalk seats; revenue split-out.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · USERS ≠ REVENUE</div>
+        <div class="annotation-card-zh">月活跃用户<span class="annotation-card-en">yuè huóyuè yònghù · monthly active users</span></div>
+        <div class="annotation-card-body">Free-agent MAU says little about paid conversion.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY 2 -->
+  <div class="story-card">
+    <div class="story-num">STORY 02 · AI &amp; TECH · EMBODIED AI</div>
+    <div class="story-headline">Galbot Prices Its ET1 Robot From ¥79,000 ($11,800) and Names 2028 as Embodied AI's "ChatGPT Moment" at Its Beijing Conference</div>
+    <div class="story-insight">
+      <p>Galbot (银河通用) used its December 9 conference to launch AstraBrain (银河星脑), a world action model, and the ET1 (银河星仔), a two-legged robot built with Unitree, in three editions from ¥79,000 ($11,800) to ¥179,000 ($26,700).</p>
+      <br>
+      <p>Founder Wang He (王鹤) says embodied AI hits its "ChatGPT moment" in 2028, with 10,000 Galbot humanoids working autonomously, then hundreds of thousands by 2030. Galbot ranked fifth in Q3 global shipments with a 5.0% share.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> A sub-¥80,000 learning robot plus a 230-site retail pod network gives Galbot its own channel to commercial buyers. All operating figures are company-reported, and pre-orders are not deliveries.</div>
+    <div class="chart-box">
+      <div class="chart-title">ET1 Price Tiers and Galbot's Reported Footprint</div>
+      <svg viewBox="0 0 820 320" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">ET1 (银河星仔) PRICE BY EDITION</text>
+<line x1="40" y1="220" x2="380" y2="220" stroke="#1a1a2e"/>
+<rect x="70" y="153.8" width="70" height="66.2" fill="#9a8a7a"/><text x="105" y="146" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">¥79,000</text><text x="105" y="238" font-size="10.5" fill="#5a6a8a" text-anchor="middle">($11,800)</text>
+<rect x="175" y="103.5" width="70" height="116.5" fill="#b45309"/><text x="210" y="96" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">¥139,000</text><text x="210" y="238" font-size="10.5" fill="#5a6a8a" text-anchor="middle">($20,700)</text>
+<rect x="280" y="70" width="70" height="150" fill="#c0392b"/><text x="315" y="62" font-size="11.5" font-weight="700" fill="#c0392b" text-anchor="middle">¥179,000</text><text x="315" y="238" font-size="10.5" fill="#5a6a8a" text-anchor="middle">($26,700)</text>
+<text x="210" y="258" font-size="10.5" fill="#3a4a6a" text-anchor="middle">200+ pre-orders in first 24 hours (company)</text>
+<text x="450" y="26" font-size="11" font-weight="700" fill="#5a6a8a">REPORTED FOOTPRINT</text>
+<rect x="450" y="40" width="340" height="44" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="466" y="68" font-size="20" font-weight="700" fill="#c0392b">230+</text><text x="540" y="62" font-size="11" fill="#1a1a2e">store-pod sites in 60 cities</text><text x="540" y="76" font-size="10" fill="#5a6a8a">one pod: ¥150,000 ($22,400) in 7 days</text>
+<rect x="450" y="92" width="340" height="44" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="466" y="120" font-size="20" font-weight="700" fill="#b45309">1M hrs</text><text x="550" y="114" font-size="11" fill="#1a1a2e">autonomous industrial work</text><text x="550" y="128" font-size="10" fill="#5a6a8a">500 scenarios incl. CATL, Siemens</text>
+<rect x="450" y="144" width="340" height="44" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="466" y="172" font-size="20" font-weight="700" fill="#1a1a2e">5.0%</text><text x="540" y="166" font-size="11" fill="#1a1a2e">Q3 global humanoid shipment share</text><text x="540" y="180" font-size="10" fill="#5a6a8a">5th; 16,000+ units shipped (Counterpoint)</text>
+<rect x="450" y="196" width="340" height="44" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="466" y="224" font-size="20" font-weight="700" fill="#166534">10,000</text><text x="556" y="218" font-size="11" fill="#1a1a2e">autonomous humanoids by 2028</text><text x="556" y="232" font-size="10" fill="#5a6a8a">"hundreds of thousands" by 2030 (target)</text>
+<text x="30" y="290" font-size="10" fill="#9a8a7a">Source: Galbot conference (Dec 9, 2026) via Science and Technology Daily, Sina Tech, NetEase; Counterpoint Q3 2026. Company figures unverified.</text>
+<text x="30" y="306" font-size="10" fill="#9a8a7a">USD at ¥6.71/$ (PBOC central parity 6.7079, latest fixing as of Dec 9, 2026). Price bars drawn to one linear scale.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · PRICE POINT</div>
+        <div class="annotation-card-zh">银河星仔<span class="annotation-card-en">Yínhé Xīngzǎi · Galbot ET1</span></div>
+        <div class="annotation-card-body">Learning robot within capex reach of malls and schools.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · DELIVERIES</div>
+        <div class="annotation-card-zh">具身智能<span class="annotation-card-en">jùshēn zhìnéng · embodied AI</span></div>
+        <div class="annotation-card-body">ET1 ship dates; revenue in any HK filing.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · DEMO VS WORK</div>
+        <div class="annotation-card-zh">银河星脑<span class="annotation-card-en">Yínhé Xīngnǎo · AstraBrain</span></div>
+        <div class="annotation-card-body">Under 10% of humanoids do real industrial work.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY 3 -->
+  <div class="story-card">
+    <div class="story-num">STORY 03 · FINANCE &amp; MACRO · PRICES</div>
+    <div class="story-headline">November CPI Slows to 0.6% on Cheap Vegetables While Factory Input Costs Run 8.4% Above Last Year and Output Prices Ease to 5.3%</div>
+    <div class="story-insight">
+      <p>CPI rose 0.6% y/y in November (October 0.7%), core held at 0.8%, and food fell 3.7%. PPI eased to 5.3% from 5.7% and fell 0.3% on the month, while factory purchase prices (购进价格) rose 8.4%.</p>
+      <br>
+      <p>The NBS blamed imported factors (输入性因素): cheaper crude and non-ferrous metals. Chip costs moved into shop prices, with storage devices up 40.3% and phones up 18.3%.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Manufacturers pay 8.4% more for inputs and charge 5.3% more for output, and consumer-goods producer prices are falling. The margin squeeze sits downstream, and flat core CPI leaves the PBOC room to ease if it chooses.</div>
+    <div class="chart-box">
+      <div class="chart-title">Price Indices and Where Consumer Prices Moved</div>
+      <svg viewBox="0 0 820 380" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">Y/Y %, OCTOBER (GREY) VS NOVEMBER (COLOUR)</text>
+<line x1="40" y1="210" x2="380" y2="210" stroke="#1a1a2e"/>
+<rect x="60" y="42" width="44" height="168" fill="#c0392b"/><text x="82" y="36" font-size="11" font-weight="700" fill="#c0392b" text-anchor="middle">8.4</text><text x="82" y="226" font-size="10" fill="#5a6a8a" text-anchor="middle">Input prices</text><text x="82" y="239" font-size="9" fill="#9a8a7a" text-anchor="middle">(Oct n/a)</text>
+<rect x="140" y="96" width="30" height="114" fill="#ccc4ba"/><text x="155" y="90" font-size="10" fill="#7a6a5a" text-anchor="middle">5.7</text>
+<rect x="172" y="104" width="30" height="106" fill="#b45309"/><text x="187" y="98" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">5.3</text><text x="171" y="226" font-size="10" fill="#5a6a8a" text-anchor="middle">PPI</text>
+<rect x="232" y="194" width="30" height="16" fill="#ccc4ba"/><text x="247" y="188" font-size="10" fill="#7a6a5a" text-anchor="middle">0.8</text>
+<rect x="264" y="194" width="30" height="16" fill="#1a1a2e"/><text x="279" y="188" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">0.8</text><text x="263" y="226" font-size="10" fill="#5a6a8a" text-anchor="middle">Core CPI</text>
+<rect x="312" y="196" width="30" height="14" fill="#ccc4ba"/><text x="327" y="190" font-size="10" fill="#7a6a5a" text-anchor="middle">0.7</text>
+<rect x="344" y="198" width="30" height="12" fill="#166534"/><text x="359" y="192" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">0.6</text><text x="343" y="226" font-size="10" fill="#5a6a8a" text-anchor="middle">CPI</text>
+<text x="420" y="26" font-size="11" font-weight="700" fill="#5a6a8a">NOVEMBER CPI ITEMS, Y/Y %</text>
+<line x1="600" y1="36" x2="600" y2="250" stroke="#1a1a2e"/>
+<rect x="600" y="40" width="161.2" height="18" fill="#c0392b"/><text x="592" y="53" font-size="10.5" fill="#1a1a2e" text-anchor="end">Data-storage devices</text><text x="766" y="53" font-size="10.5" font-weight="700" fill="#c0392b">+40.3</text>
+<rect x="600" y="64" width="110.4" height="18" fill="#c0392b" opacity="0.85"/><text x="592" y="77" font-size="10.5" fill="#1a1a2e" text-anchor="end">Tablets</text><text x="715" y="77" font-size="10.5" font-weight="700" fill="#c0392b">+27.6</text>
+<rect x="600" y="88" width="91.6" height="18" fill="#c0392b" opacity="0.7"/><text x="592" y="101" font-size="10.5" fill="#1a1a2e" text-anchor="end">Computers</text><text x="696" y="101" font-size="10.5" font-weight="700" fill="#c0392b">+22.9</text>
+<rect x="600" y="112" width="73.2" height="18" fill="#c0392b" opacity="0.55"/><text x="592" y="125" font-size="10.5" fill="#1a1a2e" text-anchor="end">Mobile phones</text><text x="678" y="125" font-size="10.5" font-weight="700" fill="#c0392b">+18.3</text>
+<rect x="600" y="136" width="4" height="18" fill="#9a8a7a"/><text x="592" y="149" font-size="10.5" fill="#1a1a2e" text-anchor="end">Services</text><text x="610" y="149" font-size="10.5" font-weight="700" fill="#5a4a3a">+1.0</text>
+<rect x="585.2" y="160" width="14.8" height="18" fill="#166534" opacity="0.6"/><text x="580" y="173" font-size="10.5" fill="#1a1a2e" text-anchor="end">Food</text><text x="606" y="173" font-size="10.5" font-weight="700" fill="#166534">−3.7</text>
+<rect x="564" y="184" width="36" height="18" fill="#166534" opacity="0.8"/><text x="558" y="197" font-size="10.5" fill="#1a1a2e" text-anchor="end">Pork</text><text x="606" y="197" font-size="10.5" font-weight="700" fill="#166534">−9.0</text>
+<rect x="505.6" y="208" width="94.4" height="18" fill="#166534"/><text x="500" y="221" font-size="10.5" fill="#1a1a2e" text-anchor="end">Fresh veg</text><text x="606" y="221" font-size="10.5" font-weight="700" fill="#166534">−23.6</text>
+<text x="30" y="280" font-size="10.5" fill="#3a4a6a">Input-price drivers: fuel and power +21.8% · chemical raw materials +19.0% · non-ferrous +12.6% · consumer-goods PPI −0.4%</text>
+<text x="30" y="300" font-size="10.5" fill="#3a4a6a">Month on month: CPI −0.2% · PPI −0.3% (Oct +0.7%) · input prices +0.4% · IC manufacturing +0.5% · industrial control computers +3.0%</text>
+<text x="30" y="336" font-size="10" fill="#9a8a7a">Source: National Bureau of Statistics (Dec 9, 2026) via Xinhua and SMM; consensus via FXBrokerTrust. Left panel and right panel each drawn to one linear scale.</text>
+<text x="30" y="352" font-size="10" fill="#9a8a7a">October input-price index not reported in sources used. No renminbi figures in this chart.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · PEAK PASSED</div>
+        <div class="annotation-card-zh">输入性因素<span class="annotation-card-en">shūrùxìng yīnsù · imported factors</span></div>
+        <div class="annotation-card-body">PPI fell on the month as crude and metals eased.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · CEWC</div>
+        <div class="annotation-card-zh">居民消费价格指数<span class="annotation-card-en">jūmín xiāofèi jiàgé zhǐshù · CPI</span></div>
+        <div class="annotation-card-body">Any price or consumption target in mid-December.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · MARGINS</div>
+        <div class="annotation-card-zh">购进价格<span class="annotation-card-en">gòujìn jiàgé · purchase prices</span></div>
+        <div class="annotation-card-body">Inputs +8.4% vs output +5.3% squeezes downstream firms.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #205 · DECEMBER 10, 2026 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.71/$ (PBOC FIX 6.7079, AS OF DEC 9, 2026)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
