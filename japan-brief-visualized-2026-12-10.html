@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #194 · Thursday, December 10, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #194 · December 10, 2026</div>
+    <div class="masthead-sub">Fujitsu's Multi-Robot Layer · Rapidus DREAM and CORE · 30-Year JGB Demand Returns</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · PHYSICAL AI</div>
+      <div class="card-num">98.3<span class="card-num-unit">% success</span></div>
+      <div class="card-label">Multi-robot task success in Fujitsu's internal benchmark, up from 81.3%</div>
+      <div class="card-delta delta-amber">Own tests · no customer named</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMIS · RAPIDUS</div>
+      <div class="card-num">37<span class="card-num-unit">partners</span></div>
+      <div class="card-label">Rapidus CORE associates after the Dec 8 expansion, up from 17 design firms in October</div>
+      <div class="card-delta delta-amber">No volume customer yet</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · JGBs</div>
+      <div class="card-num">4.43<span class="card-num-unit">x cover</span></div>
+      <div class="card-label">Bid-to-cover at the Dec 8 30-year JGB auction, vs a 3.62 12-month average</div>
+      <div class="card-delta delta-green">30-yr yield -8bp</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Fujitsu Releases a Physical AI Platform That Splits Spoken Orders Among Several Robots and Lifts Coordinated Task Success to 98% in Its Own Tests</div>
+    <div class="story-insight"><p>富士通 (Fujitsū, Fujitsu) (TSE: 6702) announced Fujitsu Kozuchi Physical OS V1.0 on December 9, a software platform for sites where people and several robots work together. It has four parts. An action layer makes existing robot foundation models faster and safer without retraining them: it plans the next motion while the current one runs, estimates whether a gripper is holding an object the cameras cannot see, and checks instructions against past movements. A spatial layer builds a 3D デジタルツイン (dejitaru tsuin, digital twin) of the workspace from camera, sensor and equipment data and tracks people, objects and robots in real time. A 協調制御 (kyōchō seigyo, coordinated control) layer uses Fujitsu's Takane LLM to break a spoken instruction into robot tasks, then assigns and orders them with Fujitsu's optimization software according to each robot's skills and status. A security layer simulates cyberattacks on the robots in the twin and blocks dangerous movement when it detects one.</p>
+        <br>
+        <p>Fujitsu published its own test results. In a pick-and-move task run against π0.5, a 視覚言語行動モデル (shikaku gengo kōdō moderu, vision-language-action (VLA) model) from the US startup Physical Intelligence, robots moved about 2.4 times faster on average and completed about three times as many tasks safely when conditions changed. In an internal multi-robot benchmark, the success rate rose to 98.3% from 81.3% and total work time fell about 25%. The security layer caught 97% of attacks aimed at VLA models. Every figure comes from Fujitsu's tests or simulations. The release names no customer, price or launch date. It says field trials with partners in Japan and overseas come next, in manufacturing, logistics, retail, construction and healthcare, and that coordination will later run on Fujitsu's MONAKA Arm CPU.</p>
+        <br>
+        <p>The launch came a day after the draft growth plan set a goal of 30% of the global physical AI robot market by 2030 (Issue #193), and Fujitsu is aiming at the part Japan lacks. Fanuc, Yaskawa and Kawasaki Heavy sell the arms, while the ロボット基盤モデル (robotto kiban moderu, robot foundation model) that lets a machine see and grasp is mostly built in the US and China. Fujitsu does not make the robot or train that model. It sells the coordination and safety software above both, which suits a systems integrator whose factory and warehouse clients face 人手不足 (hitode busoku, labor shortage). Revenue would come through integration contracts in its Uvance business, so nothing shows in the numbers until pilots turn into orders. Takane also gains a second job beyond the Digital Agency's GENAI evaluation (Issue #168), which spreads the cost of a Japanese-tuned model. The dependence runs the other way too: the action layer improves other companies' VLA models, so Fujitsu needs continued access to open models such as π0.5.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Fujitsu is selling the coordination and safety software that sits above other companies' robots and models, which fits Tokyo's new physical AI target and gives Takane a second use. The 98.3% success rate and 2.4x speed come from Fujitsu's own tests, with no customer, price or date. Pilot orders from factories and warehouses in 2027 will decide whether it adds revenue to Uvance.</div>
+    <div class="chart-box">
+      <div class="chart-title">Fujitsu's reported gains, as multiples of the baseline</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="460" y1="14" x2="460" y2="250" stroke="#c7cbe0" stroke-width="1"/>
+<text x="460" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">1x</text>
+<line x1="590" y1="14" x2="590" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="590" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">2x</text>
+<line x1="720" y1="14" x2="720" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="720" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">3x</text>
+<line x1="850" y1="14" x2="850" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="850" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">4x</text>
+<line x1="330" y1="14" x2="330" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="330" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">0</text>
+<text x="318" y="46" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Robot motion speed vs π0.5 VLA</text>
+<rect x="330" y="30" width="130.0" height="22" rx="2" fill="#c7cbe0"/>
+<rect x="330" y="30" width="312.0" height="22" rx="2" fill="#3730a3" opacity="0.85"/>
+<text x="650.0" y="46" font-size="11" font-weight="700" fill="#3730a3">2.4x</text>
+<text x="318" y="102" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Safe task completion, unexpected conditions</text>
+<rect x="330" y="86" width="130.0" height="22" rx="2" fill="#c7cbe0"/>
+<rect x="330" y="86" width="390.0" height="22" rx="2" fill="#3730a3" opacity="0.85"/>
+<text x="728.0" y="102" font-size="11" font-weight="700" fill="#3730a3">3.0x</text>
+<text x="318" y="158" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Task execution efficiency (simulation)</text>
+<rect x="330" y="142" width="130.0" height="22" rx="2" fill="#c7cbe0"/>
+<rect x="330" y="142" width="442.0" height="22" rx="2" fill="#3730a3" opacity="0.85"/>
+<text x="780.0" y="158" font-size="11" font-weight="700" fill="#3730a3">3.4x</text>
+<text x="318" y="214" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Coordinated task success (98.3% vs 81.3%)</text>
+<rect x="330" y="198" width="130.0" height="22" rx="2" fill="#c7cbe0"/>
+<rect x="330" y="198" width="157.2" height="22" rx="2" fill="#3730a3" opacity="0.85"/>
+<text x="495.2" y="214" font-size="11" font-weight="700" fill="#3730a3">1.2x</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Grey = baseline (1x) · Indigo = Fujitsu Kozuchi Physical OS V1.0 · 97% detection of attacks on VLA models</text>
+</svg>
+      <div class="chart-note">Source: Fujitsu press release (Dec 9, 2026). All figures are Fujitsu's own tests or simulations. Attack-impact analysis (about 20x faster) is left off the scale.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">協調制御<span class="annotation-card-en">coordinated control</span></div>
+        <div class="annotation-card-body">Success 81.3% to 98.3%.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">デジタルツイン<span class="annotation-card-en">digital twin</span></div>
+        <div class="annotation-card-body">Field pilots with partners.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">視覚言語行動モデル<span class="annotation-card-en">VLA model</span></div>
+        <div class="annotation-card-body">Relies on others' models.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">Rapidus Builds a Virtual Copy of Its Chitose Fab With Nvidia and Expands Its Partner Network to 37 Companies, a Week After Pushing Back Its AI Chips</div>
+    <div class="story-insight"><p>ラピダス (Rapidasu, Rapidus) unveiled Rapidus DREAM at the opening of SEMICON Japan in Tokyo on December 9. Built on Nvidia's Omniverse libraries, it simulates the 2-nanometer line at the company's IIM-1 fab in 千歳 (Chitose, a city in Hokkaido) and lets AI tune a customer's chip design and the fab's 製造条件 (seizō jōken, manufacturing conditions) together before any wafer runs. Production data from IIM-1 flows back into the models, and Rapidus says the aim is a 自律型工場 (jiritsugata kōjō, autonomous fab). President 小池淳義 (Koike Atsuyoshi, Atsuyoshi Koike) also showed a 600mm-square panel, the format Rapidus plans for パネルレベルパッケージ (paneru reberu pakkēji, panel-level packaging) of AI chips. A day earlier the company expanded Rapidus CORE, its network for steering customers to the fab, to 37 companies from the 17 design firms named in October, adding categories for 設計資産 (sekkei shisan, design IP), EDA software, cloud and chiplets.</p>
+        <br>
+        <p>The new members are mostly the companies a first-time customer needs. The IP group of 13 includes Arm, Synopsys, Cadence and the US AI chip designer Tenstorrent. Cadence, Synopsys, Siemens and Keysight supply EDA tools, and Amazon Web Services Japan and Microsoft Japan provide cloud design environments. The chiplet group of nine includes Advantest (TSE: 6857), Kyocera (TSE: 6971), Seiko Epson (TSE: 6724) and Zuken (TSE: 6947). Nvidia used the same show to present work with Tokyo Electron (TSE: 8035) on an AI agent that measures wafer overlay errors in about 13 seconds per map, aimed at its hybrid bonding tools, and with Kioxia, which cut the time to build a 4.8-billion-vector search index from about 28 days to 1.4 days.</p>
+        <br>
+        <p>Both announcements go at Rapidus's real gap, which is customers. On December 3 the company confirmed that high-performance AI data center chips have moved to fiscal 2028 or later because fabless clients raised their requirements, while standard chips stay in fiscal 2027 (Issue #188). A foundry without a track record wins designs by making them cheaper and quicker to port, so ready IP blocks, EDA flows and cloud access matter more to a first customer than another tool on the line. The digital twin attacks the same problem from the fab side: fewer physical test lots shorten the time from tape-out to first silicon, which is the speed advantage Rapidus claims over TSMC. 甘利明 (Amari Akira, Akira Amari), honorary chairman of the ruling party's chip caucus, said on December 9 that reports of development delays were a misunderstanding. Neither announcement names a volume customer, and the state has committed about ¥3 trillion through fiscal 2027 against needs above ¥7 trillion. Advantest, Kyocera and Zuken earn from CORE only if Rapidus turns designs into wafers.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Rapidus answered last week's AI chip delay with tools for winning designs: a digital twin that cuts test lots and a partner network of 37 firms covering IP, EDA, cloud and chiplets. No volume customer was named, and that remains the test for roughly ¥3 trillion of state support. Japanese CORE members such as Advantest, Kyocera and Zuken gain only if designs reach the fab.</div>
+    <div class="chart-box">
+      <div class="chart-title">Rapidus: from partner network to production</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="50" y1="150" x2="820" y2="150" stroke="#c7cbe0" stroke-width="3"/>
+<line x1="80" y1="150" x2="80" y2="100" stroke="#818cf8" stroke-width="1.5"/>
+<circle cx="80" cy="150" r="6" fill="#818cf8"/>
+<text x="70" y="70" font-size="11" font-weight="700" fill="#818cf8" text-anchor="start">Oct 2026</text>
+<text x="70" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="start">Rapidus CORE launches</text>
+<text x="70" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="start">with 17 design firms</text>
+<line x1="220" y1="150" x2="220" y2="205" stroke="#b91c1c" stroke-width="1.5"/>
+<circle cx="220" cy="150" r="6" fill="#b91c1c"/>
+<text x="220" y="225" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">Dec 3, 2026</text>
+<text x="220" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">AI data center chips</text>
+<text x="220" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">moved to FY2028+</text>
+<line x1="360" y1="150" x2="360" y2="100" stroke="#3730a3" stroke-width="1.5"/>
+<circle cx="360" cy="150" r="6" fill="#3730a3"/>
+<text x="360" y="70" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 8, 2026</text>
+<text x="360" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="middle">CORE expands to 37: IP,</text>
+<text x="360" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="middle">EDA, cloud, chiplets</text>
+<line x1="500" y1="150" x2="500" y2="205" stroke="#3730a3" stroke-width="1.5"/>
+<circle cx="500" cy="150" r="6" fill="#3730a3"/>
+<text x="500" y="225" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 9, 2026</text>
+<text x="500" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">DREAM digital twin</text>
+<text x="500" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">with Nvidia Omniverse</text>
+<line x1="640" y1="150" x2="640" y2="100" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="640" cy="150" r="6" fill="#b45309"/>
+<text x="640" y="70" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">2H FY2027</text>
+<text x="640" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Standard 2nm chips</text>
+<text x="640" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="middle">(Oct 2027-Mar 2028)</text>
+<line x1="780" y1="150" x2="780" y2="205" stroke="#be185d" stroke-width="1.5"/>
+<circle cx="780" cy="150" r="6" fill="#be185d"/>
+<text x="790" y="225" font-size="11" font-weight="700" fill="#be185d" text-anchor="end">FY2028+</text>
+<text x="790" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="end">AI chips; IPO targeted</text>
+<text x="790" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="end">around FY2031-32</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Not to scale · State support about ¥3tn through FY2027 vs needs above ¥7tn</text></svg>
+      <div class="chart-note">Sources: Rapidus (Dec 8, 2026); TrendForce, Hokkaido Shimbun, Dempa Shimbun (Dec 9); Reuters (Dec 3); Bloomberg (Nov 10). Spacing is schematic.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">設計資産<span class="annotation-card-en">design IP</span></div>
+        <div class="annotation-card-body">Arm, Synopsys join CORE.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">自律型工場<span class="annotation-card-en">autonomous fab</span></div>
+        <div class="annotation-card-body">First named volume customer.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">製造条件<span class="annotation-card-en">process</span></div>
+        <div class="annotation-card-body">AI chips now FY2028 or later.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">The 30-Year JGB Auction Draws 4.43 Times Cover Against a 3.62 Average, and Super-Long Yields Drop After Takaichi Rules Out New Deficit Bonds</div>
+    <div class="story-insight"><p>The 財務省 (Zaimushō, Ministry of Finance) auctioned 30-year 国債 (kokusai, government bonds) on December 8 and drew ¥2.05 trillion of competitive bids for ¥462.8 billion, a 応札倍率 (ōsatsu bairitsu, bid-to-cover ratio) of 4.43. The previous 30-year sale drew 3.36 and the 12-month average is 3.62. The tail, the gap between the average and the 最低落札価格 (saitei rakusatsu kakaku, lowest accepted price), narrowed to ¥0.18 from ¥0.35, a sign of steadier bidding. The 平均落札利回り (heikin rakusatsu rimawari, average accepted yield) was 3.931% on a 4.2% coupon. The 30-year yield then fell 8 basis points to about 3.90%, and the 40-year fell 10 basis points to 4.07%.</p>
+        <br>
+        <p>Buyers came back because the supply outlook improved. On December 7 Prime Minister Takaichi told an upper house committee that the two-year food consumption tax cut will be paid for without new 赤字国債 (akaji kokusai, deficit-financing bonds), using the surplus of the foreign exchange fund special account (Issue #192). The ministry had already cut planned super-long issuance by nearly a fifth from the previous year and told primary dealers that any extra borrowing would go to shorter maturities (Issue #184). Fear of supply drove super-long yields up for much of the second half, and as recently as November 25 the 40-year auction drew only 2.63 times cover (Issue #180). Households are adding demand as well: retail JGB issuance reached ¥2.03 trillion in November, the most for one month since 2006. Masahiko Loh of State Street Investment Management said investors are becoming less pessimistic on JGBs.</p>
+        <br>
+        <p>Lower super-long yields reduce the discount rate on long-duration equities, and a Morgan Stanley MUFG strategist said more domestic bond buying could support global tech growth stocks. A 25 basis point hike to 1.5% on December 17-18 is close to fully priced, so the rally came at the long end rather than in short rates. One auction does not settle supply. The fiscal 2027 発行計画 (hakkō keikaku, issuance plan), due with the budget later this month, will set how much super-long debt reaches the market next year. Today brings two more checks: the five-year auction tests demand where extra borrowing is being steered, and November corporate goods prices at 8:50 are forecast at 7.1% year on year. A yen past 160 per dollar remains the main risk, because it could push the BOJ to move faster and send long yields back up.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Demand for 30-year JGBs recovered on December 8 with a 4.43 bid-to-cover, and super-long yields fell 8 to 10 basis points after Takaichi said the food tax cut needs no new deficit bonds. The fiscal 2027 issuance plan later this month decides whether the relief holds. A yen past 160 is the risk that could undo it by forcing a faster BOJ.</div>
+    <div class="chart-box">
+      <div class="chart-title">Super-long JGB auction demand, bid-to-cover ratio</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="300" y1="14" x2="300" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="300" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">0.0</text>
+<line x1="410" y1="14" x2="410" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="410" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">1.0</text>
+<line x1="520" y1="14" x2="520" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="520" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">2.0</text>
+<line x1="630" y1="14" x2="630" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="630" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">3.0</text>
+<line x1="740" y1="14" x2="740" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="740" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">4.0</text>
+<line x1="850" y1="14" x2="850" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="850" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">5.0</text>
+<text x="288" y="46" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">40-yr auction, Nov 25</text>
+<rect x="300" y="30" width="289.3" height="22" rx="2" fill="#b91c1c" opacity="0.9"/>
+<text x="597.3" y="46" font-size="11" font-weight="700" fill="#b91c1c">2.63x</text>
+<text x="288" y="102" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">30-yr, previous sale</text>
+<rect x="300" y="86" width="369.6" height="22" rx="2" fill="#818cf8" opacity="0.9"/>
+<text x="677.6" y="102" font-size="11" font-weight="700" fill="#818cf8">3.36x</text>
+<text x="288" y="158" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">30-yr, 12-month average</text>
+<rect x="300" y="142" width="398.2" height="22" rx="2" fill="#c7cbe0" opacity="0.9"/>
+<text x="706.2" y="158" font-size="11" font-weight="700" fill="#5a6a8a">3.62x</text>
+<text x="288" y="214" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">30-yr auction, Dec 8</text>
+<rect x="300" y="198" width="487.3" height="22" rx="2" fill="#3730a3" opacity="0.9"/>
+<text x="795.3" y="214" font-size="11" font-weight="700" fill="#3730a3">4.43x</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">After Dec 8: 30-yr yield -8bp to ~3.90%, 40-yr -10bp to 4.07% · tail narrowed to ¥0.18 from ¥0.35</text>
+</svg>
+      <div class="chart-note">Sources: Ministry of Finance auction results (Dec 8, 2026); Bloomberg via Seoul Economic Daily; JBizNews; Issue #180 (40-year, Nov 25).</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">需要回復<span class="annotation-card-en">demand recovery</span></div>
+        <div class="annotation-card-body">Cover 4.43 vs 3.62 average.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">発行計画<span class="annotation-card-en">issuance plan</span></div>
+        <div class="annotation-card-body">FY2027 plan, late December.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">最低落札価格<span class="annotation-card-en">lowest price</span></div>
+        <div class="annotation-card-body">Yen past 160 per dollar.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #194 · DECEMBER 10, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
