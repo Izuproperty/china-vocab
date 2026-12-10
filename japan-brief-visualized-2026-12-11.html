@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #195 · Friday, December 11, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #195 · December 11, 2026</div>
+    <div class="masthead-sub">Hitachi's Modular AI Data Center · MATCH Act and Tokyo Electron · Wholesale Prices at 7.7%</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · DATA CENTERS</div>
+      <div class="card-num">6<span class="card-num-unit">MW blocks</span></div>
+      <div class="card-label">Hitachi's standard AI data center unit, sized for Nvidia NVL72 racks and able to run off-grid</div>
+      <div class="card-delta delta-amber">First site Kanagawa, FY2027</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMIS · EXPORT CONTROLS</div>
+      <div class="card-num">150<span class="card-num-unit">days</span></div>
+      <div class="card-label">Time the MATCH Act would give Japan to match US chip-tool controls for China</div>
+      <div class="card-delta delta-red">TEL China share 36.4%</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · PRICES</div>
+      <div class="card-num">7.7<span class="card-num-unit">% y/y</span></div>
+      <div class="card-label">November corporate goods price index, vs a 7.2% forecast</div>
+      <div class="card-delta delta-red">Import prices +28.0%</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Hitachi Standardizes a 6 MW AI Data Center Block That Can Run Off-Grid on Fuel Cells, With a First Site Planned in Kanagawa</div>
+    <div class="story-insight"><p>日立製作所 (Hitachi Seisakusho, Hitachi) (TSE: 6501) said on December 10 that it has drawn up a standard model for a モジュール型 (mojūru-gata, modular) AI data center built in 6 MW blocks. The design treats the building, power distribution, cooling and monitoring as one package sized for Nvidia's GB200 NVL72, GB300 NVL72 and Vera Rubin NVL72 racks. The server hall has no columns or beams, and cooling combines air with 液冷 (ekirei, liquid cooling), so an operator can shift toward liquid as racks get denser without a major rebuild. An on-site fuel cell and battery system lets the site run オフグリッド (ofu guriddo, off-grid) and begin operating before a 系統接続 (keitō setsuzoku, grid connection) is in place, provided fuel supply is secured. The first project is under study in Kanagawa Prefecture for completion in fiscal 2027, which ends in March 2028. HMAX Data Center, Hitachi's software for monitoring power, cooling and IT equipment across a site, launches in Japan in January 2027. Spain's B-Global Tech reviewed the design. Hitachi gave no capacity or cost for the Kanagawa site.</p>
+        <br>
+        <p>The design is built around the constraint that slows Japanese data center projects, which is access to grid power. TEPCO's ¥10.2 trillion plan for grids and nuclear through fiscal 2035 is aimed at winning exactly these customers (Issue #184), and in September Hitachi partnered with Bloom Energy to supply solid-oxide fuel cells to sites waiting on grid hookups (Issue #107). The 6 MW unit lets a developer open a small hall and add blocks as tenants sign, which cuts the upfront commitment. That suits enterprises, regional operators and the sovereign, security-hardened AI environments Hitachi says it wants to host. Hyperscale sites run far larger: the Vera Rubin AI factory announced for Noetra in July is planned at 140 MW, the equivalent of more than 23 Hitachi blocks.</p>
+        <br>
+        <p>Hitachi earns at several layers of each block: grid equipment through Hitachi Energy, systems integration, and recurring HMAX fees. Management lifted its HMAX revenue forecast to ¥510 billion for this fiscal year, and the energy backlog stood at ¥10.5 trillion in October (Issue #152). A standard model turns one-off engineering into a repeatable product, so the margin case depends on how many blocks sell and how fast. The off-grid option has a cost. It needs a reliable gas supply, and fuel cell power usually costs more per kilowatt-hour than grid power, so most operators will use it as a bridge until the grid connection arrives. Schneider Electric and Vertiv already sell prefabricated data center modules. A named outside customer and the size of the Kanagawa site are the next facts to look for.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Hitachi has packaged its grid equipment, cooling, fuel cell power and HMAX software into a repeatable 6 MW AI data center block that can start before a grid connection exists. That widens what Hitachi sells into each project and adds recurring HMAX revenue. No capacity, cost or outside customer was disclosed, so the first order beyond the Kanagawa pilot is the next thing to look for.</div>
+    <div class="chart-box">
+      <div class="chart-title">Hitachi's AI data center build-out, from fuel cells to first site</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="50" y1="150" x2="820" y2="150" stroke="#c7cbe0" stroke-width="3"/>
+<line x1="80" y1="150" x2="80" y2="100" stroke="#818cf8" stroke-width="1.5"/>
+<circle cx="80" cy="150" r="6" fill="#818cf8"/>
+<text x="70" y="70" font-size="11" font-weight="700" fill="#818cf8" text-anchor="start">Sept 2026</text>
+<text x="70" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="start">Bloom Energy tie-up:</text>
+<text x="70" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="start">on-site fuel cells</text>
+<line x1="230" y1="150" x2="230" y2="205" stroke="#166534" stroke-width="1.5"/>
+<circle cx="230" cy="150" r="6" fill="#166534"/>
+<text x="230" y="225" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">Oct 28, 2026</text>
+<text x="230" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">HMAX forecast lifted</text>
+<text x="230" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">to ¥510bn</text>
+<line x1="390" y1="150" x2="390" y2="100" stroke="#3730a3" stroke-width="1.5"/>
+<circle cx="390" cy="150" r="6" fill="#3730a3"/>
+<text x="390" y="70" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 10, 2026</text>
+<text x="390" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="middle">6 MW modular standard</text>
+<text x="390" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="middle">model, off-grid capable</text>
+<line x1="550" y1="150" x2="550" y2="205" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="550" cy="150" r="6" fill="#b45309"/>
+<text x="550" y="225" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">Jan 2027</text>
+<text x="550" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">HMAX Data Center</text>
+<text x="550" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">launches in Japan</text>
+<line x1="780" y1="150" x2="780" y2="100" stroke="#be185d" stroke-width="1.5"/>
+<circle cx="780" cy="150" r="6" fill="#be185d"/>
+<text x="790" y="70" font-size="11" font-weight="700" fill="#be185d" text-anchor="end">FY2027</text>
+<text x="790" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="end">First site, Kanagawa</text>
+<text x="790" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="end">(by March 2028)</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Not to scale · No capacity or cost disclosed for Kanagawa · Noetra's Vera Rubin factory: 140 MW = 23+ blocks</text></svg>
+      <div class="chart-note">Sources: Hitachi press release (Dec 10, 2026); Impress AI Watch; Mynavi TECH+; Issues #107, #152. Spacing is schematic.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">モジュール型<span class="annotation-card-en">modular</span></div>
+        <div class="annotation-card-body">Repeatable 6 MW product.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">系統接続<span class="annotation-card-en">grid connection</span></div>
+        <div class="annotation-card-body">First outside customer.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">オフグリッド<span class="annotation-card-en">off-grid</span></div>
+        <div class="annotation-card-body">Fuel cell power costs more.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">Washington's Defense Bill Would Give Japan 150 Days to Match US Chip-Tool Curbs and Make TEL Seek US Permission to Service Its China Base</div>
+    <div class="story-insight"><p>The House and Senate texts of the US fiscal 2027 defense bill, released December 8, carry identical language from the MATCH Act. It would give Japan and the Netherlands 150 days to bring their 輸出管理 (yushutsu kanri, export controls) on chipmaking tools for China up to US rules, or face unilateral US restrictions on their companies. It would require US permission for the 保守サービス (hoshu sābisu, maintenance service) that toolmakers provide on restricted equipment already installed in China, and it would extend coverage beyond DUV immersion lithography to the ハイブリッド接合 (haiburiddo setsugō, hybrid bonding) and thermocompression bonding tools used in advanced packaging. Fabs in China owned by companies headquartered elsewhere, which covers Samsung and SK hynix, get a five-year exemption. On December 10 China's Ministry of Commerce threatened 対抗措置 (taikō sochi, countermeasures). The same day a Senate cloture vote on the year-end package carrying the Senate's version failed 45-50 and the House postponed a procedural vote, with government funding expiring December 11 and defense authorizations on December 31.</p>
+        <br>
+        <p>東京エレクトロン (Tōkyō Erekutoron, Tokyo Electron) (TSE: 8035) has more at stake than any other major toolmaker. China was 36.4% of its July-September sales and 34.1% of sales in the year to March 2026, against roughly 20% expected for ASML this year. Japan has controlled 23 categories of equipment since July 2023 and added advanced packaging tools on August 1, but those rules still let TEL sell deposition, etch and coater/developer tools to Chinese fabs making mature-node chips. The MATCH text reaches further in two places. The servicing clause covers the installed base, which pays TEL field-service fees for years after a sale. The bonding clause touches a product line TEL is building out, including an overlay-measurement agent for its hybrid bonders that it showed with Nvidia this week (Issue #194).</p>
+        <br>
+        <p>If Tokyo aligns within the 150 days, the cut lands on China orders for fiscal 2027 and 2028. At this year's mix, every 10% drop in China sales removes about ¥135 billion, or 3.6% of TEL's guided ¥3.70 trillion. Korea and Taiwan have been absorbing the slack: TEL's sales there rose 33% and 22% last fiscal year on AI memory and logic spending. Tokyo also has to weigh Beijing's leverage over materials. Chinese shipments of yttrium oxide, used in chamber coatings, fell 92% in September. The bill's timing is uncertain because the funding fight has stalled the package, and the current Congress ends January 3. Screen Holdings (TSE: 7735) and Kokusai Electric (TSE: 6525) carry similar China exposure. METI's response to the 150-day clock and TEL's February 5 results are the next data points.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Both chambers' defense bills would force Japan to adopt US-level chip-tool controls for China within 150 days and put TEL's China service business under US licensing. With China at 36.4% of TEL's latest quarter, each 10% loss of China sales costs about ¥135 billion of revenue. Passage is delayed by a separate funding fight, so the vote before January 3 and METI's response decide the timing.</div>
+    <div class="chart-box">
+      <div class="chart-title">Tokyo Electron: China share of sales</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="300" y1="14" x2="300" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="300" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">0</text>
+<line x1="410" y1="14" x2="410" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="410" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">10</text>
+<line x1="520" y1="14" x2="520" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="520" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">20</text>
+<line x1="630" y1="14" x2="630" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="630" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">30</text>
+<line x1="740" y1="14" x2="740" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="740" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">40</text>
+<line x1="850" y1="14" x2="850" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="850" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">50</text>
+<text x="288" y="47" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">FY3/2024 (full year)</text>
+<rect x="300" y="31" width="488.4" height="22" rx="2" fill="#c7cbe0" opacity="0.9"/>
+<text x="796.4" y="47" font-size="11" font-weight="700" fill="#c7cbe0">44.4%</text>
+<text x="288" y="94" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">FY3/2025 (full year)</text>
+<rect x="300" y="78" width="458.7" height="22" rx="2" fill="#c7cbe0" opacity="0.9"/>
+<text x="766.7" y="94" font-size="11" font-weight="700" fill="#c7cbe0">41.7%</text>
+<text x="288" y="141" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">FY3/2026 (full year)</text>
+<rect x="300" y="125" width="375.1" height="22" rx="2" fill="#818cf8" opacity="0.9"/>
+<text x="683.1" y="141" font-size="11" font-weight="700" fill="#818cf8">34.1%</text>
+<text x="288" y="188" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Apr-Jun 2026 quarter</text>
+<rect x="300" y="172" width="334.4" height="22" rx="2" fill="#818cf8" opacity="0.9"/>
+<text x="642.4" y="188" font-size="11" font-weight="700" fill="#818cf8">30.4%</text>
+<text x="288" y="235" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Jul-Sep 2026 quarter</text>
+<rect x="300" y="219" width="400.4" height="22" rx="2" fill="#be185d" opacity="0.9"/>
+<text x="708.4" y="235" font-size="11" font-weight="700" fill="#be185d">36.4%</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">MATCH Act: 150 days for Japan to align · US permission to service restricted tools in China</text></svg>
+      <div class="chart-note">Sources: Tokyo Electron results via investortrader.info, note.com and The Inference; MATCH Act terms via TrendForce and Bloomberg (Dec 8-10, 2026).</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">輸出管理<span class="annotation-card-en">export controls</span></div>
+        <div class="annotation-card-body">Text identical in both chambers.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">対抗措置<span class="annotation-card-en">countermeasures</span></div>
+        <div class="annotation-card-body">Vote before January 3.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">保守サービス<span class="annotation-card-en">service</span></div>
+        <div class="annotation-card-body">Installed base needs US licence.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Wholesale Inflation Hits 7.7% Against a 7.2% Forecast as Import Prices Rise 28%, a Week Before the BOJ Meets</div>
+    <div class="story-insight"><p>The Bank of Japan said on December 10 that its 企業物価指数 (kigyō bukka shisū, corporate goods price index) rose 7.7% in November from a year earlier, against a 7.2% median forecast and a revised 7.4% in October, matching the year's high. Prices rose 0.6% from October, against 0.4% expected. The yen-based import price index rose 28.0%, up from 26.5%, and 23.8% on a 契約通貨 (keiyaku tsūka, contract currency) basis, so most of the rise is in foreign prices, with the weaker yen adding about four points. Petroleum and coal products rose 20.1% as fuel subsidies lapsed. Electricity, gas and water added nearly half a point to the monthly gain, while nonferrous metals fell on lower copper prices. Prices rose for 463 of the 515 items surveyed and fell for 38.</p>
+        <br>
+        <p>Sayaka Yamazaki, who runs the BOJ's price statistics division, said companies continue to pass on rising raw material and labor costs, and she named Middle East developments and AI-related demand as risks the bank is watching. The breadth of the rise shows 価格転嫁 (kakaku tenka, price pass-through) spreading well beyond energy. Yoshiki Shinke of Dai-ichi Life Research Institute expects wholesale inflation to stay high and possibly top 8% from December through February. Export prices rose 15.2%, far less than imports, so Japan's 交易条件 (kōeki jōken, terms of trade) worsened again. Paying more for imports than exports earn sends income abroad and squeezes real wages, which rose only 0.9% in October (Issue #193).</p>
+        <br>
+        <p>All 70 economists in Reuters' December 1-9 poll expect the BOJ to raise its rate to 1.5% on December 18, with another hike by March and 2% by late 2027. Wholesale prices feed into consumer prices with a lag of several months, so this print supports board members such as Naoki Tamura who want rates at neutral quickly (Issue #181). It also shifts attention from December to the pace in 2027. For equities, the pressure falls on companies that cannot pass costs through: non-manufacturers' recurring profits fell 7.5% in July-September while electronics makers' profits nearly quintupled (Issue #186). The Tankan on December 14 will show whether companies' output-price expectations are keeping up with input costs. The yen near 161 per dollar keeps import costs rising.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> November wholesale inflation came in at 7.7% against 7.2% expected, with yen import prices up 28% and 463 of 515 items rising. A December hike to 1.5% is unanimous in Reuters' poll, and this print strengthens the case for faster hikes in 2027. Domestic non-manufacturers with weak pricing power carry the margin risk; Monday's Tankan price indexes are the next check.</div>
+    <div class="chart-box">
+      <div class="chart-title">November 2026 year-on-year price changes, BOJ CGPI release</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="300" y1="14" x2="300" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="300" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">0</text>
+<line x1="392" y1="14" x2="392" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="392" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">5</text>
+<line x1="483" y1="14" x2="483" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="483" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">10</text>
+<line x1="575" y1="14" x2="575" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="575" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">15</text>
+<line x1="667" y1="14" x2="667" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="667" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">20</text>
+<line x1="758" y1="14" x2="758" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="758" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">25</text>
+<line x1="850" y1="14" x2="850" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="850" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">30</text>
+<text x="288" y="47" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Import prices, yen basis</text>
+<rect x="300" y="31" width="513.3" height="22" rx="2" fill="#b91c1c" opacity="0.9"/>
+<text x="821.3" y="47" font-size="11" font-weight="700" fill="#b91c1c">28.0%</text>
+<text x="288" y="94" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Import prices, contract currency</text>
+<rect x="300" y="78" width="436.3" height="22" rx="2" fill="#b45309" opacity="0.9"/>
+<text x="744.3" y="94" font-size="11" font-weight="700" fill="#b45309">23.8%</text>
+<text x="288" y="141" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Petroleum and coal products</text>
+<rect x="300" y="125" width="368.5" height="22" rx="2" fill="#b45309" opacity="0.9"/>
+<text x="676.5" y="141" font-size="11" font-weight="700" fill="#b45309">20.1%</text>
+<text x="288" y="188" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Export prices, yen basis</text>
+<rect x="300" y="172" width="278.7" height="22" rx="2" fill="#818cf8" opacity="0.9"/>
+<text x="586.7" y="188" font-size="11" font-weight="700" fill="#818cf8">15.2%</text>
+<text x="288" y="235" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">CGPI (forecast 7.2%)</text>
+<rect x="300" y="219" width="141.2" height="22" rx="2" fill="#3730a3" opacity="0.9"/>
+<text x="449.2" y="235" font-size="11" font-weight="700" fill="#3730a3">7.7%</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">CGPI +0.6% m/m vs 0.4% est. · 463 of 515 items up · Oct revised 7.4% · BOJ decides Dec 18</text></svg>
+      <div class="chart-note">Sources: Bank of Japan preliminary CGPI (Dec 10, 2026); Reuters; Xinhua.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">価格転嫁<span class="annotation-card-en">pass-through</span></div>
+        <div class="annotation-card-body">463 of 515 items rose.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">企業物価指数<span class="annotation-card-en">CGPI</span></div>
+        <div class="annotation-card-body">Tankan prices, Dec 14.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">交易条件<span class="annotation-card-en">terms of trade</span></div>
+        <div class="annotation-card-body">Imports outpace exports.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #195 · DECEMBER 11, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
