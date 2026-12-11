@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #196 · Saturday, December 12, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #196 · December 12, 2026</div>
+    <div class="masthead-sub">Hitachi and Sakana AI on Plant Cyber Defense · House Stalls the MATCH Act · Tankan and BOJ Week Ahead</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · CYBER</div>
+      <div class="card-num">2027<span class="card-num-unit">spring</span></div>
+      <div class="card-label">Release of Sakana's small Sawara model, to run on customers' own servers through Hitachi</div>
+      <div class="card-delta delta-amber">No deal value disclosed</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMIS · EXPORT CONTROLS</div>
+      <div class="card-num">197-224<span class="card-num-unit"></span></div>
+      <div class="card-label">House rule vote that stalled the defense bill carrying the MATCH Act</div>
+      <div class="card-delta delta-green">Congress ends Jan 3</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · TANKAN</div>
+      <div class="card-num">+25 to +27<span class="card-num-unit"></span></div>
+      <div class="card-label">Forecast large-manufacturer business conditions DI on Dec 14 (Sept: +24)</div>
+      <div class="card-delta delta-red">BOJ decides Dec 18</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Hitachi Teams With Sakana AI to Find and Patch Flaws in Plant Control Systems, and Will Run Sakana's Domestic Sawara Model On-Premises From Spring 2027</div>
+    <div class="story-insight"><p>日立製作所 (Hitachi Seisakusho, Hitachi) (TSE: 6501) and サカナAI (Sakana Ē-Ai, Sakana AI) announced a 戦略的提携 (senryakuteki teikei, strategic alliance) on December 11 covering cybersecurity and sovereign AI. The security work runs on Sakana Fugu Cyber, Sakana's security-tuned language model, which will search source code and system settings for vulnerabilities and configuration errors. Hitachi engineers who know 制御技術 (seigyo gijutsu, operational technology) then judge what each flaw could do to physical equipment and to production. The model writes and tests the 修復 (shūfuku, remediation) code, and a human expert decides whether it goes live. The partners will also try turning security rules written in plain language into executable guardrails for AI agents, which they call Policy as Code, and will jointly evaluate 耐量子計算機暗号 (tai-ryōshi keisanki angō, post-quantum cryptography). Trials will start on Hitachi's rail, power and manufacturing systems.</p>
+        <br>
+        <p>The sovereign half of the deal uses Sawara, the model Sakana began pre-training from scratch in November (Issue #184). A small version is due in spring 2027, and the partners plan to deliver it on customers' own servers or through a sovereign cloud so that plant and grid data stay in Japan. Results will go into HMAX Cyber, Hitachi's operational resilience service, and a forward-deployed engineering team built around Hitachi's Cyber CoE will install it at customer sites. Neither company disclosed money, equity or a revenue target. Sawara's spring release is the only dated milestone.</p>
+        <br>
+        <p>Sakana gets a route into utilities, railways and factories that a three-year-old startup could not open on its own, and a paying use for Sawara before the model has been tested against US frontier systems. Sakana has raised about ¥66 billion, and Jiji reported in November that it is preparing for an autumn 2027 listing (Issue #166), so a large industrial partner strengthens its case with investors. Hitachi gets a domestic model to offer operators who will not send control-system code to an overseas API. A day earlier Hitachi released a 6 MW data center design aimed partly at security-hardened sovereign sites (Issue #195), and the Sakana deal supplies the model layer for those sites. Demand for AI-driven vulnerability work is already visible in Japan: Dai-ichi Life plans to point Anthropic's Mythos at the systems holding its customer records (Issue #190). Capability is the weak point. The partners published no benchmark comparing Fugu Cyber with frontier models, and an operator choosing a tool will pick whichever finds the most flaws. A first named utility or railway pilot is the next fact to look for.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Hitachi will sell Sakana AI's security model and its domestic Sawara model through HMAX Cyber to rail, power and factory operators, with on-premises delivery so control-system data stays in Japan. The deal gives Sakana a large industrial distributor ahead of a possible 2027 listing and gives Hitachi a domestic option for customers who keep operational code at home. No financial terms or benchmarks were released, so a first named pilot customer is the next milestone.</div>
+    <div class="chart-box">
+      <div class="chart-title">Hitachi x Sakana AI: how the cyber defense loop and sovereign layer fit</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<rect x="15" y="70" width="150" height="90" rx="6" fill="#fff" stroke="#3730a3" stroke-width="2"/>
+<text x="90.0" y="98" font-size="11.5" font-weight="700" fill="#3730a3" text-anchor="middle">Sakana Fugu Cyber</text>
+<text x="90.0" y="120" font-size="10" fill="#3a4a6a" text-anchor="middle">scans code and settings</text>
+<text x="90.0" y="134" font-size="10" fill="#3a4a6a" text-anchor="middle">for flaws</text>
+<line x1="167" y1="115" x2="181" y2="115" stroke="#5a6a8a" stroke-width="1.5"/>
+<polygon points="181,110 185,115 181,120" fill="#5a6a8a"/>
+<rect x="185" y="70" width="150" height="90" rx="6" fill="#fff" stroke="#818cf8" stroke-width="2"/>
+<text x="260.0" y="98" font-size="11.5" font-weight="700" fill="#818cf8" text-anchor="middle">Hitachi OT experts</text>
+<text x="260.0" y="120" font-size="10" fill="#3a4a6a" text-anchor="middle">judge impact on</text>
+<text x="260.0" y="134" font-size="10" fill="#3a4a6a" text-anchor="middle">equipment and output</text>
+<line x1="337" y1="115" x2="351" y2="115" stroke="#5a6a8a" stroke-width="1.5"/>
+<polygon points="351,110 355,115 351,120" fill="#5a6a8a"/>
+<rect x="355" y="70" width="150" height="90" rx="6" fill="#fff" stroke="#3730a3" stroke-width="2"/>
+<text x="430.0" y="98" font-size="11.5" font-weight="700" fill="#3730a3" text-anchor="middle">AI writes and tests</text>
+<text x="430.0" y="120" font-size="10" fill="#3a4a6a" text-anchor="middle">the remediation</text>
+<text x="430.0" y="134" font-size="10" fill="#3a4a6a" text-anchor="middle">code</text>
+<line x1="507" y1="115" x2="521" y2="115" stroke="#5a6a8a" stroke-width="1.5"/>
+<polygon points="521,110 525,115 521,120" fill="#5a6a8a"/>
+<rect x="525" y="70" width="150" height="90" rx="6" fill="#fff" stroke="#b45309" stroke-width="2"/>
+<text x="600.0" y="98" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">Human expert</text>
+<text x="600.0" y="120" font-size="10" fill="#3a4a6a" text-anchor="middle">decides whether</text>
+<text x="600.0" y="134" font-size="10" fill="#3a4a6a" text-anchor="middle">the fix goes live</text>
+<line x1="677" y1="115" x2="691" y2="115" stroke="#5a6a8a" stroke-width="1.5"/>
+<polygon points="691,110 695,115 691,120" fill="#5a6a8a"/>
+<rect x="695" y="70" width="150" height="90" rx="6" fill="#fff" stroke="#166534" stroke-width="2"/>
+<text x="770.0" y="98" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">HMAX Cyber</text>
+<text x="770.0" y="120" font-size="10" fill="#3a4a6a" text-anchor="middle">service, delivered</text>
+<text x="770.0" y="134" font-size="10" fill="#3a4a6a" text-anchor="middle">by Hitachi FDE team</text>
+<text x="15" y="40" font-size="10" font-weight="700" fill="#3730a3">CYBER DEFENSE LOOP</text>
+<rect x="15" y="200" width="830" height="56" rx="6" fill="#eef0fa" stroke="#dde0ec"/>
+<text x="30" y="222" font-size="10" font-weight="700" fill="#3730a3">SOVEREIGN AI LAYER</text>
+<text x="30" y="242" font-size="10" fill="#3a4a6a">Sakana Sawara (pre-trained from scratch since Nov 2026) · small model due spring 2027 · on-premises or sovereign cloud · trials in rail, power, manufacturing</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">No deal value, equity stake or benchmark disclosed · Policy as Code guardrails and post-quantum evaluation also planned</text></svg>
+      <div class="chart-note">Sources: Hitachi and Sakana AI announcement (Dec 11, 2026); Impress AI Watch; Business+IT; Issue #184. Schematic.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">戦略的提携<span class="annotation-card-en">strategic alliance</span></div>
+        <div class="annotation-card-body">Hitachi becomes Sakana's OT channel.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">修復<span class="annotation-card-en">remediation</span></div>
+        <div class="annotation-card-body">First named utility or railway pilot.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">脆弱性<span class="annotation-card-en">vulnerability</span></div>
+        <div class="annotation-card-body">No benchmark against frontier models.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">The House Blocks Debate on the Defense Bill 197-224, Stalling the Clause That Would Give Japan 150 Days to Match US Chip-Tool Curbs</div>
+    <div class="story-insight"><p>The US House of Representatives voted 197-224 on December 10, Washington time, against the rule needed to open debate on the fiscal 2027 国防権限法 (Kokubō Kengen Hō, National Defense Authorization Act). Fourteen Republicans joined 210 Democrats. The defeat came on a 手続き採決 (tetsuzuki saiketsu, procedural vote), so the bill itself never reached the floor. Members objected to a renewal of the Section 702 surveillance program packed into the bill, to limits on debate and to the speed of moving a text of more than 4,000 pages. The chip provisions were not the target, but they are stranded with everything else. They include the MATCH Act, which would give Japan and the Netherlands 150 days to match US controls on chipmaking tools for China and would require US permission to service restricted tools already installed there (Issue #195). The package would also raise the civil penalty ceiling for export violations from $300,000 to $1.2 million. The House separately passed a つなぎ予算 (tsunagi yosan, stopgap budget) running to March 19, which removes the shutdown deadline from the fight.</p>
+        <br>
+        <p>The provisions are delayed. House Appropriations Chair Tom Cole said the defense bill "could certainly pass" before Congress leaves next week, and House leaders plan another attempt before Christmas. The current Congress ends on January 3, and any bill not enacted by then becomes 廃案 (haian, dead on adjournment) and has to be reintroduced. Enactment before year-end would put Japan's 150-day deadline around late May 2027. A restart in the new Congress would push it into late 2027 or later. The House and Senate texts carry identical chip language, so a rewritten rule would change the timing without reopening the substance. China's commerce ministry has threatened countermeasures if the curbs advance.</p>
+        <br>
+        <p>東京エレクトロン (Tōkyō Erekutoron, Tokyo Electron) (TSE: 8035) gains time from the stall. China was 36.4% of its July-September sales, and at this year's mix every 10% loss of China revenue costs about ¥135 billion (Issue #195). A slip into the new Congress would leave most of fiscal 2027's China orders untouched. TEL is already moving weight toward Korea: its sales there rose 43.9% year on year in July-September, and its fourth Korean R&D center, beside SK hynix's Yongin cluster with offices for up to 500 people, is due to open in January 2027. Kokusai Electric (TSE: 6525), which sells about 35% of its output to China, told Jiji in late November that it is considering a plant in Korea. The MATCH text also gives fabs in China owned by Samsung and SK hynix a five-year exemption, which shelters part of the installed base that TEL services. A second House rule vote before Christmas is the next event, and another failure would push the risk into 2027.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The House's procedural defeat on December 10 stalls the MATCH Act clause that would force Japan to match US chip-tool controls within 150 days. If the bill is not enacted by January 3 it must restart in the new Congress, which would protect most of Tokyo Electron's fiscal 2027 China orders. The House and Senate chip texts are identical, so the risk is postponed, and a second rule vote before Christmas decides whether it lands in mid-2027 or later.</div>
+    <div class="chart-box">
+      <div class="chart-title">MATCH Act timeline after the failed House rule vote</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="50" y1="150" x2="820" y2="150" stroke="#c7cbe0" stroke-width="3"/>
+<circle cx="80" cy="150" r="6" fill="#818cf8"/>
+<line x1="80" y1="150" x2="80" y2="100" stroke="#818cf8" stroke-width="1.5"/>
+<text x="70" y="70" font-size="11" font-weight="700" fill="#818cf8" text-anchor="start">Dec 8, 2026</text>
+<text x="70" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="start">NDAA text released;</text>
+<text x="70" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="start">MATCH Act in both</text>
+<circle cx="240" cy="150" r="6" fill="#b91c1c"/>
+<line x1="240" y1="150" x2="240" y2="205" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="240" y="225" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">Dec 10, 2026</text>
+<text x="240" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">House rule fails</text>
+<text x="240" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">197-224</text>
+<circle cx="400" cy="150" r="6" fill="#b45309"/>
+<line x1="400" y1="150" x2="400" y2="100" stroke="#b45309" stroke-width="1.5"/>
+<text x="400" y="70" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">Before Christmas</text>
+<text x="400" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Leaders plan a</text>
+<text x="400" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="middle">second attempt</text>
+<circle cx="560" cy="150" r="6" fill="#be185d"/>
+<line x1="560" y1="150" x2="560" y2="205" stroke="#be185d" stroke-width="1.5"/>
+<text x="560" y="225" font-size="11" font-weight="700" fill="#be185d" text-anchor="middle">Jan 3, 2027</text>
+<text x="560" y="239" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Congress ends; unpassed</text>
+<text x="560" y="251" font-size="9.5" fill="#3a4a6a" text-anchor="middle">bills must restart</text>
+<circle cx="780" cy="150" r="6" fill="#3730a3"/>
+<line x1="780" y1="150" x2="780" y2="100" stroke="#3730a3" stroke-width="1.5"/>
+<text x="800" y="70" font-size="11" font-weight="700" fill="#3730a3" text-anchor="end">~Late May 2027</text>
+<text x="800" y="84" font-size="9.5" fill="#3a4a6a" text-anchor="end">Japan's 150-day deadline</text>
+<text x="800" y="96" font-size="9.5" fill="#3a4a6a" text-anchor="end">if enacted by year-end</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Not to scale · TEL China share 36.4% (Jul-Sep) · each 10% China loss ≈ ¥135bn revenue</text></svg>
+      <div class="chart-note">Sources: House roll call 351 (Dec 10, 2026); CNBC; Axios; Issue #195. Late May 2027 assumes enactment in late December 2026.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">手続き採決<span class="annotation-card-en">procedural vote</span></div>
+        <div class="annotation-card-body">Rule failed 197-224, chips not the cause.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">廃案<span class="annotation-card-en">dies on adjournment</span></div>
+        <div class="annotation-card-body">Retry before Christmas; Congress ends Jan 3.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">国防権限法<span class="annotation-card-en">NDAA</span></div>
+        <div class="annotation-card-body">Identical chip text in both chambers.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Week Ahead: Monday's Tankan Is Expected to Show AI Demand Lifting Factory Confidence, and the BOJ Decides Friday With the Yen Near 162</div>
+    <div class="story-insight"><p>The Bank of Japan publishes its December 日銀短観 (Nichigin Tankan, BOJ Tankan survey) at 8:50 a.m. on Monday, December 14. Forecasters expect the 業況判断DI (gyōkyō handan DI, business conditions diffusion index) for large manufacturers to rise from +24 in September: Daiwa Institute of Research expects +25, Dai-ichi Life Research Institute +26 and NLI Research Institute +27, and all three cite AI-related demand. Large non-manufacturers are seen slipping one point to +34, which Daiwa attributes partly to higher costs and to a change in tax-free shopping procedures that hurts retailers. Fiscal 2026 capital spending plans across all firms are expected at about +8.3% to +8.4%, a small upward revision. Trade data and flash PMIs follow on Wednesday, December 16, and the BOJ announces its decision on Friday, December 18.</p>
+        <br>
+        <p>The price questions in the survey carry more weight for policy than the headline index. Dai-ichi Life's economists say that if 企業の物価見通し (kigyō no bukka mitōshi, firms’ price outlook) for the medium term rises again, the BOJ will grow more worried that underlying inflation will overshoot. Wholesale prices rose 7.7% in November (Issue #195), which gives companies reason to mark up their expectations. All 70 economists in Reuters' December 1-9 poll expect a hike to 1.5% on Friday, followed by another by March and 2% by the end of 2027. A Tankan in which firms expect inflation above 2% for several years would support that path and make a hawkish statement more likely.</p>
+        <br>
+        <p>The yen will show how much the hike achieves. It weakened to 161.74 per dollar on December 11, its weakest in more than four months, after the Federal Reserve raised its target range by a quarter point to 4.00-4.25% on December 9 and all but two officials projected two more hikes in 2027. The two-year 金利差 (kinrisa, interest-rate differential) with Treasuries is about three percentage points, so a 25-basis-point BOJ move barely narrows it. Finance Minister Satsuki Katayama said Tokyo "won't hesitate to take decisive action whenever necessary." Mizuho expects the dollar to climb above 162 if Governor Kazuo Ueda leaves no opening for a follow-up in January, and SMBC Nikko sees intervention risk rising above 162.5. Japan spent a record ¥15.4 trillion defending the yen between late July and early August (Issue #188). A firm manufacturing reading on Monday followed by a hike with hawkish guidance would help bank shares and cut into the currency gains that exporters have booked.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Monday's Tankan is expected to show large manufacturers' confidence rising to between +25 and +27 on AI demand, and its inflation-expectations data will shape how hawkish Friday's expected hike to 1.5% sounds. With the Fed at 4.00-4.25% and the yen near 162, a hike without a signal toward January could weaken the yen further and bring intervention risk above 162.5 into play.</div>
+    <div class="chart-box">
+      <div class="chart-title">December Tankan forecasts: large-firm business conditions DI</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="300" y1="14" x2="300" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="300" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">+0</text>
+<line x1="438" y1="14" x2="438" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="438" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">+10</text>
+<line x1="575" y1="14" x2="575" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="575" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">+20</text>
+<line x1="712" y1="14" x2="712" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="712" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">+30</text>
+<line x1="850" y1="14" x2="850" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="850" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">+40</text>
+<text x="288" y="37" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Large mfg, Sept actual</text>
+<rect x="300" y="22" width="330.0" height="22" rx="2" fill="#c7cbe0" opacity="0.9"/>
+<text x="638.0" y="37" font-size="11" font-weight="700" fill="#5a6a8a">+24</text>
+<text x="288" y="75" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Large mfg, Daiwa IR</text>
+<rect x="300" y="60" width="343.8" height="22" rx="2" fill="#818cf8" opacity="0.9"/>
+<text x="651.8" y="75" font-size="11" font-weight="700" fill="#818cf8">+25</text>
+<text x="288" y="113" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Large mfg, Dai-ichi Life RI</text>
+<rect x="300" y="98" width="357.5" height="22" rx="2" fill="#818cf8" opacity="0.9"/>
+<text x="665.5" y="113" font-size="11" font-weight="700" fill="#818cf8">+26</text>
+<text x="288" y="151" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Large mfg, NLI RI</text>
+<rect x="300" y="136" width="371.2" height="22" rx="2" fill="#3730a3" opacity="0.9"/>
+<text x="679.2" y="151" font-size="11" font-weight="700" fill="#3730a3">+27</text>
+<text x="288" y="189" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Large non-mfg, Sept actual</text>
+<rect x="300" y="174" width="481.2" height="22" rx="2" fill="#c7cbe0" opacity="0.9"/>
+<text x="789.2" y="189" font-size="11" font-weight="700" fill="#5a6a8a">+35</text>
+<text x="288" y="227" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Large non-mfg, forecast</text>
+<rect x="300" y="212" width="467.5" height="22" rx="2" fill="#b45309" opacity="0.9"/>
+<text x="775.5" y="227" font-size="11" font-weight="700" fill="#b45309">+34</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Tankan Mon Dec 14, 8:50 JST · Trade and PMIs Dec 16 · BOJ decision Fri Dec 18 · USD/JPY 161.74 high Dec 11</text></svg>
+      <div class="chart-note">Sources: Daiwa Institute of Research (Dec 9); Dai-ichi Life Research Institute; NLI Research Institute (Dec 8); BOJ release schedule; Reuters.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">業況判断DI<span class="annotation-card-en">business conditions DI</span></div>
+        <div class="annotation-card-body">AI demand seen lifting manufacturers.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">企業の物価見通し<span class="annotation-card-en">firms' price outlook</span></div>
+        <div class="annotation-card-body">Medium-term inflation expectations.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">金利差<span class="annotation-card-en">rate differential</span></div>
+        <div class="annotation-card-body">Yen near 162; intervention above 162.5.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #196 · DECEMBER 12, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
