@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #208 · December 13, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #208 · December 13, 2026</div>
+    <div class="masthead-sub">OpenAI Opens a Shanghai Supply-Chain Arm · Unitree Open-Sources RobotSkills · Exchanges Let Developers Fund Housing With Bonds</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · HARDWARE</div>
+      <div class="card-num">¥500<span class="card-num-unit">K ($74.5K)</span></div>
+      <div class="card-label">Registered capital of Aolian (Shanghai), OpenAI's first mainland subsidiary (registered Oct 12)</div>
+      <div class="card-delta delta-amber">Reported Dec 11 · supply-chain scope</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · ROBOTICS</div>
+      <div class="card-num">16<span class="card-num-unit">skills</span></div>
+      <div class="card-label">Unitree RobotSkills open-sourced skills across 14 task types, up from 10 skills at Dec 11 launch</div>
+      <div class="card-delta delta-green">Runs with Claude Code, Codex, DeepSeek-Harness</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE · PROPERTY</div>
+      <div class="card-num">¥56.6<span class="card-num-unit">B ($8.44B)</span></div>
+      <div class="card-label">Bond quotas held by China Resources Land, COLI and China Merchants Shekou</div>
+      <div class="card-delta delta-amber">41% earmarked for projects</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <!-- STORY 1 -->
+  <div class="story-card">
+    <div class="story-num">STORY 01 · AI &amp; TECH · AI HARDWARE</div>
+    <div class="story-headline">OpenAI Registers Its First Mainland Subsidiary, a ¥500,000 ($74,500) Supply-Chain Company in Shanghai's Free Trade Zone</div>
+    <div class="story-insight">
+      <p>OpenAI's first mainland subsidiary (子公司), Aolian (奥链), was registered in the Shanghai free trade zone (自贸区) on October 12 and reported on December 11. Its scope covers procurement, import and export, industrial design and electronics sales.</p>
+      <br>
+      <p>ChatGPT stays unavailable in China. The entity serves a device programme whose first product, a screenless speaker, is planned for 2027, with Luxshare (立讯精密) and Goertek (歌尔股份) reported as suppliers.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> OpenAI now has a yuan-paying buyer inside China's electronics supply chain. The entity is also exposed to Washington's chip-bill politics and to Beijing's threatened countermeasures.</div>
+    <div class="chart-box">
+      <div class="chart-title">From Registry Filing to a 2027 Device</div>
+      <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">TIMELINE, 2024-2027</text>
+<line x1="60" y1="80" x2="770" y2="80" stroke="#9a8a7a" stroke-width="2"/>
+<circle cx="70" cy="80" r="6" fill="#1a1a2e"/><text x="58" y="66" font-size="11" font-weight="700" fill="#1a1a2e">Jul 2024</text><text x="58" y="102" font-size="11" fill="#1a1a2e">API blocked</text><text x="58" y="116" font-size="10" fill="#5a6a8a">for China users</text>
+<circle cx="210" cy="80" r="6" fill="#1a1a2e"/><text x="198" y="66" font-size="11" font-weight="700" fill="#1a1a2e">2025</text><text x="198" y="102" font-size="11" fill="#1a1a2e">io bought</text><text x="198" y="116" font-size="10" fill="#5a6a8a">~$6.5B, Jony Ive</text>
+<circle cx="350" cy="80" r="6" fill="#b45309"/><text x="338" y="66" font-size="11" font-weight="700" fill="#b45309">Oct 12, 2026</text><text x="338" y="102" font-size="11" fill="#1a1a2e">Aolian registered</text><text x="338" y="116" font-size="10" fill="#5a6a8a">Shanghai FTZ</text>
+<circle cx="490" cy="80" r="6" fill="#c0392b"/><text x="478" y="66" font-size="11" font-weight="700" fill="#c0392b">Dec 10</text><text x="478" y="102" font-size="11" fill="#1a1a2e">House stalls</text><text x="478" y="116" font-size="10" fill="#5a6a8a">chip bills, 197-224</text>
+<circle cx="620" cy="80" r="6" fill="#c0392b"/><text x="608" y="66" font-size="11" font-weight="700" fill="#c0392b">Dec 11</text><text x="608" y="102" font-size="11" fill="#1a1a2e">Subsidiary</text><text x="608" y="116" font-size="10" fill="#5a6a8a">made public</text>
+<circle cx="750" cy="80" r="6" fill="#166534"/><text x="712" y="66" font-size="11" font-weight="700" fill="#166534">2027</text><text x="700" y="102" font-size="11" fill="#1a1a2e">First device</text><text x="700" y="116" font-size="10" fill="#5a6a8a">screenless speaker</text>
+<text x="30" y="156" font-size="11" font-weight="700" fill="#5a6a8a">KEY FIGURES</text>
+<rect x="30" y="166" width="245" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="192" font-size="16" font-weight="700" fill="#1a1a2e">¥500K ($74.5K)</text><text x="44" y="210" font-size="10" fill="#5a6a8a">registered capital, wholly foreign-owned</text>
+<rect x="287" y="166" width="245" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="301" y="192" font-size="16" font-weight="700" fill="#b45309">$300-400</text><text x="301" y="210" font-size="10" fill="#5a6a8a">price discussed for first device (Bloomberg)</text>
+<rect x="544" y="166" width="245" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="558" y="192" font-size="16" font-weight="700" fill="#c0392b">~5 devices</text><text x="558" y="210" font-size="10" fill="#5a6a8a">in development (Bloomberg, Jul 2026)</text>
+<text x="30" y="248" font-size="10.5" fill="#3a4a6a">Parent: OAI International, Inc., also parent of OpenAI Ireland, UK and Japan · Legal rep: Stephen Anthony Bonovich, VP tax and trade</text>
+<text x="30" y="266" font-size="10.5" fill="#3a4a6a">Reported suppliers: Luxshare (assembly, The Information 2025) · Goertek (speaker modules, in talks). Neither has confirmed.</text>
+<text x="30" y="294" font-size="10" fill="#9a8a7a">Source: The Paper, STAR Market Daily, Huxiu/APPSO (Dec 11-12, 2026) citing registry records; Bloomberg; The Information; CNBC on the House vote.</text>
+<text x="30" y="310" font-size="10" fill="#9a8a7a">USD at ¥6.71/$ (PBOC central parity, latest fixings in the week of Dec 7-11, 2026). Timeline not to scale.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · LOCAL BUYER</div>
+        <div class="annotation-card-zh">供应链<span class="annotation-card-en">gōngyìngliàn · supply chain</span></div>
+        <div class="annotation-card-body">Yuan procurement close to Apple-trained suppliers.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · SUPPLIER LIST</div>
+        <div class="annotation-card-zh">立讯精密<span class="annotation-card-en">Lìxùn Jīngmì · Luxshare Precision</span></div>
+        <div class="annotation-card-body">Confirmation of device assembly work.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · POLITICS</div>
+        <div class="annotation-card-zh">子公司<span class="annotation-card-en">zǐgōngsī · subsidiary</span></div>
+        <div class="annotation-card-body">A target in US-China chip retaliation.</div>
+      </div>
+    </div>
+  </div>
+  <!-- STORY 2 -->
+  <div class="story-card">
+    <div class="story-num">STORY 02 · AI &amp; TECH · ROBOTICS</div>
+    <div class="story-headline">Unitree Open-Sources RobotSkills, Letting Claude Code, Codex and DeepSeek Agents Run Its Robots From 16 Skill Files</div>
+    <div class="story-insight">
+      <p>Unitree (宇树科技) released an open-source (开源) skill library (技能库) on December 11. An AI agent (智能体) reads a SKILL.md file and drives the robot without new data or training.</p>
+      <br>
+      <p>Skills grew from 10 to 16 in a day, but six home-tidying skills for the R1-7a lack end-to-end hardware tests. Beijing's robot export controls (出口管制) start December 29.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Unitree is building a developer layer for embodied intelligence (具身智能) on top of its hardware. Its ¥290 billion ($43 billion) valuation needs outside developers to adopt the format.</div>
+    <div class="chart-box">
+      <div class="chart-title">RobotSkills Grew 60% in Its First Day; Six Skills Still Await Hardware Tests</div>
+      <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">SKILLS AND TASK TYPES IN UNITREE ROBOTSKILLS</text>
+<rect x="250" y="42" width="262.5" height="24" fill="#9a8a7a"/><text x="240" y="58" font-size="11.5" fill="#1a1a2e" text-anchor="end">Skills at launch (Dec 11)</text><text x="520.5" y="58" font-size="12" font-weight="700" fill="#5a6a8a">10</text>
+<rect x="250" y="76" width="420.0" height="24" fill="#c0392b"/><text x="240" y="92" font-size="11.5" fill="#1a1a2e" text-anchor="end">Skills by Dec 12</text><text x="678.0" y="92" font-size="12" font-weight="700" fill="#c0392b">16</text>
+<rect x="250" y="110" width="210.0" height="24" fill="#9a8a7a"/><text x="240" y="126" font-size="11.5" fill="#1a1a2e" text-anchor="end">Task types at launch</text><text x="468.0" y="126" font-size="12" font-weight="700" fill="#5a6a8a">8</text>
+<rect x="250" y="144" width="367.5" height="24" fill="#1a1a2e"/><text x="240" y="160" font-size="11.5" fill="#1a1a2e" text-anchor="end">Task types by Dec 12</text><text x="625.5" y="160" font-size="12" font-weight="700" fill="#1a1a2e">14</text>
+<line x1="250" y1="36" x2="250" y2="174" stroke="#1a1a2e"/>
+<text x="30" y="198" font-size="11" font-weight="700" fill="#5a6a8a">HARDWARE TESTING STATUS OF 16 SKILLS</text>
+<rect x="30" y="208" width="472.5" height="26" fill="#166534"/><text x="44" y="226" font-size="11.5" font-weight="700" fill="#fff">10 tested on real robots</text>
+<rect x="502.5" y="208" width="283.5" height="26" fill="#b45309"/><text x="516" y="226" font-size="11.5" font-weight="700" fill="#fff">6 R1-7a home skills: not end-to-end tested</text>
+<text x="30" y="260" font-size="10.5" fill="#3a4a6a">Robots: R1-D, R1-7a, G1-D · Models: GPT, Claude, DeepSeek, Qwen · Agents: Claude Code, Codex, DeepSeek-Harness · Licence: Apache-2.0</text>
+<text x="30" y="276" font-size="10.5" fill="#3a4a6a">Unitree STAR Market value above ¥290B ($43B), P/E above 500 (early Dec) · China legged-robot export controls effective Dec 29</text>
+<text x="30" y="300" font-size="10" fill="#9a8a7a">Source: IT Home and Phoenix Tech (Dec 11, 2026); Robot Pro via Phoenix Tech (Dec 12); Unitree GitHub; Sohu on market value; MOFCOM/GAC notice (Dec 1).</text>
+<text x="30" y="316" font-size="10" fill="#9a8a7a">USD at ¥6.71/$ (PBOC central parity, latest fixings in the week of Dec 7-11, 2026). Bars in each panel drawn to one linear scale.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · PLATFORM</div>
+        <div class="annotation-card-zh">智能体<span class="annotation-card-en">zhìnéngtǐ · AI agent</span></div>
+        <div class="annotation-card-body">Any major model can drive Unitree hardware.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · ADOPTION</div>
+        <div class="annotation-card-zh">开源<span class="annotation-card-en">kāiyuán · open source</span></div>
+        <div class="annotation-card-body">Skills contributed from outside Unitree.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · DEC 29 CONTROLS</div>
+        <div class="annotation-card-zh">出口管制<span class="annotation-card-en">chūkǒu guǎnzhì · export control</span></div>
+        <div class="annotation-card-body">Robot software is on Beijing's control list.</div>
+      </div>
+    </div>
+  </div>
+  <!-- STORY 3 -->
+  <div class="story-card">
+    <div class="story-num">STORY 03 · FINANCE &amp; MACRO · PROPERTY FINANCING</div>
+    <div class="story-headline">China's Exchanges Let Developers Put Bond Money Into Housing Projects, With a 20% Working-Capital Cap and State-Backed Issuers Holding the First ¥56.6 Billion ($8.44 Billion) of Quotas</div>
+    <div class="story-insight">
+      <p>The three exchanges' December 11 notice lets developers use corporate bond (公司债) proceeds (募集资金) for housing projects and related debt, with at most 20% for working capital and a 50% cap on principal due at maturity for bonds over three years.</p>
+      <br>
+      <p>China Resources Land (华润置地), COLI (中海地产) and China Merchants Shekou (招商蛇口) hold ¥56.6 billion ($8.44 billion) of quotas, ¥23.35 billion ($3.48 billion) of it for projects.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Bond money replaces presale cash only for developers that pass profit and cash-coverage tests. Vanke and other distressed private names gain nothing directly before Tuesday's vote.</div>
+    <div class="chart-box">
+      <div class="chart-title">State-Backed Developers Hold the First Quotas; About 41% Goes to Projects</div>
+      <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">BOND QUOTA VS AMOUNT EARMARKED FOR HOUSING PROJECTS, ¥ BILLION</text>
+<rect x="250" y="40" width="420.0" height="20" fill="#1a1a2e"/><text x="240" y="55" font-size="11.5" fill="#1a1a2e" text-anchor="end">China Resources Land · quota</text><text x="678.0" y="55" font-size="12" font-weight="700" fill="#1a1a2e">¥20B ($3.0B)</text>
+<rect x="250" y="64" width="178.5" height="20" fill="#c0392b"/><text x="240" y="79" font-size="11.5" fill="#5a6a8a" text-anchor="end">projects (9 in 7 cities)</text><text x="436.5" y="79" font-size="12" font-weight="700" fill="#c0392b">¥8.5B ($1.27B)</text>
+<rect x="250" y="96" width="420.0" height="20" fill="#1a1a2e"/><text x="240" y="111" font-size="11.5" fill="#1a1a2e" text-anchor="end">China Overseas Land · quota</text><text x="678.0" y="111" font-size="12" font-weight="700" fill="#1a1a2e">¥20B ($3.0B)</text>
+<rect x="250" y="120" width="195.3" height="20" fill="#c0392b"/><text x="240" y="135" font-size="11.5" fill="#5a6a8a" text-anchor="end">projects (5 in 3 cities)</text><text x="453.3" y="135" font-size="12" font-weight="700" fill="#c0392b">¥9.3B ($1.39B)</text>
+<rect x="250" y="152" width="348.6" height="20" fill="#1a1a2e"/><text x="240" y="167" font-size="11.5" fill="#1a1a2e" text-anchor="end">China Merchants Shekou · quota</text><text x="606.6" y="167" font-size="12" font-weight="700" fill="#1a1a2e">¥16.6B ($2.47B)</text>
+<rect x="250" y="176" width="116.6" height="20" fill="#c0392b"/><text x="240" y="191" font-size="11.5" fill="#5a6a8a" text-anchor="end">projects (7 in 4 cities)</text><text x="374.6" y="191" font-size="12" font-weight="700" fill="#c0392b">¥5.55B ($827M)</text>
+<line x1="250" y1="34" x2="250" y2="202" stroke="#1a1a2e"/>
+<text x="30" y="226" font-size="11" font-weight="700" fill="#5a6a8a">RULES IN THE DEC 11 NOTICE</text>
+<rect x="30" y="236" width="245" height="48" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="258" font-size="16" font-weight="700" fill="#b45309">20% cap</text><text x="44" y="274" font-size="10" fill="#5a6a8a">on proceeds used for working capital</text>
+<rect x="287" y="236" width="245" height="48" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="301" y="258" font-size="16" font-weight="700" fill="#1a1a2e">≤50% at maturity</text><text x="301" y="274" font-size="10" fill="#5a6a8a">principal left on bonds over 3 years</text>
+<rect x="544" y="236" width="245" height="48" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="558" y="258" font-size="16" font-weight="700" fill="#c0392b">6 indicators</text><text x="558" y="274" font-size="10" fill="#5a6a8a">disclosed by refinancing issuers</text>
+<text x="30" y="306" font-size="10" fill="#9a8a7a">Source: Shanghai, Shenzhen and Beijing exchanges' notice via Reuters (Dec 11, 2026); issuer quotas via BigGo Finance (Dec 11). Totals: ¥56.6B ($8.44B) quota, ¥23.35B ($3.48B) for projects.</text>
+<text x="30" y="322" font-size="10" fill="#9a8a7a">USD at ¥6.71/$ (PBOC central parity, latest fixings in the week of Dec 7-11, 2026). Bars drawn to one linear scale.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · PROJECT FUNDING</div>
+        <div class="annotation-card-zh">募集资金<span class="annotation-card-en">mùjí zījīn · raised proceeds</span></div>
+        <div class="annotation-card-body">Bond money can now build housing.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · DEC 15</div>
+        <div class="annotation-card-zh">万科<span class="annotation-card-en">Wànkē · China Vanke</span></div>
+        <div class="annotation-card-body">Vote on ¥1.2B ($179M) extension; Nov property data.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · CASH SQUEEZE</div>
+        <div class="annotation-card-zh">预售<span class="annotation-card-en">yùshòu · presale</span></div>
+        <div class="annotation-card-body">Leaving presales may cut cash flow and investment.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #208 · DECEMBER 13, 2026 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.71/$ (PBOC CENTRAL PARITY, WEEK OF DEC 7-11, 2026)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
