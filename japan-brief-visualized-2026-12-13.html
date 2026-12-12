@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #197 · Sunday, December 13, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #197 · December 13, 2026</div>
+    <div class="masthead-sub">A Record 19 Unicorns, Led by AI · METI Widens Prior Reporting on Chip-Tool Know-How · The AI Financing Selloff Hits Tokyo</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · STARTUPS</div>
+      <div class="card-num">19<span class="card-num-unit">companies</span></div>
+      <div class="card-label">Unicorns and candidates in Nikkei's survey, a record; 7 of top 10 are AI</div>
+      <div class="card-delta delta-green">+5 on the year</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMIS · EXPORT CONTROLS</div>
+      <div class="card-num">Jan 30<span class="card-num-unit">2027</span></div>
+      <div class="card-label">Prior reporting starts for light-source, chuck and five-axis CNC know-how</div>
+      <div class="card-delta delta-amber">27 economies exempt</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · MARKETS</div>
+      <div class="card-num">-3.76<span class="card-num-unit">%</span></div>
+      <div class="card-label">Nikkei 225 on Dec 11, to 57,564.61; about ¥44.27tn of value erased</div>
+      <div class="card-delta delta-red">Yen still ~161.5</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Nikkei Counts a Record 19 Japanese Unicorns and Near-Unicorns, and AI Companies Hold Seven of the Top 10 Places</div>
+    <div class="story-insight"><p>日本経済新聞 (Nihon Keizai Shimbun, Nikkei) published its annual NEXT Unicorn survey on the evening of December 11. It counts 19 未上場企業 (mijōjō kigyō, unlisted companies) that are either unicorns, valued at $1 billion (about ¥160 billion) or more, or sit in the tier just below them, which Nikkei calls ユニコーン予備軍 (yunikōn yobigun, unicorn candidates). The total is five higher than a year ago and the highest in the survey's ten years. Seven of the ten companies with the highest 企業価値 (kigyō kachi, enterprise value) work in AI. Nikkei compiled the survey with Teikoku Databank. The public summaries do not split the 19 between full unicorns and candidates, and Inside AI reports that the candidate tier starts at $500 million, so the headline count includes companies worth half the unicorn bar.</p>
+        <br>
+        <p>The record comes mostly from AI valuations being marked up. サカナAI (Sakana Ē-Ai, Sakana AI) topped last year's ranking and closed its Series B at about ¥432 billion post-money, with about ¥66 billion raised in total. STARTUP DB's end-September ranking put 17 of Japan's 20 most valuable startups above ¥100 billion, including 燈 (Akari, Akari), the University of Tokyo spinout that sells AI to builders and manufacturers, at about ¥105 billion after Mitsubishi Electric invested ¥5 billion in January. A year earlier the picture was thinner. Nikkei's 2025 survey found only three companies above ¥150 billion, and Preferred Networks, the 2024 leader, had fallen by half to about ¥160 billion.</p>
+        <br>
+        <p>Nikkei's own headline flags the cost: money is flowing into AI so heavily that other industries may fail to produce large startups. This 一極集中 (ikkyoku shūchū, concentration in one area) matters because private marks follow listed peers, and the survey landed on the same day the Nikkei 225 fell 3.76% on worries about financing the AI buildout (Story 3). The exit route is narrow. Japan had 18 IPOs in the first half of 2026, the fewest since 2011, and Sakana's reported plan for an autumn 2027 listing (Issue #166) is still unconfirmed by the company. If listed AI stocks keep falling into 2027, late-stage rounds will have to price lower and some candidates will drop off next year's list. A Sakana or Akari round at a higher valuation in the first half of 2027 would show the marks hold.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Nikkei's survey counts a record 19 Japanese unicorns and near-unicorns, up five on the year, with AI firms in seven of the top ten places. The rise comes largely from AI repricing, led by Sakana AI at about ¥432 billion post-money, and Nikkei itself warns that the concentration leaves other sectors short of capital. With listed AI stocks falling and IPOs at a 15-year low in the first half, the next priced round from Sakana or Akari will test whether these valuations hold.</div>
+    <div class="chart-box">
+      <div class="chart-title">Valuations behind the record count (¥ billion)</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="300" y1="10" x2="300" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="300" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">¥0bn</text>
+<line x1="430" y1="10" x2="430" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="430" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">¥120bn</text>
+<line x1="560" y1="10" x2="560" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="560" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">¥240bn</text>
+<line x1="690" y1="10" x2="690" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="690" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">¥360bn</text>
+<line x1="820" y1="10" x2="820" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="820" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">¥480bn</text>
+<text x="288" y="30" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Sakana AI, Series B post-money</text>
+<rect x="300" y="14" width="468.0" height="22" rx="2" fill="#3730a3" opacity="0.9"/>
+<text x="776.0" y="30" font-size="11" font-weight="700" fill="#3730a3">¥432bn</text>
+<text x="288" y="77" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Sakana AI, STARTUP DB (Sept 2026)</text>
+<rect x="300" y="61" width="431.2" height="22" rx="2" fill="#818cf8" opacity="0.9"/>
+<text x="739.2" y="77" font-size="11" font-weight="700" fill="#818cf8">¥398bn</text>
+<text x="288" y="124" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Preferred Networks (2025 survey)</text>
+<rect x="300" y="108" width="173.3" height="22" rx="2" fill="#c7cbe0" opacity="0.9"/>
+<text x="481.3" y="124" font-size="11" font-weight="700" fill="#c7cbe0">¥160bn</text>
+<text x="288" y="171" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Akari (STARTUP DB, Sept 2026)</text>
+<rect x="300" y="155" width="113.8" height="22" rx="2" fill="#818cf8" opacity="0.9"/>
+<text x="421.8" y="171" font-size="11" font-weight="700" fill="#818cf8">¥105bn</text>
+<text x="288" y="218" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Mitsubishi Electric into Akari (Jan)</text>
+<rect x="300" y="202" width="5.4" height="22" rx="2" fill="#b45309" opacity="0.9"/>
+<text x="313.4" y="218" font-size="11" font-weight="700" fill="#b45309">¥5bn</text>
+<line x1="473" y1="6" x2="473" y2="252" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="479" y="246" font-size="9.5" font-weight="700" fill="#b91c1c">Unicorn bar ≈ ¥160bn ($1bn)</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Unicorns + candidates in Nikkei survey: 14 (FY2025) → 19 (FY2026), a record · AI firms hold 7 of top 10</text></svg>
+      <div class="chart-note">Sources: Nikkei NEXT Unicorn survey (Dec 11, 2026); Nikkei 2025 survey; Sakana AI Series B release; STARTUP DB end-September 2026 ranking.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">ユニコーン予備軍<span class="annotation-card-en">unicorn candidates</span></div>
+        <div class="annotation-card-body">Count up five to a record 19.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">企業価値<span class="annotation-card-en">enterprise value</span></div>
+        <div class="annotation-card-body">Next Sakana or Akari priced round.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">一極集中<span class="annotation-card-en">concentration</span></div>
+        <div class="annotation-card-body">AI takes most of the capital.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">METI Will Make Chip-Tool Parts Makers Report Before Sharing Lithography Light-Source and Ceramic-Chuck Know-How Outside 27 Countries From January 30</div>
+    <div class="story-insight"><p>経済産業省 (Keizai Sangyōshō, METI) will widen the 事前報告 (jizen hōkoku, prior notification) duty under the Foreign Exchange and Foreign Trade Act from January 30, 2027. Notification No. 153, published in the Official Gazette on November 30 after a public comment period that closed November 7, adds know-how for 露光光源 (rokō kōgen, lithography light sources), ceramic chucks, and the optical glass and lenses used in chipmaking equipment. It also adds lithium manganese iron phosphate cathode material for EV batteries, hybrid supercapacitors, and the servo systems and numerical controllers of five-axis machine tools. Kyodo, which reported the change on December 8, counted six additions, and trade press reading the gazette notice counts eight because it lists some items separately. The list stood at 24 technologies after the previous round took effect in August.</p>
+        <br>
+        <p>The duty covers know-how that would let a foreign partner make or develop a covered product. It does not cover exports of the products themselves. A Japanese company must report before it signs such a contract with a partner outside the 27 economies Japan treats as having sound export controls, a group that includes the US, the UK, Germany and South Korea. Joint ventures and contract manufacturers in China, Taiwan and Southeast Asia fall inside the rule. METI aims to decide within 30 days whether to demand a full licence application, and it handles missed reports with guidance first and penalties only for firms that refuse to correct. Kyodo said the goal is to prevent 軍事転用 (gunji ten'yō, diversion to military use) after Japanese civilian parts turned up in Russian missiles, and to stop 技術流出 (gijutsu ryūshutsu, technology leakage) as China restricts rare-earth and dual-use exports to Japan.</p>
+        <br>
+        <p>The rule lands on the suppliers beneath Japan's chip-tool makers. Gigaphoton, a Komatsu (TSE: 6301) subsidiary, and ASML's Cymer are the main makers of excimer laser light sources for lithography. NGK Corporation (TSE: 5333), which committed ¥206.5 billion to chip-tool ceramics this month (Issue #190), and Kyocera make the ceramic parts that hold wafers in etch and deposition chambers. Fanuc (TSE: 6954) supplies the controllers in most Japanese machine tools and runs joint ventures in China. None of these firms faces a ban. Each now adds up to 30 days of review before it can license production to a Chinese partner, which slows the localization that Chinese toolmakers request from their suppliers. The 27-country exemption covers South Korea, so moving work there stays outside the review, which fits Tokyo Electron's shift of R&D toward Korea (Issue #196). The rule also gives Tokyo a ready mechanism to tighten if the US MATCH Act passes and starts its 150-day clock. The first METI demand for a licence application after January 30 will show how strictly the ministry reads the rule.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> From January 30, Japanese firms must notify METI before licensing lithography light-source, ceramic-chuck, chip-tool optics or five-axis machine-tool control know-how to partners outside 27 economies, which puts China, Taiwan and Southeast Asia inside the rule. The rule is not a ban. It adds up to 30 days of review for suppliers such as Gigaphoton, NGK and Fanuc, which slows Chinese toolmakers' push for local parts. Korea is exempt, so Japanese suppliers have a regulatory reason to localize there instead.</div>
+    <div class="chart-box">
+      <div class="chart-title">Japan's prior-reporting list for overseas technology transfer</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="40" y1="150" x2="830" y2="150" stroke="#c7cbe0" stroke-width="3"/>
+<circle cx="70" cy="150" r="6" fill="#818cf8"/>
+<line x1="70" y1="150" x2="70" y2="100" stroke="#818cf8" stroke-width="1.5"/>
+<text x="60" y="66" font-size="11" font-weight="700" fill="#818cf8" text-anchor="start">Dec 30, 2024</text>
+<text x="60" y="80" font-size="9.5" fill="#3a4a6a" text-anchor="start">Regime starts:</text>
+<text x="60" y="92" font-size="9.5" fill="#3a4a6a" text-anchor="start">10 technologies</text>
+<circle cx="215" cy="150" r="6" fill="#5a6a8a"/>
+<line x1="215" y1="150" x2="215" y2="205" stroke="#5a6a8a" stroke-width="1.5"/>
+<text x="215" y="222" font-size="11" font-weight="700" fill="#5a6a8a" text-anchor="middle">Jun 9, 2025</text>
+<text x="215" y="236" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Round 1</text>
+<text x="215" y="248" font-size="9.5" fill="#3a4a6a" text-anchor="middle">takes effect</text>
+<circle cx="360" cy="150" r="6" fill="#5a6a8a"/>
+<line x1="360" y1="150" x2="360" y2="100" stroke="#5a6a8a" stroke-width="1.5"/>
+<text x="360" y="66" font-size="11" font-weight="700" fill="#5a6a8a" text-anchor="middle">Jan 14, 2026</text>
+<text x="360" y="80" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Round 2</text>
+<text x="360" y="92" font-size="9.5" fill="#3a4a6a" text-anchor="middle">takes effect</text>
+<circle cx="505" cy="150" r="6" fill="#b45309"/>
+<line x1="505" y1="150" x2="505" y2="205" stroke="#b45309" stroke-width="1.5"/>
+<text x="505" y="222" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">Aug 16, 2026</text>
+<text x="505" y="236" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Round 3: magnets,</text>
+<text x="505" y="248" font-size="9.5" fill="#3a4a6a" text-anchor="middle">list reaches 24</text>
+<circle cx="650" cy="150" r="6" fill="#be185d"/>
+<line x1="650" y1="150" x2="650" y2="100" stroke="#be185d" stroke-width="1.5"/>
+<text x="650" y="66" font-size="11" font-weight="700" fill="#be185d" text-anchor="middle">Nov 30, 2026</text>
+<text x="650" y="80" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Notification No. 153</text>
+<text x="650" y="92" font-size="9.5" fill="#3a4a6a" text-anchor="middle">in Official Gazette</text>
+<circle cx="790" cy="150" r="6" fill="#3730a3"/>
+<line x1="790" y1="150" x2="790" y2="205" stroke="#3730a3" stroke-width="1.5"/>
+<text x="815" y="222" font-size="11" font-weight="700" fill="#3730a3" text-anchor="end">Jan 30, 2027</text>
+<text x="815" y="236" font-size="9.5" fill="#3a4a6a" text-anchor="end">Round 4 effective:</text>
+<text x="815" y="248" font-size="9.5" fill="#3a4a6a" text-anchor="end">light sources, chucks, CNC</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Not to scale · Reporting required for partners outside 27 economies · METI review target: 30 days</text></svg>
+      <div class="chart-note">Sources: METI notifications No. 63, 166, 71 and 153; Kyodo (Dec 8, 2026); DIGITIMES (Dec 9, 2026).</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">事前報告<span class="annotation-card-en">prior notification</span></div>
+        <div class="annotation-card-body">Chip-tool parts added from Jan 30.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">露光光源<span class="annotation-card-en">lithography light source</span></div>
+        <div class="annotation-card-body">First METI licence demand.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">技術流出<span class="annotation-card-en">technology leakage</span></div>
+        <div class="annotation-card-body">Tighter rules if MATCH Act passes.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">An AI Financing Scare Wipes ¥44 Trillion Off Tokyo Stocks and Drives the 10-Year JGB Yield to a Six-Month Low, but the Yen Stays Near 161.5</div>
+    <div class="story-insight"><p>The 日経平均株価 (Nikkei Heikin Kabuka, Nikkei 225) fell 2,249.43 points, or 3.76%, to 57,564.61 on Friday, December 11, and the Topix fell 2.96% to 3,779.24. About ¥44.27 trillion of market value disappeared in the session. Bloomberg counted 1,427 of the Topix's 1,668 members lower, so the selling spread well beyond chips. Recruit Holdings fell 9.2% and did the most damage to the Topix. Resonac fell 9.8%, Kioxia 8.2%, Advantest 5.6% and SoftBank Group 4.1%, and the megabanks also fell, with Mizuho down 4.8% and MUFG down 3.9%. The Nikkei lost nearly 4% on the week and closed about 21% below its June record of 73,007.</p>
+        <br>
+        <p>The selling started in New York. The Dow fell about 3.1% on December 10 after US November inflation came in at 3.7% and reports said British AI infrastructure startup Nscale had halted US data center construction for lack of funding. Nvidia warned that its data center partners face funding and power constraints. That followed the Federal Reserve's quarter-point hike to 4.00-4.25% on December 9 and its projection of two more hikes in 2027. Higher US rates raise the 資金調達コスト (shikin chōtatsu kosuto, financing cost) of AI data centers, and Tokyo's AI suppliers are priced on that spending continuing. Seoul's Kospi fell 5.36% on the same day.</p>
+        <br>
+        <p>Japanese government bonds took the money. 逃避買い (tōhi-gai, flight-to-safety buying) cut the 10-year yield by as much as eight basis points to 2.555%, and it ended near 2.54%, the lowest since late June. The 30-year yield fell 5.1 basis points to 3.844%. The yen did not rally. It traded near 161.5 per dollar, close to the four-month low of 161.74 set the same day, because the gap between US and Japanese rates still favors the dollar. A risk-off day that leaves the yen weak gives the BOJ less help on import prices before Friday's expected hike to 1.5%, and falling long yields cut into the margin gains that hold up bank shares. The December Tankan comes out at 8:50 a.m. on Monday, and its capex plans will show whether large firms are still adding to AI-related investment after the selloff.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Friday's AI financing selloff cut the Nikkei 3.76% to 57,564.61, erased about ¥44 trillion of Tokyo market value and hit banks along with chip stocks. Haven buying took the 10-year JGB yield to about 2.54%, its lowest since June, but the yen stayed near 161.5 because the US rate gap still favors the dollar. That leaves the BOJ facing Friday's expected hike to 1.5% with a weak currency and a flatter curve that squeezes bank margins.</div>
+    <div class="chart-box">
+      <div class="chart-title">December 11 declines, % (Tokyo close)</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="300" y1="10" x2="300" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="300" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">-0%</text>
+<line x1="430" y1="10" x2="430" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="430" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">-3%</text>
+<line x1="560" y1="10" x2="560" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="560" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">-6%</text>
+<line x1="690" y1="10" x2="690" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="690" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">-9%</text>
+<line x1="820" y1="10" x2="820" y2="250" stroke="#e8eaf2" stroke-width="1"/>
+<text x="820" y="266" font-size="9" fill="#5a6a8a" text-anchor="middle">-12%</text>
+<text x="288" y="30" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Resonac</text>
+<rect x="300" y="14" width="424.7" height="22" rx="2" fill="#b91c1c" opacity="0.9"/>
+<text x="732.7" y="30" font-size="11" font-weight="700" fill="#b91c1c">-9.8%</text>
+<text x="288" y="59" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Recruit Holdings</text>
+<rect x="300" y="43" width="398.7" height="22" rx="2" fill="#b91c1c" opacity="0.9"/>
+<text x="706.7" y="59" font-size="11" font-weight="700" fill="#b91c1c">-9.2%</text>
+<text x="288" y="88" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Kioxia</text>
+<rect x="300" y="72" width="355.3" height="22" rx="2" fill="#be185d" opacity="0.9"/>
+<text x="663.3" y="88" font-size="11" font-weight="700" fill="#be185d">-8.2%</text>
+<text x="288" y="117" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Advantest</text>
+<rect x="300" y="101" width="242.7" height="22" rx="2" fill="#be185d" opacity="0.9"/>
+<text x="550.7" y="117" font-size="11" font-weight="700" fill="#be185d">-5.6%</text>
+<text x="288" y="146" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Mizuho FG</text>
+<rect x="300" y="130" width="208.0" height="22" rx="2" fill="#b45309" opacity="0.9"/>
+<text x="516.0" y="146" font-size="11" font-weight="700" fill="#b45309">-4.8%</text>
+<text x="288" y="175" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">SoftBank Group</text>
+<rect x="300" y="159" width="177.7" height="22" rx="2" fill="#818cf8" opacity="0.9"/>
+<text x="485.7" y="175" font-size="11" font-weight="700" fill="#818cf8">-4.1%</text>
+<text x="288" y="204" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Nikkei 225</text>
+<rect x="300" y="188" width="162.9" height="22" rx="2" fill="#3730a3" opacity="0.9"/>
+<text x="470.9" y="204" font-size="11" font-weight="700" fill="#3730a3">-3.76%</text>
+<text x="288" y="233" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Topix</text>
+<rect x="300" y="217" width="128.3" height="22" rx="2" fill="#3730a3" opacity="0.9"/>
+<text x="436.3" y="233" font-size="11" font-weight="700" fill="#3730a3">-2.96%</text>
+<text x="430" y="290" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Dec 11 · ≈¥44.27tn market value lost · 10-yr JGB fell up to 8bp to 2.555% (lowest since June) · USD/JPY ~161.5</text></svg>
+      <div class="chart-note">Sources: Bloomberg; Trading Economics; Tokyo Stock Exchange data via Reuters and Yomiuri. Single-stock closes vary slightly by source.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">逃避買い<span class="annotation-card-en">flight to safety</span></div>
+        <div class="annotation-card-body">10-yr JGB at lowest since June.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">資金調達コスト<span class="annotation-card-en">financing cost</span></div>
+        <div class="annotation-card-body">Tankan capex plans on Monday.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">日経平均株価<span class="annotation-card-en">Nikkei 225</span></div>
+        <div class="annotation-card-body">Weak yen despite risk-off.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #197 · DECEMBER 13, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
