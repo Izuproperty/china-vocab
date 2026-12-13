@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #209 · December 14, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .grid-4 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .grid-4, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #209 · December 14, 2026</div>
+    <div class="masthead-sub">Special Edition: Xi in Miami as AI Talks Stall · SII's Nex N3 · Leaders Warn of an AI Bust · Special Bonds to Clear Arrears</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-4">
+    <div class="card">
+      <div class="card-tag tag-special">SPECIAL EDITION · US-CHINA</div>
+      <div class="card-num">~750<span class="card-num-unit">H200s</span></div>
+      <div class="card-label">Compute threshold (12M TPP, CSIS estimate) above which offshore data centres need a US licence to serve Chinese firms</div>
+      <div class="card-delta delta-red">FT: AI talks stalled (Dec 13)</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · MODELS</div>
+      <div class="card-num">266B<span class="card-num-unit">/ 13B active</span></div>
+      <div class="card-label">Nex N3 parameters; trained from scratch in about six months by a student-led SII team</div>
+      <div class="card-delta delta-green">AA index 30.32 (self-reported)</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · POLICY</div>
+      <div class="card-num">&gt;60<span class="card-num-unit">%</span></div>
+      <div class="card-label">Share of China's 2026 export increase from computers and semiconductors</div>
+      <div class="card-delta delta-amber">Xi warns of "disorderly development"</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE · FISCAL</div>
+      <div class="card-num">¥4.5<span class="card-num-unit">T ($671B)</span></div>
+      <div class="card-label">Estimated local public-sector arrears (Caixin, Oct 2025); now a named use of special bonds</div>
+      <div class="card-delta delta-amber">Deadline June 2027</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <!-- SPECIAL EDITION -->
+  <div class="story-card">
+    <div class="story-num">SPECIAL EDITION · US-CHINA · AI DIPLOMACY</div>
+    <div class="story-headline">Xi Lands in Miami for His Fourth Trump Meeting of the Year as the FT Reports US-China AI Talks Have Stalled Over a Remote-Access Chip Rule</div>
+    <div class="story-insight">
+      <p>Xi (习近平) arrived for the G20 (二十国集团) on December 13 with Wang Yi (王毅), He Lifeng (何立峰) and Cai Qi (蔡奇). Trump hosts him at a small dinner on Tuesday. The FT reported the same day that the AI track in the Bessent-He channel has largely stalled.</p>
+      <br>
+      <p>Beijing objects to the November remote access (远程访问) rule, issued without notice, which requires US licences for offshore data centres serving Chinese firms above about 750 H200s of compute.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> With the dialogue frozen, AI policy now moves by unilateral steps: the BIS licence window, the TRACE Act and Beijing's December 29 robot export controls. A written truce extension would not by itself revive the AI channel.</div>
+    <div class="chart-box">
+      <div class="chart-title">How the AI Track Stalled, September to January</div>
+      <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">TIMELINE, SEP 2026 - JAN 2027</text>
+<line x1="60" y1="80" x2="780" y2="80" stroke="#9a8a7a" stroke-width="2"/>
+<circle cx="70" cy="80" r="6" fill="#166534"/><text x="52" y="66" font-size="11" font-weight="700" fill="#166534">Sep 20-21</text><text x="52" y="102" font-size="11" fill="#1a1a2e">AI dialogue</text><text x="52" y="116" font-size="10" fill="#5a6a8a">agreed, incident line</text>
+<circle cx="190" cy="80" r="6" fill="#c0392b"/><text x="172" y="66" font-size="11" font-weight="700" fill="#c0392b">Nov</text><text x="172" y="102" font-size="11" fill="#1a1a2e">BIS remote-</text><text x="172" y="116" font-size="10" fill="#5a6a8a">access rule, no notice</text>
+<circle cx="310" cy="80" r="6" fill="#b45309"/><text x="292" y="66" font-size="11" font-weight="700" fill="#b45309">Nov 18-19</text><text x="292" y="102" font-size="11" fill="#1a1a2e">APEC Shenzhen</text><text x="292" y="116" font-size="10" fill="#5a6a8a">AI round never met</text>
+<circle cx="430" cy="80" r="6" fill="#c0392b"/><text x="412" y="66" font-size="11" font-weight="700" fill="#c0392b">Dec 9</text><text x="412" y="102" font-size="11" fill="#1a1a2e">TRACE Act</text><text x="412" y="116" font-size="10" fill="#5a6a8a">download ID checks</text>
+<circle cx="540" cy="80" r="6" fill="#1a1a2e"/><text x="522" y="66" font-size="11" font-weight="700" fill="#1a1a2e">Dec 13-15</text><text x="522" y="102" font-size="11" fill="#1a1a2e">Xi lands; FT</text><text x="522" y="116" font-size="10" fill="#5a6a8a">report; dinner Tue</text>
+<circle cx="650" cy="80" r="6" fill="#b45309"/><text x="632" y="66" font-size="11" font-weight="700" fill="#b45309">Dec 29</text><text x="632" y="102" font-size="11" fill="#1a1a2e">China robot</text><text x="632" y="116" font-size="10" fill="#5a6a8a">export controls</text>
+<circle cx="765" cy="80" r="6" fill="#5a6a8a"/><text x="720" y="66" font-size="11" font-weight="700" fill="#5a6a8a">Jan 10</text><text x="712" y="102" font-size="11" fill="#1a1a2e">Truce expiry</text><text x="712" y="116" font-size="10" fill="#5a6a8a">extension reported</text>
+<text x="30" y="156" font-size="11" font-weight="700" fill="#5a6a8a">THE NOVEMBER REMOTE-ACCESS RULE</text>
+<rect x="30" y="166" width="245" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="192" font-size="16" font-weight="700" fill="#1a1a2e">12M TPP</text><text x="44" y="210" font-size="10" fill="#5a6a8a">threshold, about 750 Nvidia H200s (CSIS)</text>
+<rect x="287" y="166" width="245" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="301" y="192" font-size="16" font-weight="700" fill="#b45309">~90 days</text><text x="301" y="210" font-size="10" fill="#5a6a8a">for existing operators to obtain a licence</text>
+<rect x="544" y="166" width="245" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="558" y="192" font-size="16" font-weight="700" fill="#c0392b">Any country</text><text x="558" y="210" font-size="10" fill="#5a6a8a">incl. local units of Chinese-owned firms</text>
+<text x="30" y="248" font-size="10.5" fill="#3a4a6a">Xi's delegation: Wang Yi, He Lifeng, Cai Qi · In the US Dec 13-16 · Fourth Xi-Trump meeting of 2026 · G20 at Trump National Doral, Dec 14-15</text>
+<text x="30" y="266" font-size="10.5" fill="#3a4a6a">AI track sits in the Bessent-He Lifeng economic channel. The Sept incident channel is reportedly not yet built.</text>
+<text x="30" y="294" font-size="10" fill="#9a8a7a">Source: FT via Anadolu and Let's Data Science (Dec 13, 2026); SCMP (Dec 13); ANI; CSIS and Gibson Dunn on the BIS rule.</text>
+<text x="30" y="310" font-size="10" fill="#9a8a7a">USD at ¥6.71/$ (PBOC central parity, Dec 11, 2026). Timeline not to scale.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · TRADE FIRST</div>
+        <div class="annotation-card-zh">二十国集团<span class="annotation-card-en">Èrshí Guó Jítuán · G20</span></div>
+        <div class="annotation-card-body">Truce extension reported; tariffs lead the agenda.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · TUESDAY DINNER</div>
+        <div class="annotation-card-zh">何立峰<span class="annotation-card-en">Hé Lìfēng · He Lifeng</span></div>
+        <div class="annotation-card-body">Any readout line on AI or chips.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · COMPUTE CUT-OFF</div>
+        <div class="annotation-card-zh">远程访问<span class="annotation-card-en">yuǎnchéng fǎngwèn · remote access</span></div>
+        <div class="annotation-card-body">Offshore compute for Chinese labs needs licences.</div>
+      </div>
+    </div>
+  </div>
+  <!-- STORY 1 -->
+  <div class="story-card">
+    <div class="story-num">STORY 01 · AI &amp; TECH · FOUNDATION MODELS</div>
+    <div class="story-headline">A Student-Led Shanghai Institute Releases Nex N3, a 266-Billion-Parameter Model Trained From Scratch in Six Months That Outscores Rivals Four to Six Times Its Size on One Index</div>
+    <div class="story-insight">
+      <p>Shanghai Innovation Institute (上海创智学院) released Nex N3 on December 12, a mixture-of-experts (混合专家) model with 266B parameters and 13B active parameters (激活参数). Its base model (基座模型) reuses DeepSeek-V4's architecture and was trained on 15.8T tokens.</p>
+      <br>
+      <p>SII says Nex N3-Flash-Preview scored 30.32 on Artificial Analysis, ahead of models up to six times larger. Full weights, data, a technical report and the training hardware are still undisclosed.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> A research team can now build a model that competes in the commercial "flash" tier. That pressures pricing for model vendors and moves value toward compute and industry integration.</div>
+    <div class="chart-box">
+      <div class="chart-title">Nex N3 Against Larger Models on the Artificial Analysis Index</div>
+      <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">TOTAL PARAMETERS RELATIVE TO NEX N3 (266B = 1x), AS REPORTED BY SII</text>
+<rect x="250" y="42" width="80" height="24" fill="#c0392b"/><text x="240" y="58" font-size="11.5" fill="#1a1a2e" text-anchor="end">Nex N3-Flash-Preview</text><text x="338" y="58" font-size="12" font-weight="700" fill="#c0392b">1x · score 30.32</text>
+<rect x="250" y="76" width="160" height="24" fill="#1a1a2e"/><text x="240" y="92" font-size="11.5" fill="#1a1a2e" text-anchor="end">DeepSeek V4.1 1017</text><text x="418" y="92" font-size="12" font-weight="700" fill="#1a1a2e">~2x · 2 points ahead</text>
+<rect x="250" y="110" width="320" height="24" fill="#9a8a7a"/><text x="240" y="126" font-size="11.5" fill="#1a1a2e" text-anchor="end">Mistral Large 4 (high)</text><text x="578" y="126" font-size="12" font-weight="700" fill="#5a6a8a">~4x · behind Nex N3</text>
+<rect x="250" y="144" width="480" height="24" fill="#9a8a7a"/><text x="240" y="160" font-size="11.5" fill="#1a1a2e" text-anchor="end">DeepSeek V4 Pro 0813 (max)</text><text x="738" y="160" font-size="12" font-weight="700" fill="#5a6a8a">~6x · behind</text>
+<line x1="250" y1="36" x2="250" y2="174" stroke="#1a1a2e"/>
+<text x="30" y="198" font-size="11" font-weight="700" fill="#5a6a8a">RELEASE SEQUENCE AND SPECS</text>
+<rect x="30" y="208" width="245" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="234" font-size="16" font-weight="700" fill="#1a1a2e">Dec 2 / 8 / 12</text><text x="44" y="252" font-size="10" fill="#5a6a8a">model card / base opened / Nex N3 launch</text>
+<rect x="287" y="208" width="245" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="301" y="234" font-size="16" font-weight="700" fill="#166534">15.8T tokens</text><text x="301" y="252" font-size="10" fill="#5a6a8a">pretraining data, 1M-token context</text>
+<rect x="544" y="208" width="245" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="558" y="234" font-size="16" font-weight="700" fill="#b45309">100+ applicants</text><text x="558" y="252" font-size="10" fill="#5a6a8a">institutions in 3 days for base model</text>
+<text x="30" y="290" font-size="10.5" fill="#3a4a6a">Also ahead per SII: GLM-5.3 Flash (max), Tencent Hy4 Flash. Pilots: Nex-IC chip design, CAD with Huajian Group, materials simulation with Fudan.</text>
+<text x="30" y="312" font-size="10" fill="#9a8a7a">Source: SII release via Sohu (Dec 12, 2026); QbitAI (Dec 2). Parameter multiples are SII's approximations. One linear scale.</text>
+<text x="30" y="328" font-size="10" fill="#9a8a7a">USD at ¥6.71/$ (PBOC central parity, Dec 11, 2026). No renminbi figures disclosed.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · LOWER BARRIER</div>
+        <div class="annotation-card-zh">混合专家<span class="annotation-card-en">hùnhé zhuānjiā · mixture of experts</span></div>
+        <div class="annotation-card-body">13B active parameters per token keeps serving cheap.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · FULL RELEASE</div>
+        <div class="annotation-card-zh">基座模型<span class="annotation-card-en">jīzuò móxíng · base model</span></div>
+        <div class="annotation-card-body">Weights, tech report and training compute.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · SELF-REPORTED</div>
+        <div class="annotation-card-zh">上海创智学院<span class="annotation-card-en">Shànghǎi Chuàngzhì Xuéyuàn · SII</span></div>
+        <div class="annotation-card-body">Comparisons chosen by the developer.</div>
+      </div>
+    </div>
+  </div>
+  <!-- STORY 2 -->
+  <div class="story-card">
+    <div class="story-num">STORY 02 · AI &amp; TECH · AI INVESTMENT POLICY</div>
+    <div class="story-headline">Beijing's Leaders Warn of an AI Bust Because Computers and Chips Supply More Than 60% of This Year's Export Growth</div>
+    <div class="story-insight">
+      <p>Bloomberg reported on December 13 that Xi warned against disorderly development (无序发展) of AI, PBOC Governor Pan Gongsheng (潘功胜) flagged shadow banking (影子银行) at foreign AI firms, and Premier Li Qiang (李强) warned about capital concentration.</p>
+      <br>
+      <p>A US spending reversal would hit exports, where computers and chips supply over 60% of this year's growth. At home, about a third of data centre (数据中心) investment is state-financed, and idle capacity sits in local projects.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> The warnings target local, subsidy-driven compute building. The big platforms' frontier spending is left alone. Established cloud operators with paying customers benefit from the squeeze on speculative capacity.</div>
+    <div class="chart-box">
+      <div class="chart-title">One Year of US Cloud Capex Is About 3.5 Times What China's Internet Giants Plan Through 2030</div>
+      <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">PROJECTED AI INFRASTRUCTURE SPENDING, US$ BILLION</text>
+<rect x="250" y="42" width="420" height="28" fill="#1a1a2e"/><text x="240" y="60" font-size="11.5" fill="#1a1a2e" text-anchor="end">Large US cloud firms, 2027 only</text><text x="678" y="61" font-size="12" font-weight="700" fill="#1a1a2e">$1,200B</text>
+<rect x="250" y="82" width="120" height="28" fill="#c0392b"/><text x="240" y="100" font-size="11.5" fill="#1a1a2e" text-anchor="end">China internet firms, to 2030</text><text x="378" y="101" font-size="12" font-weight="700" fill="#c0392b">&gt;$343B</text>
+<line x1="250" y1="36" x2="250" y2="116" stroke="#1a1a2e"/>
+<text x="30" y="146" font-size="11" font-weight="700" fill="#5a6a8a">CHINA'S EXPOSURE</text>
+<rect x="30" y="156" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="182" font-size="16" font-weight="700" fill="#c0392b">&gt;60%</text><text x="44" y="200" font-size="10" fill="#5a6a8a">of 2026 export gain from chips, PCs</text>
+<rect x="222" y="156" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="236" y="182" font-size="16" font-weight="700" fill="#b45309">~1/3</text><text x="236" y="200" font-size="10" fill="#5a6a8a">data-centre capex state-funded</text>
+<rect x="414" y="156" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="428" y="182" font-size="16" font-weight="700" fill="#1a1a2e">-$1.7T</text><text x="428" y="200" font-size="10" fill="#5a6a8a">tech index value, Jun-Nov</text>
+<rect x="606" y="156" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="620" y="182" font-size="16" font-weight="700" fill="#5a6a8a">2 quarters</text><text x="620" y="200" font-size="10" fill="#5a6a8a">negative free cash flow, Tencent</text>
+<text x="30" y="240" font-size="10.5" fill="#3a4a6a">Backdrop: Oct retail sales +0.4% y/y; fixed-asset investment -8.1% Jan-Oct (NBS). CEWC adds AI risk prevention.</text>
+<text x="30" y="258" font-size="10.5" fill="#3a4a6a">Speakers: Xi (Inner Mongolia data centre, Oct) · Pan Gongsheng (Dec) · Li Qiang. Policy response if exports slow: rate cuts, liquidity, fiscal spending.</text>
+<text x="30" y="288" font-size="10" fill="#9a8a7a">Source: Bloomberg (Dec 13, 2026) citing BI, Goldman Sachs, Rhodium and customs data; NBS via Quartz. One linear scale.</text>
+<text x="30" y="304" font-size="10" fill="#9a8a7a">USD at ¥6.71/$ (PBOC central parity, Dec 11, 2026). All figures reported in US dollars.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · DISCIPLINE</div>
+        <div class="annotation-card-zh">无序发展<span class="annotation-card-en">wúxù fāzhǎn · disorderly development</span></div>
+        <div class="annotation-card-body">Local governments told to stop speculative builds.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · US CAPEX</div>
+        <div class="annotation-card-zh">数据中心<span class="annotation-card-en">shùjù zhōngxīn · data centre</span></div>
+        <div class="annotation-card-body">January hyperscaler guidance and approval rules.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · EXPORT SHOCK</div>
+        <div class="annotation-card-zh">泡沫<span class="annotation-card-en">pàomò · bubble</span></div>
+        <div class="annotation-card-body">A US bust hits China's strongest sector.</div>
+      </div>
+    </div>
+  </div>
+  <!-- STORY 3 -->
+  <div class="story-card">
+    <div class="story-num">STORY 03 · FINANCE &amp; MACRO · FISCAL POLICY</div>
+    <div class="story-headline">Finance Ministry Lists Clearing Overdue Bills to Companies as a Use of 2027 Local Special Bonds and Promises One-Off Subsidies Before Year-End</div>
+    <div class="story-insight">
+      <p>The Ministry of Finance (财政部) meeting chaired by Lan Fo'an (蓝佛安) on December 11 kept deficit and debt at "appropriate" levels with no numbers, and named repaying government arrears (拖欠) as a use of local special-purpose bonds (专项债).</p>
+      <br>
+      <p>It also promised higher pensions, zero-based budgeting (零基预算), larger transfers and one-off subsidies before year-end. The quota sizes arrive at the March NPC.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Bond quota becomes working capital for private suppliers owed by the state. Part of 2027 issuance will repay old bills, so headline special-bond totals will overstate new investment.</div>
+    <div class="chart-box">
+      <div class="chart-title">From the Huafa Scare to the Arrears Deadline</div>
+      <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">TIMELINE, OCT 2026 - JUN 2027</text>
+<line x1="60" y1="80" x2="780" y2="80" stroke="#9a8a7a" stroke-width="2"/>
+<circle cx="70" cy="80" r="6" fill="#c0392b"/><text x="52" y="66" font-size="11" font-weight="700" fill="#c0392b">Late Oct</text><text x="52" y="102" font-size="11" fill="#1a1a2e">Huafa misses</text><text x="52" y="116" font-size="10" fill="#5a6a8a">trust payments</text>
+<circle cx="190" cy="80" r="6" fill="#c0392b"/><text x="172" y="66" font-size="11" font-weight="700" fill="#c0392b">End-Nov</text><text x="172" y="102" font-size="11" fill="#1a1a2e">LGFV spreads</text><text x="172" y="116" font-size="10" fill="#5a6a8a">73bp, 21-month high</text>
+<circle cx="310" cy="80" r="6" fill="#1a1a2e"/><text x="292" y="66" font-size="11" font-weight="700" fill="#1a1a2e">Dec 9-10</text><text x="292" y="102" font-size="11" fill="#1a1a2e">CEWC: jobs,</text><text x="292" y="116" font-size="10" fill="#5a6a8a">demand first</text>
+<circle cx="430" cy="80" r="6" fill="#166534"/><text x="412" y="66" font-size="11" font-weight="700" fill="#166534">Dec 11</text><text x="412" y="102" font-size="11" fill="#1a1a2e">MOF meeting:</text><text x="412" y="116" font-size="10" fill="#5a6a8a">bonds for arrears</text>
+<circle cx="540" cy="80" r="6" fill="#b45309"/><text x="522" y="66" font-size="11" font-weight="700" fill="#b45309">Dec 15</text><text x="522" y="102" font-size="11" fill="#1a1a2e">Nov data; Vanke</text><text x="522" y="116" font-size="10" fill="#5a6a8a">note due</text>
+<circle cx="660" cy="80" r="6" fill="#1a1a2e"/><text x="642" y="66" font-size="11" font-weight="700" fill="#1a1a2e">Mar 2027</text><text x="642" y="102" font-size="11" fill="#1a1a2e">NPC: deficit,</text><text x="642" y="116" font-size="10" fill="#5a6a8a">bond quotas</text>
+<circle cx="765" cy="80" r="6" fill="#5a6a8a"/><text x="722" y="66" font-size="11" font-weight="700" fill="#5a6a8a">Jun 2027</text><text x="712" y="102" font-size="11" fill="#1a1a2e">Arrears-clearing</text><text x="712" y="116" font-size="10" fill="#5a6a8a">deadline</text>
+<text x="30" y="156" font-size="11" font-weight="700" fill="#5a6a8a">KEY FIGURES</text>
+<rect x="30" y="166" width="245" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="192" font-size="16" font-weight="700" fill="#1a1a2e">¥4.5T ($671B)</text><text x="44" y="210" font-size="10" fill="#5a6a8a">local arrears estimate, &gt;3% of GDP (Caixin)</text>
+<rect x="287" y="166" width="245" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="301" y="192" font-size="16" font-weight="700" fill="#c0392b">¥63.9B ($9.52B)</text><text x="301" y="210" font-size="10" fill="#5a6a8a">108 bond sales cancelled after Huafa</text>
+<rect x="544" y="166" width="245" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="558" y="192" font-size="16" font-weight="700" fill="#b45309">¥1.2B ($179M)</text><text x="558" y="210" font-size="10" fill="#5a6a8a">Vanke note due Dec 15</text>
+<text x="30" y="248" font-size="10.5" fill="#3a4a6a">Special-bond uses named Dec 11: projects · replenishing government funds · clearing government arrears to companies (new vs 2025 statement)</text>
+<text x="30" y="266" font-size="10.5" fill="#3a4a6a">Also: higher basic pensions, zero-based budgeting, larger local transfers, one-off subsidies before year-end; platforms to exit on schedule.</text>
+<text x="30" y="294" font-size="10" fill="#9a8a7a">Source: MOF readout via BigGo (Dec 12, 2026); Bloomberg (Dec 13); Caixin (Oct 2025); Reuters/Dealing Matrix (Dec 9); Vanke filing.</text>
+<text x="30" y="310" font-size="10" fill="#9a8a7a">USD at ¥6.71/$ (PBOC central parity, Dec 11, 2026). Timeline not to scale.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · CASH TO FIRMS</div>
+        <div class="annotation-card-zh">拖欠<span class="annotation-card-en">tuōqiàn · arrears</span></div>
+        <div class="annotation-card-body">Bond money can now repay suppliers.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · MARCH NPC</div>
+        <div class="annotation-card-zh">专项债<span class="annotation-card-en">zhuānxiàngzhài · special-purpose bond</span></div>
+        <div class="annotation-card-body">Quota size and any arrears carve-out.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · PLATFORM STRESS</div>
+        <div class="annotation-card-zh">财政部<span class="annotation-card-en">Cáizhèngbù · Ministry of Finance</span></div>
+        <div class="annotation-card-body">No bailout for weak financing platforms.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #209 · DECEMBER 14, 2026 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.71/$ (PBOC CENTRAL PARITY, DEC 11, 2026)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
