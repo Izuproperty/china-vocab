@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #198 · Monday, December 14, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #198 · December 14, 2026</div>
+    <div class="masthead-sub">The FSA Builds an AI Inspector · Oasis Sues Nidec's Founder for ¥441.6bn · A ¥66.3tn Defense Plan</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · REGULATION</div>
+      <div class="card-num">0<span class="card-num-unit">new bank filings</span></div>
+      <div class="card-label">FSA's AI inspector runs on records the agency already holds</div>
+      <div class="card-delta delta-amber">Could start as early as this year</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-robotics">INDUSTRIAL · GOVERNANCE</div>
+      <div class="card-num">¥441.6<span class="card-num-unit">bn</span></div>
+      <div class="card-label">Oasis claim against Nagamori and two former directors</div>
+      <div class="card-delta delta-red">16x Nidec's own ¥27.6bn claim</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · FISCAL</div>
+      <div class="card-num">¥66.3<span class="card-num-unit">tn</span></div>
+      <div class="card-label">FY2027-31 defense plan, vs ~¥43tn in the 2022 plan</div>
+      <div class="card-delta delta-amber">¥0.9tn/yr tax gap to end-2027</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">The FSA Will Put an AI Inspector Into Bank Examinations, Built on Its Own Past Inspection Files</div>
+    <div class="story-insight"><p>金融庁 (Kin'yūchō, Financial Services Agency) will bring AI into its 金融検査 (kin'yū kensa, financial inspections) and 監督 (kantoku, supervision) of banks, insurers and brokers, Nikkei reported on December 13. The first tool is a conversational system the agency calls AI統括検査官 (AI tōkatsu kensakan, AI supervisory inspector). Examiners will be able to ask it about past inspections, including which approaches found problems and which did not, and it is meant to flag irregularities that human reviewers miss. It runs on records the FSA already holds, so financial institutions will not have to submit new data. The FSA is upgrading the data systems behind it and is also discussing a second tool, an AI chief inspector. Nikkei Asia says the first system could arrive as early as this year. The reports give no cost, vendor or staffing figures.</p>
+        <br>
+<p>The FSA has taken on more work than its examiners can cover by hand. Its September policy priorities told staff to check real-estate lending and the risks banks face as rates head toward 3%. It has also had a run of 不祥事 (fushōji, misconduct cases) to clean up. It halted new sales at Prudential Life and Gibraltar Life from October 13 after more than 100 salespeople took about ¥5.2 billion from customers over three decades (Issue #135), and Commissioner Yutaka Ito said in September, after fraud at a credit cooperative, that the agency would change how it supervises and would use AI to do it. The FSA began testing AI checks on smaller banks' soundness in 2024. Japanese ministries rotate staff every few years, so inspection know-how tends to leave with the examiner. A system that answers questions from the full case history keeps that knowledge in the building.</p>
+        <br>
+<p>Listed banks and insurers face no new filing burden, but they should expect examiners to compare them against every prior case with a similar pattern. Regional banks, credit cooperatives and insurers with sales-force problems carry the most risk, because those are the areas where the FSA's files are thickest. The regulator has required audit trails and explainability for banks' own AI workflows since July 1 (Issue #30), and it will now have to show it meets the same standard when an AI flag leads to a finding. The government's fiscal 2027 budget, due for cabinet approval later this month, will show whether the FSA has money to build the system. If the agency names a domestic model or contractor, that vendor gains a reference customer in financial supervision.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The FSA is building a conversational AI inspector on its own inspection records, with no new data demands on banks, and Nikkei Asia says it could start as early as this year. Examiners will be able to match a bank's weak spots against every similar past case, which raises scrutiny most for regional lenders, credit cooperatives and insurers with misconduct history. The fiscal 2027 budget later this month will show the funding and whether a vendor is named.</div>
+    <div class="chart-box">
+      <div class="chart-title">FSA's path to an AI inspector</div>
+<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
+<line x1="60" y1="125" x2="800" y2="125" stroke="#c7cbe0" stroke-width="2"/>
+<circle cx="80" cy="125" r="7" fill="#818cf8"/>
+<line x1="80" y1="118" x2="80" y2="100" stroke="#818cf8" stroke-width="1"/>
+<text x="80" y="40" font-size="10.5" font-weight="700" fill="#818cf8" text-anchor="middle">2024</text>
+<text x="80" y="56" font-size="10" fill="#1a1a2e" text-anchor="middle">AI soundness checks</text>
+<text x="80" y="70" font-size="10" fill="#5a6a8a" text-anchor="middle">on smaller banks</text>
+<circle cx="220" cy="125" r="7" fill="#818cf8"/>
+<line x1="220" y1="132" x2="220" y2="155" stroke="#818cf8" stroke-width="1"/>
+<text x="220" y="185" font-size="10.5" font-weight="700" fill="#818cf8" text-anchor="middle">Jul 1, 2026</text>
+<text x="220" y="201" font-size="10" fill="#1a1a2e" text-anchor="middle">Audit-trail rules</text>
+<text x="220" y="215" font-size="10" fill="#5a6a8a" text-anchor="middle">for banks' own AI</text>
+<circle cx="360" cy="125" r="7" fill="#b45309"/>
+<line x1="360" y1="118" x2="360" y2="100" stroke="#b45309" stroke-width="1"/>
+<text x="360" y="40" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">Sep 8, 2026</text>
+<text x="360" y="56" font-size="10" fill="#1a1a2e" text-anchor="middle">Ito: change supervision,</text>
+<text x="360" y="70" font-size="10" fill="#5a6a8a" text-anchor="middle">use AI after co-op fraud</text>
+<circle cx="500" cy="125" r="7" fill="#b91c1c"/>
+<line x1="500" y1="132" x2="500" y2="155" stroke="#b91c1c" stroke-width="1"/>
+<text x="500" y="185" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">Oct 13, 2026</text>
+<text x="500" y="201" font-size="10" fill="#1a1a2e" text-anchor="middle">Prudential/Gibraltar</text>
+<text x="500" y="215" font-size="10" fill="#5a6a8a" text-anchor="middle">new-sales halt</text>
+<circle cx="640" cy="125" r="7" fill="#3730a3"/>
+<line x1="640" y1="118" x2="640" y2="100" stroke="#3730a3" stroke-width="1"/>
+<text x="640" y="40" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 13, 2026</text>
+<text x="640" y="56" font-size="10" fill="#1a1a2e" text-anchor="middle">AI統括検査官</text>
+<text x="640" y="70" font-size="10" fill="#5a6a8a" text-anchor="middle">reported by Nikkei</text>
+<circle cx="780" cy="125" r="7" fill="#5a6a8a"/>
+<line x1="780" y1="132" x2="780" y2="155" stroke="#5a6a8a" stroke-width="1"/>
+<text x="780" y="185" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Next</text>
+<text x="780" y="201" font-size="10" fill="#1a1a2e" text-anchor="middle">AI chief inspector;</text>
+<text x="780" y="215" font-size="10" fill="#5a6a8a" text-anchor="middle">FY2027 budget line</text>
+</svg>
+      <div class="chart-note">Sources: Nikkei (Dec 13, 2026 and earlier reports); FSA; Issues #30, #135.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">AI統括検査官<span class="annotation-card-en">AI supervisory inspector</span></div>
+        <div class="annotation-card-body">Built on the FSA's own inspection files.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">金融検査<span class="annotation-card-en">financial inspection</span></div>
+        <div class="annotation-card-body">FY2027 budget line and any vendor.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">不祥事<span class="annotation-card-en">misconduct case</span></div>
+        <div class="annotation-card-body">More cross-bank findings for weak lenders.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · INDUSTRIAL</div>
+    <div class="story-headline">Activist Oasis Sues Nidec Founder Nagamori and Two Former Directors for ¥441.6 Billion, 16 Times What Nidec Itself Is Claiming</div>
+    <div class="story-insight"><p>Hong Kong's Oasis Management, a 物言う株主 (monoiu kabunushi, activist shareholder) with about 9% of ニデック (Nidekku, Nidec; TSE: 6594), has sued three of the motor maker's former leaders, Nikkei reported on December 12. Kyodo and Jiji confirmed the case on December 13. Four Oasis funds filed a shareholder derivative suit in Kyoto District Court on October 27 against founder 永守重信 (Nagamori Shigenobu, Shigenobu Nagamori), former chairman Hiroshi Kobe and former outside director Takako Sakai. They ask the three to pay Nidec a joint ¥441.6 billion, arguing that they failed to build and run 内部統制 (naibu tōsei, internal controls) and failed to supervise management. Nidec said it would not comment.</p>
+        <br>
+<p>The claim is 16 times what Nidec is seeking itself. A Nidec-appointed committee put the damage attributable to nine former officers at about ¥27.6 billion, and Nidec decided on October 27, the day Oasis filed, to sue those nine. Reports on the Oasis complaint say its largest item is dividends paid above Nidec's 分配可能額 (bunpai kanō gaku, legally distributable amount), which Nidec exceeded for five straight years. The defendants also differ. Sakai, an outside director, is not among Nidec's nine. In a derivative suit any money recovered goes to Nidec, not to Oasis. The underlying damage is large: restated accounts cut cumulative operating profit by about ¥166 billion, the year to March 2026 ended with a ¥564.6 billion net loss, and PwC Japan declined to give an audit opinion.</p>
+        <br>
+<p>Nidec's motors, drives and liquid-cooling units go into factory robots, EVs and AI servers, so the outcome matters to industrial investors beyond governance funds. The Tokyo Stock Exchange has kept Nidec on its 特別注意銘柄 (tokubetsu chūi meigara, special alert list) since October 28, 2025, and is reviewing the internal-management report Nidec filed at the end of October. If the exchange finds controls still inadequate, delisting becomes possible. The suit puts the board's oversight of Nagamori in front of a court while that review runs, and Oasis can use the filings to press for board changes. It also tests the duty of outside directors. A ruling against Sakai would raise the personal risk of independent board seats across Japan, which companies filled in large numbers after the 2015 governance code. The exchange's decision on the special alert designation is the next event for the shares.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Oasis, with about 9% of Nidec, is seeking ¥441.6 billion from Nagamori and two former directors in a derivative suit, 16 times Nidec's own ¥27.6 billion claim. Any recovery would go to Nidec, but the suit lands while the TSE reviews whether Nidec can leave its special alert list, and it tests how far outside directors are liable. The TSE ruling on Nidec's status will move the shares first.</div>
+    <div class="chart-box">
+      <div class="chart-title">Nidec: the claims against the losses (¥ billion)</div>
+<svg viewBox="0 0 860 238" xmlns="http://www.w3.org/2000/svg">
+<line x1="300" y1="10" x2="300" y2="198" stroke="#e8eaf2" stroke-width="1"/>
+<text x="300" y="214" font-size="9" fill="#5a6a8a" text-anchor="middle">¥0bn</text>
+<line x1="430" y1="10" x2="430" y2="198" stroke="#e8eaf2" stroke-width="1"/>
+<text x="430" y="214" font-size="9" fill="#5a6a8a" text-anchor="middle">¥150bn</text>
+<line x1="560" y1="10" x2="560" y2="198" stroke="#e8eaf2" stroke-width="1"/>
+<text x="560" y="214" font-size="9" fill="#5a6a8a" text-anchor="middle">¥300bn</text>
+<line x1="690" y1="10" x2="690" y2="198" stroke="#e8eaf2" stroke-width="1"/>
+<text x="690" y="214" font-size="9" fill="#5a6a8a" text-anchor="middle">¥450bn</text>
+<line x1="820" y1="10" x2="820" y2="198" stroke="#e8eaf2" stroke-width="1"/>
+<text x="820" y="214" font-size="9" fill="#5a6a8a" text-anchor="middle">¥600bn</text>
+<text x="288" y="30" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Oasis derivative claim (3 defendants)</text>
+<rect x="300" y="14" width="382.7" height="22" rx="2" fill="#3730a3" opacity="0.9"/>
+<text x="690.7" y="30" font-size="11" font-weight="700" fill="#3730a3">¥441.6bn</text>
+<text x="288" y="77" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Nidec's own claim (9 ex-officers)</text>
+<rect x="300" y="61" width="23.9" height="22" rx="2" fill="#818cf8" opacity="0.9"/>
+<text x="331.9" y="77" font-size="11" font-weight="700" fill="#818cf8">¥27.6bn</text>
+<text x="288" y="124" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">FY to Mar 2026 net loss</text>
+<rect x="300" y="108" width="489.3" height="22" rx="2" fill="#b91c1c" opacity="0.9"/>
+<text x="797.3" y="124" font-size="11" font-weight="700" fill="#b91c1c">¥564.6bn</text>
+<text x="288" y="171" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Cumulative op. profit restated away</text>
+<rect x="300" y="155" width="144.2" height="22" rx="2" fill="#b45309" opacity="0.9"/>
+<text x="452.2" y="171" font-size="11" font-weight="700" fill="#b45309">¥166.4bn</text>
+<text x="430" y="232" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Oasis holds ~9% · Filed Oct 27, Kyoto District Court · TSE special alert since Oct 28, 2025</text>
+</svg>
+      <div class="chart-note">Sources: Nikkei; Kyodo; Jiji; Nidec securities report (Sept 30, 2026) and committee findings.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">物言う株主<span class="annotation-card-en">activist shareholder</span></div>
+        <div class="annotation-card-body">9% holder takes governance to court.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">特別注意銘柄<span class="annotation-card-en">special alert designation</span></div>
+        <div class="annotation-card-body">TSE review of Nidec's controls.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">内部統制<span class="annotation-card-en">internal controls</span></div>
+        <div class="annotation-card-body">Delisting if the TSE finds no fix.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Takaichi Sets Defense Spending at ¥66.3 Trillion Over Five Years and Puts Off a ¥0.9 Trillion-a-Year Tax Decision, Possibly Corporate, to End-2027</div>
+    <div class="story-insight"><p>高市早苗 (Takaichi Sanae, Prime Minister Sanae Takaichi) said late on December 11 that defense spending for fiscal 2027-2031 will total about ¥66.3 trillion, against about ¥43 trillion in the 2022 plan. Adding ¥2-3 trillion of 財政投融資 (zaisei tōyūshi, Fiscal Investment and Loan Program) money for a new body that will strengthen the defense industry and handle equipment exports brings the buildup to about ¥70 trillion, and all security-related spending comes to about ¥90 trillion. In fiscal 2031, defense outlays reach about ¥13.5 trillion and total security spending about ¥20 trillion, roughly 3% of current GDP. Takaichi said the size came from adding up what the forces need, and that no GDP target was set first. Drones, AI and munitions stockpiles for a long conflict get priority. The figures go into the 安保関連3文書 (anpo kanren san-bunsho, three security documents) that the cabinet adopts before year-end, and she announced them days before flying to the G20 summit in Miami, where Trump has pressed allies to spend more.</p>
+        <br>
+<p>By fiscal 2031 the plan needs about ¥4.6 trillion a year of new funding. Takaichi said four-fifths, about ¥3.7 trillion, will come from 歳出改革 (saishutsu kaikaku, spending reform) and non-tax revenue. The last fifth, about ¥0.9 trillion, will come from tax measures including 法人課税 (hōjin kazei, corporate taxation), with a plan due by the end of 2027. She said firm funding is needed to keep the confidence of international markets, a line written for the JGB market. The current plan already added a defense surtax on corporate tax from April 2026, and a 1% defense surtax on income tax starts in January 2027.</p>
+        <br>
+<p>The ¥3.7 trillion is the weak part for bond investors. Takaichi has already pledged the surplus of the foreign exchange reserve account to the two-year food tax cut (Issue #192), so that money cannot also pay for defense, and the 2022 plan leaned on the same kinds of savings. Any shortfall becomes JGB issuance, just as the Finance Ministry has been steering extra borrowing toward shorter maturities (Issue #184). For equities, the jump of about ¥23 trillion over the 2022 plan gives order visibility to Mitsubishi Heavy Industries, Kawasaki Heavy Industries and IHI, and the drone priority adds to the case for suppliers such as Terra Drone and ACSL (Issue #192). Corporate tax is the cost on the other side, because a higher rate after 2027 would take part of that gain back from every listed company. The fiscal 2027 budget and JGB issuance plan, both due later this month, will show how much of the first year rests on bonds.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Japan will spend about ¥66.3 trillion on defense over fiscal 2027-2031, about 54% more than the 2022 plan, and security spending reaches about 3% of GDP by fiscal 2031. Four-fifths of the extra ¥4.6 trillion a year depends on spending cuts and non-tax revenue, and the corporate-tax decision waits until end-2027. Defense primes gain order visibility, and JGB investors should read this month's fiscal 2027 issuance plan for any bond-funded gap.</div>
+    <div class="chart-box">
+      <div class="chart-title">Defense buildup totals and how the extra funding is split</div>
+<svg viewBox="0 0 860 238" xmlns="http://www.w3.org/2000/svg">
+<line x1="300" y1="10" x2="300" y2="198" stroke="#e8eaf2" stroke-width="1"/>
+<text x="300" y="214" font-size="9" fill="#5a6a8a" text-anchor="middle">¥0tn</text>
+<line x1="430" y1="10" x2="430" y2="198" stroke="#e8eaf2" stroke-width="1"/>
+<text x="430" y="214" font-size="9" fill="#5a6a8a" text-anchor="middle">¥25tn</text>
+<line x1="560" y1="10" x2="560" y2="198" stroke="#e8eaf2" stroke-width="1"/>
+<text x="560" y="214" font-size="9" fill="#5a6a8a" text-anchor="middle">¥50tn</text>
+<line x1="690" y1="10" x2="690" y2="198" stroke="#e8eaf2" stroke-width="1"/>
+<text x="690" y="214" font-size="9" fill="#5a6a8a" text-anchor="middle">¥75tn</text>
+<line x1="820" y1="10" x2="820" y2="198" stroke="#e8eaf2" stroke-width="1"/>
+<text x="820" y="214" font-size="9" fill="#5a6a8a" text-anchor="middle">¥100tn</text>
+<text x="288" y="30" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">2022 plan, FY2023-27 (defense)</text>
+<rect x="300" y="14" width="223.6" height="22" rx="2" fill="#c7cbe0" opacity="0.9"/>
+<text x="531.6" y="30" font-size="11" font-weight="700" fill="#c7cbe0">~¥43tn</text>
+<text x="288" y="77" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">New plan, FY2027-31 (defense)</text>
+<rect x="300" y="61" width="344.8" height="22" rx="2" fill="#3730a3" opacity="0.9"/>
+<text x="652.8" y="77" font-size="11" font-weight="700" fill="#3730a3">¥66.3tn</text>
+<text x="288" y="124" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">Plus ¥2-3tn FILP for industry body</text>
+<rect x="300" y="108" width="364.0" height="22" rx="2" fill="#818cf8" opacity="0.9"/>
+<text x="672.0" y="124" font-size="11" font-weight="700" fill="#818cf8">~¥70tn</text>
+<text x="288" y="171" font-size="11" font-weight="500" fill="#1a1a2e" text-anchor="end">All security-related spending</text>
+<rect x="300" y="155" width="468.0" height="22" rx="2" fill="#b45309" opacity="0.9"/>
+<text x="776.0" y="171" font-size="11" font-weight="700" fill="#b45309">~¥90tn</text>
+<text x="430" y="232" font-size="10" font-weight="600" fill="#3730a3" text-anchor="middle">Extra ¥4.6tn/yr by FY2031: ¥3.7tn from cuts and non-tax revenue, ¥0.9tn from tax (plan by end-2027)</text>
+</svg>
+      <div class="chart-note">Sources: Prime Minister's press conference (Dec 11, 2026); Reuters; Nippon TV; AP. Five-year totals. FY2031 security spending ~¥20tn, about 3% of GDP.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">安保関連3文書<span class="annotation-card-en">three security documents</span></div>
+        <div class="annotation-card-body">¥66.3tn locked in by year-end.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">歳出改革<span class="annotation-card-en">spending reform</span></div>
+        <div class="annotation-card-body">¥3.7tn a year from cuts and non-tax revenue.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">法人課税<span class="annotation-card-en">corporate taxation</span></div>
+        <div class="annotation-card-body">Higher corporate tax after 2027.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #198 · DECEMBER 14, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
