@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #210 · December 15, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .grid-4 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .grid-4, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #210 · December 15, 2026</div>
+    <div class="masthead-sub">Blackwell Fingerprints in Tencent and Alibaba Models · Daimon Raises ¥1 Billion ($149 Million) for Robot Touch · November Lending Rebounds</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · CHIPS</div>
+      <div class="card-num">6<span class="card-num-unit">labs</span></div>
+      <div class="card-label">Chinese AI developers whose models carry Blackwell initialization fingerprints, now including Tencent and Alibaba</div>
+      <div class="card-delta delta-red">48 GPUs tied to Ulanqab, Shanghai</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · ROBOTICS</div>
+      <div class="card-num">¥1<span class="card-num-unit">B ($149M)</span></div>
+      <div class="card-label">Daimon Robotics' funding over six months, capped by a strategic round announced Dec 14</div>
+      <div class="card-delta delta-green">100,000+ tactile sensors shipped</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE · CREDIT</div>
+      <div class="card-num">¥220<span class="card-num-unit">B ($32.8B)</span></div>
+      <div class="card-label">November new yuan loans vs a ¥145B ($21.6B) poll; households repaid ¥340B ($50.7B)</div>
+      <div class="card-delta delta-amber">Loan growth 4.6%, record low</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <!-- STORY 1 -->
+  <div class="story-card">
+    <div class="story-num">STORY 01 · AI &amp; TECH · CHIPS / EXPORT CONTROLS</div>
+    <div class="story-headline">A Second Forensic Report Finds Nvidia Blackwell Fingerprints in New Tencent and Alibaba Models and Ties 48 of the Chips to Machines Named for Ulanqab and Shanghai</div>
+    <div class="story-insight">
+      <p>Unemployment Labs' "Checkpoint Forensics 2" (Dec 12, updated Dec 14) reads the initialization (初始化) layout in model weights. Tencent's (腾讯) Hy4-flash and Alibaba's (阿里巴巴) Qwen4-35B-A3B match Nvidia's (英伟达) 152-multiprocessor GB200/GB300 chips, which need a US licence under export controls (出口管制).</p>
+      <br>
+      <p>Alibaba-linked logs place 40 Blackwell GPUs on machines tagged for Ulanqab (乌兰察布) and 8 for Shanghai, and 38 cards labelled "L20D" behave as B300s. The report says it cannot show how chips were obtained or where training ran.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Public model weights have become evidence of hardware sourcing. If US officials act on the findings, enforcement pressure rises on Nvidia's channel partners and on the labs, which speeds the move to Huawei and in-house chips.</div>
+    <div class="chart-box">
+      <div class="chart-title">Where Alibaba-Linked Blackwell GPUs Show Up in Kernel Logs</div>
+      <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">90 BLACKWELL GPU IDENTIFIERS IN ALIBABA-LINKED LOGS, BY MACHINE-NAME TAG</text>
+<rect x="250" y="42" width="400" height="26" fill="#c0392b"/><text x="240" y="60" font-size="11.5" fill="#1a1a2e" text-anchor="end">Ulanqab ("wlcb")</text><text x="658" y="60" font-size="12" font-weight="700" fill="#c0392b">40</text>
+<rect x="250" y="78" width="80" height="26" fill="#b45309"/><text x="240" y="96" font-size="11.5" fill="#1a1a2e" text-anchor="end">Shanghai ("sh")</text><text x="338" y="96" font-size="12" font-weight="700" fill="#b45309">8</text>
+<rect x="250" y="114" width="420" height="26" fill="#9a8a7a"/><text x="240" y="132" font-size="11.5" fill="#1a1a2e" text-anchor="end">No regional tag</text><text x="678" y="132" font-size="12" font-weight="700" fill="#5a6a8a">42</text>
+<line x1="250" y1="36" x2="250" y2="146" stroke="#1a1a2e"/>
+<text x="30" y="172" font-size="11" font-weight="700" fill="#5a6a8a">MULTIPROCESSOR COUNT EACH CHIP FAMILY LEAVES IN STARTING WEIGHTS</text>
+<rect x="30" y="182" width="245" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="208" font-size="16" font-weight="700" fill="#5a6a8a">132 · Hopper</text><text x="44" y="226" font-size="10" fill="#5a6a8a">Hy4-preview, Qwen3.8 (earlier models)</text>
+<rect x="287" y="182" width="245" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="301" y="208" font-size="16" font-weight="700" fill="#b45309">148 · B200/B300</text><text x="301" y="226" font-size="10" fill="#5a6a8a">"L20D" cards in 201 profiler files</text>
+<rect x="544" y="182" width="245" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="558" y="208" font-size="16" font-weight="700" fill="#c0392b">152 · GB200/GB300</text><text x="558" y="226" font-size="10" fill="#5a6a8a">Hy4-flash, Qwen4-35B-A3B (new)</text>
+<text x="30" y="264" font-size="10.5" fill="#3a4a6a">Central scenario: 27,000-40,000 Blackwell GPUs reachable on the mainland, ~126,000 worldwide, ~$12.3B at owner-equivalent cost.</text>
+<text x="30" y="282" font-size="10.5" fill="#3a4a6a">Paratera filing implies ¥4.42M-¥9.90M ($659,000-$1.48M) per server. Other labs flagged: DeepSeek, Moonshot AI, MiniMax, Ant Group.</text>
+<text x="30" y="312" font-size="10" fill="#9a8a7a">Source: Unemployment Labs, Checkpoint Forensics 2 (Dec 12, updated Dec 14, 2026). Region tags are machine names, not site inspections. One linear scale.</text>
+<text x="30" y="328" font-size="10" fill="#9a8a7a">USD at ¥6.71/$ (PBOC central parity, Dec 11, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · TRACEABLE</div>
+        <div class="annotation-card-zh">指纹<span class="annotation-card-en">zhǐwén · fingerprint</span></div>
+        <div class="annotation-card-body">Open weights reveal the chips that seeded them.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · DEC 17 HEARING</div>
+        <div class="annotation-card-zh">出口管制<span class="annotation-card-en">chūkǒu guǎnzhì · export controls</span></div>
+        <div class="annotation-card-body">Senators question Lutnick on Nvidia exports.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · ENFORCEMENT</div>
+        <div class="annotation-card-zh">走私<span class="annotation-card-en">zǒusī · smuggling</span></div>
+        <div class="annotation-card-body">Named labs face US scrutiny and higher chip costs.</div>
+      </div>
+    </div>
+  </div>
+  <!-- STORY 2 -->
+  <div class="story-card">
+    <div class="story-num">STORY 02 · AI &amp; TECH · EMBODIED AI / TACTILE SENSING</div>
+    <div class="story-headline">Daimon Robotics Raises Several Hundred Million Yuan From an Optical-Module Maker and State Energy Capital, Lifting Its Six-Month Total to ¥1 Billion ($149 Million) for Robot Touch</div>
+    <div class="story-insight">
+      <p>Daimon Robotics (戴盟机器人) closed a strategic financing (战略融资) round on Dec 14 from an unnamed optical module (光模块) leader, Hunan Energy Group and others. Its visuo-tactile sensors (视触觉传感器) pack 40,000+ sensing units per square centimetre.</p>
+      <br>
+      <p>Proceeds fund a tactile foundation model and data business. Daimon claims 100,000+ sensors shipped and 300+ customers, naming OpenAI, Figure, Meta and BMW; these figures are self-reported.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> With embodied AI funding down to under a fifth of June's peak, money is concentrating in component and data suppliers that already ship. A large sensor base lets Daimon build touch data for dexterous manipulation that rivals cannot easily copy.</div>
+    <div class="chart-box">
+      <div class="chart-title">Daimon's Round Comes as Embodied AI Funding Falls by More Than 80%</div>
+      <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">CHINA EMBODIED AI FINANCING PER MONTH, ¥ BILLION (IT JUZI)</text>
+<rect x="250" y="42" width="440" height="28" fill="#1a1a2e"/><text x="240" y="60" font-size="11.5" fill="#1a1a2e" text-anchor="end">June 2026 (peak)</text><text x="698" y="61" font-size="12" font-weight="700" fill="#1a1a2e">¥36.72B ($5.47B)</text>
+<rect x="250" y="82" width="81" height="28" fill="#c0392b"/><text x="240" y="100" font-size="11.5" fill="#1a1a2e" text-anchor="end">November 2026</text><text x="339" y="101" font-size="12" font-weight="700" fill="#c0392b">¥6.72B ($1.0B)</text>
+<line x1="250" y1="36" x2="250" y2="116" stroke="#1a1a2e"/>
+<text x="30" y="146" font-size="11" font-weight="700" fill="#5a6a8a">DAIMON ROBOTICS, COMPANY-DISCLOSED</text>
+<rect x="30" y="156" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="182" font-size="16" font-weight="700" fill="#166534">¥1B ($149M)</text><text x="44" y="200" font-size="10" fill="#5a6a8a">raised over six months</text>
+<rect x="222" y="156" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="236" y="182" font-size="16" font-weight="700" fill="#1a1a2e">100,000+</text><text x="236" y="200" font-size="10" fill="#5a6a8a">tactile sensors shipped</text>
+<rect x="414" y="156" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="428" y="182" font-size="16" font-weight="700" fill="#b45309">300+ (50+ abroad)</text><text x="428" y="200" font-size="10" fill="#5a6a8a">customers claimed</text>
+<rect x="606" y="156" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="620" y="182" font-size="16" font-weight="700" fill="#c0392b">+44.7 pts</text><text x="620" y="200" font-size="10" fill="#5a6a8a">π0.5 success with touch data</text>
+<text x="30" y="240" font-size="10.5" fill="#3a4a6a">Rounds: Angel++ &gt;¥100M ($14.9M+), Aug 2025 · China Mobile strategic, Dec 2025 · Series A ¥100M ($14.9M), Jun 2026 · Ant-led, Aug 2026 · Strategic, Dec 2026</text>
+<text x="30" y="258" font-size="10.5" fill="#3a4a6a">Sensor: fingertip size, 3 mm thick, 40,000+ units/cm², 180 Hz. Dataset: 16 industries, 80 scenarios, 2,000+ skills, 10,000 hours open.</text>
+<text x="30" y="288" font-size="10" fill="#9a8a7a">Source: Daimon via NetEase, IT Home, 21st Century Business Herald and Huxiu (Dec 14, 2026); IT Juzi via Issue #207; 36Kr (Jun 2026). One linear scale.</text>
+<text x="30" y="304" font-size="10" fill="#9a8a7a">USD at ¥6.71/$ (PBOC central parity, Dec 11, 2026). Latest round size undisclosed beyond "several hundred million yuan".</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · DATA MOAT</div>
+        <div class="annotation-card-zh">视触觉传感器<span class="annotation-card-en">shì chùjué chuángǎnqì · visuo-tactile sensor</span></div>
+        <div class="annotation-card-body">Installed sensors feed scarce touch data.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · MODEL LAUNCH</div>
+        <div class="annotation-card-zh">灵巧操作<span class="annotation-card-en">língqiǎo cāozuò · dexterous manipulation</span></div>
+        <div class="annotation-card-body">Larger tactile model and agentic framework due.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · SELF-REPORTED</div>
+        <div class="annotation-card-zh">戴盟机器人<span class="annotation-card-en">Dàiméng Jīqìrén · Daimon Robotics</span></div>
+        <div class="annotation-card-body">No revenue, valuation or verified customer list.</div>
+      </div>
+    </div>
+  </div>
+  <!-- STORY 3 -->
+  <div class="story-card">
+    <div class="story-num">STORY 03 · FINANCE &amp; MACRO · CREDIT</div>
+    <div class="story-headline">November Bank Lending Rebounds to ¥220 Billion ($32.8 Billion) on Corporate Borrowing While Households Repay ¥340 Billion ($50.7 Billion) and Loan Growth Hits a Record-Low 4.6%</div>
+    <div class="story-insight">
+      <p>People's Bank of China (中国人民银行) data on Dec 14 showed new loans (新增贷款) of ¥220B ($32.8B), above the ¥145B ($21.6B) poll. Companies borrowed ¥410B ($61.1B) while household loans (居民贷款) fell ¥340B ($50.7B).</p>
+      <br>
+      <p>M2 (广义货币) grew 7.1% and total social financing (社会融资规模) 7.0%. January-November loans are about 24% below last year.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> The beat comes from companies, helped by seasonal factors and targeted lending tools. Households are still repaying, so a rate cut alone will not restore consumer credit and property measures matter more.</div>
+    <div class="chart-box">
+      <div class="chart-title">Companies Swing to Borrowing, Households Keep Repaying</div>
+      <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">MONTHLY CHANGE IN YUAN LOANS, ¥ BILLION (REUTERS CALCULATIONS FROM PBOC DATA)</text>
+<text x="30" y="56" font-size="11.5" font-weight="700" fill="#1a1a2e">Corporate loans</text>
+<rect x="292" y="44" width="128" height="16" fill="#9a8a7a"/><text x="284" y="57" font-size="11" fill="#5a6a8a" text-anchor="end">Oct -160</text>
+<rect x="420" y="64" width="328" height="16" fill="#166534"/><text x="756" y="77" font-size="11" font-weight="700" fill="#166534">Nov +410 ($61.1B)</text>
+<text x="30" y="116" font-size="11.5" font-weight="700" fill="#1a1a2e">Household loans</text>
+<rect x="76" y="104" width="344" height="16" fill="#9a8a7a"/><text x="428" y="117" font-size="11" fill="#5a6a8a">Oct -430</text>
+<rect x="148" y="124" width="272" height="16" fill="#c0392b"/><text x="428" y="137" font-size="11" font-weight="700" fill="#c0392b">Nov -340 ($50.7B)</text>
+<text x="30" y="176" font-size="11.5" font-weight="700" fill="#1a1a2e">Total new loans</text>
+<rect x="420" y="164" width="176" height="16" fill="#1a1a2e"/><text x="604" y="177" font-size="11" font-weight="700" fill="#1a1a2e">Nov +220 ($32.8B) vs poll +145</text>
+<line x1="420" y1="38" x2="420" y2="186" stroke="#1a1a2e"/><text x="420" y="200" font-size="10" fill="#5a6a8a" text-anchor="middle">0</text>
+<text x="30" y="226" font-size="11" font-weight="700" fill="#5a6a8a">NOVEMBER GROWTH RATES AND YEAR TO DATE</text>
+<rect x="30" y="236" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="262" font-size="16" font-weight="700" fill="#c0392b">4.6%</text><text x="44" y="280" font-size="10" fill="#5a6a8a">loan growth y/y, record low</text>
+<rect x="222" y="236" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="236" y="262" font-size="16" font-weight="700" fill="#1a1a2e">7.1% / 4.2%</text><text x="236" y="280" font-size="10" fill="#5a6a8a">M2 / M1 (M1 down from 4.4%)</text>
+<rect x="414" y="236" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="428" y="262" font-size="16" font-weight="700" fill="#b45309">7.0%</text><text x="428" y="280" font-size="10" fill="#5a6a8a">TSF stock, ¥470.67T ($70.1T)</text>
+<rect x="606" y="236" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="620" y="262" font-size="16" font-weight="700" fill="#5a6a8a">¥11.64T</text><text x="620" y="280" font-size="10" fill="#5a6a8a">Jan-Nov loans ($1.73T) vs ¥15.36T</text>
+<text x="30" y="318" font-size="10" fill="#9a8a7a">Source: PBOC data via Reuters (Dec 14, 2026) and Futu. October total was a contraction (third of 2026). One linear scale for loan bars.</text>
+<text x="30" y="334" font-size="10" fill="#9a8a7a">USD at ¥6.71/$ (PBOC central parity, Dec 11, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · FIRMS BORROW</div>
+        <div class="annotation-card-zh">新增贷款<span class="annotation-card-en">xīnzēng dàikuǎn · new loans</span></div>
+        <div class="annotation-card-body">Corporate credit turned positive in November.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · DEC 21 LPR</div>
+        <div class="annotation-card-zh">适度宽松的货币政策<span class="annotation-card-en">shìdù kuānsōng de huòbì zhèngcè · moderately loose monetary policy</span></div>
+        <div class="annotation-card-body">Timing of promised rate and RRR cuts.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · DELEVERAGING</div>
+        <div class="annotation-card-zh">居民贷款<span class="annotation-card-en">jūmín dàikuǎn · household loans</span></div>
+        <div class="annotation-card-body">Second straight monthly fall drags on demand.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #210 · DECEMBER 15, 2026 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.71/$ (PBOC CENTRAL PARITY, DEC 11, 2026)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
