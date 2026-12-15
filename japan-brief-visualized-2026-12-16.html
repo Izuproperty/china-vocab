@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #200 · Wednesday, December 16, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #200 · December 16, 2026</div>
+    <div class="masthead-sub">Sakana Code and a Cheaper Fugu · Renesas Buys Kameyama No. 2 · Food Tax Cut to 1%</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · MODELS</div>
+      <div class="card-num">$1<span class="card-num-unit">/ M input tokens</span></div>
+      <div class="card-label">Fugu Max v2, down from $2 in Sep</div>
+      <div class="card-delta delta-green">Agent open-sourced (Apache 2.0)</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMICONDUCTORS · POWER</div>
+      <div class="card-num">¥85bn<span class="card-num-unit">Kameyama No. 2</span></div>
+      <div class="card-label">Renesas buys Sharp's idle LCD plant</div>
+      <div class="card-delta delta-amber">Transfer Apr 9, 2027</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · FISCAL</div>
+      <div class="card-num">1%<span class="card-num-unit">food tax</span></div>
+      <div class="card-label">Down from 8% for two years from Apr 2027</div>
+      <div class="card-delta delta-red">~¥4.3tn a year to fund</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Sakana AI Open-Sources Its Coding Agent and Halves the Input Price of the Fugu Model That Runs It</div>
+    <div class="story-insight"><p>サカナAI (Sakana Ē-Ai, Sakana AI) released Sakana Code on December 15, a coding agent whose core engine and command-line tool are published on GitHub under the Apache 2.0 licence, together with Fugu Max v2, the paid model that runs inside it. Fugu is an orchestration model. It sends each step of a task to whichever open, closed or Sakana-built model it judges best, and re-routes mid-response when a provider fails. The new version costs $1 per million input tokens and $4.50 per million output tokens on Sakana's 従量課金 (jūryō kakin, pay-per-use) API, down from $2 and $6 for the first Fugu Max in September, so input is half price and output 25% cheaper. Sakana Code ships as a macOS app and a macOS and Linux CLI, with Windows promised later. Sakana says it already uses the agent company-wide for coding, document drafting and research.</p>
+        <br>
+<p>On Sakana's own ベンチマーク (benchimāku, benchmark) runs, averaged over three attempts, Fugu Max v2 scored 72.2% on Terminal-Bench 4.0 at $1.53 a task, against 68.8% and $3.90 for Kimi K3.1 Pro, the best rival in its table. On DeepSWE it scored 85.0% at $0.56 against 79.6% and $6.15 for Gemini 4 Carbon. It lost on three tests: Sakana's internal SWE-Fish 2.0 (80.2% against 83.6% for Gemini 4 Neon), AutomationBench (55.3% against 56.3%) and Terminal-Bench-Science (69.0% against 78.6% for GPT-6.2 Astra). Rival scores come from OpenRouter, Artificial Analysis and Zapier under their own settings, so the table mixes methods. Inside Sakana Code, Fugu averaged 75.4% across five benchmarks at $0.57 a task. The same model scored 73.4% inside the Pi harness and 72.5% inside OpenAI's Codex, and Sakana uses that gap to justify writing its own agent.</p>
+        <br>
+<p>Sakana gives the agent away and charges for the router, so revenue depends on developers keeping Fugu as the default model. Cost per completed task is the selling point: routing easy steps to cheap models lowers the bill even where a frontier model wins on raw score. The release also gives Sakana's industrial deals a product engineers can try. Hitachi will deliver Sakana tools to plant operators (Issue #196), and a small on-premises version of the Sawara model in training is due next spring (Issue #184). Enterprise buyers will hit two limits. Fugu is not offered in the EU or EEA, and Sakana's privacy policy lets it train on API inputs and outputs unless users opt out, a default that banks and defence customers will want changed in contract. A router built on rivals' models also depends on their prices and terms. Sakana last raised at about ¥432 billion post-money (Issue #197), and paid usage of Fugu will give the next round a revenue line to price against.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Sakana AI open-sourced its coding agent and cut Fugu Max v2 to $1 and $4.50 per million tokens, so its revenue now rides on developers paying for the router once the harness is free. Its self-reported scores beat the best rival on Terminal-Bench 4.0 and DeepSWE at a fraction of the cost per task but trail Gemini and GPT on three other tests. No EU service and default training on API data limit adoption abroad, which leaves Japanese enterprise channels such as Hitachi to carry early sales.</div>
+    <div class="chart-box">
+      <div class="chart-title">Cost per task vs best rival (Sakana's table)</div>
+<svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg">
+<line x1="300" y1="20" x2="300" y2="205" stroke="#e8eaf2"/>
+<text x="300" y="222" font-size="10" fill="#5a6a8a" text-anchor="middle">$0</text>
+<line x1="376" y1="20" x2="376" y2="205" stroke="#e8eaf2"/>
+<text x="376" y="222" font-size="10" fill="#5a6a8a" text-anchor="middle">$1</text>
+<line x1="452" y1="20" x2="452" y2="205" stroke="#e8eaf2"/>
+<text x="452" y="222" font-size="10" fill="#5a6a8a" text-anchor="middle">$2</text>
+<line x1="528" y1="20" x2="528" y2="205" stroke="#e8eaf2"/>
+<text x="528" y="222" font-size="10" fill="#5a6a8a" text-anchor="middle">$3</text>
+<line x1="604" y1="20" x2="604" y2="205" stroke="#e8eaf2"/>
+<text x="604" y="222" font-size="10" fill="#5a6a8a" text-anchor="middle">$4</text>
+<line x1="680" y1="20" x2="680" y2="205" stroke="#e8eaf2"/>
+<text x="680" y="222" font-size="10" fill="#5a6a8a" text-anchor="middle">$5</text>
+<line x1="756" y1="20" x2="756" y2="205" stroke="#e8eaf2"/>
+<text x="756" y="222" font-size="10" fill="#5a6a8a" text-anchor="middle">$6</text>
+<line x1="832" y1="20" x2="832" y2="205" stroke="#e8eaf2"/>
+<text x="832" y="222" font-size="10" fill="#5a6a8a" text-anchor="middle">$7</text>
+<text x="20" y="46" font-size="11.5" font-weight="700" fill="#1a1a2e">Terminal-Bench 4.0</text>
+<text x="288" y="46" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Fugu Max v2</text>
+<rect x="300" y="30" width="116" height="24" fill="#3730a3" rx="3"/>
+<text x="424" y="46" font-size="11" font-weight="700" fill="#3730a3">$1.53 per task · score 72.2%</text>
+<text x="288" y="88" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Kimi K3.1 Pro</text>
+<rect x="300" y="72" width="296" height="24" fill="#9aa3c0" rx="3"/>
+<text x="604" y="88" font-size="11" font-weight="700" fill="#5a6a8a">$3.90 per task · score 68.8%</text>
+<text x="20" y="140" font-size="11.5" font-weight="700" fill="#1a1a2e">DeepSWE</text>
+<text x="288" y="140" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Fugu Max v2</text>
+<rect x="300" y="124" width="43" height="24" fill="#3730a3" rx="3"/>
+<text x="351" y="140" font-size="11" font-weight="700" fill="#3730a3">$0.56 per task · score 85.0%</text>
+<text x="288" y="182" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Gemini 4 Carbon</text>
+<rect x="300" y="166" width="467" height="24" fill="#9aa3c0" rx="3"/>
+<text x="759" y="182" font-size="11" font-weight="700" fill="#fff" text-anchor="end">$6.15 per task · score 79.6%</text>
+<text x="300" y="248" font-size="10.5" fill="#5a6a8a">Cost per task, US$. Fugu figures are Sakana runs; rival figures from OpenRouter as cited by Sakana.</text>
+</svg>
+      <div class="chart-note">Source: Sakana AI release, Dec 15, 2026. Self-reported, averaged over three runs.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">従量課金<span class="annotation-card-en">pay-per-use</span></div>
+        <div class="annotation-card-body">Input price halved to $1 per million tokens.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">ベンチマーク<span class="annotation-card-en">benchmark</span></div>
+        <div class="annotation-card-body">Independent scores for Fugu Max v2.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">自社評価<span class="annotation-card-en">in-house evaluation</span></div>
+        <div class="annotation-card-body">Self-run tests; no EU service.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">Renesas Signs a ¥85 Billion Deal for Sharp's Idle Kameyama No. 2 Plant to Make Power Chips for AI Data Centers</div>
+    <div class="story-insight"><p>ルネサスエレクトロニクス (Runesasu Erekutoronikusu, Renesas Electronics) and シャープ (Shāpu, Sharp) signed a 不動産売買契約 (fudōsan baibai keiyaku, real estate purchase agreement) on December 15 under which Renesas will pay ¥85 billion for the land, buildings and facilities of Sharp's Kameyama Plant No. 2 in Mie Prefecture. Sharp completed the site in 2006 as an 液晶工場 (ekishō kōjō, LCD plant) for TV panels. It covers about 120,000 square metres of land with about 310,000 square metres of floor space. Ownership transfers on April 9, 2027. Renesas will refit it for 300mm wafers and start with power MOSFETs and analog parts such as memory interfaces for AI data centers, adding automotive and industrial chips later. The two companies will also explore joint work on next-generation technology. Neither gave a production start date or an equipment budget.</p>
+        <br>
+<p>The price is ¥15 billion above the roughly ¥70 billion Nikkei reported on December 4 (Issue #191). Renesas is buying a finished shell with power, water and large clean floor space in place, which it says lets production start sooner than a new fab. The ¥85 billion buys no tools, and the earlier report put equipment spending at several hundred billion yen on top. CEO Hidetoshi Shibata said Renesas may seek government support for a phased build-out and will keep outside foundries in a hybrid supply model. Demand comes from AI racks moving to higher-voltage power delivery, which adds conversion stages to every server. Renesas said in October that its digital power capacity would rise 2 to 2.5 times from fiscal 2027, and its 59.4% gross margin in July to September gives it room to fund the build (Issue #153).</p>
+        <br>
+<p>For Sharp, the deal is an 資産売却 (shisan baikyaku, asset sale) in its exit from displays, which it describes as an asset-light step to strengthen its finances. A planned transfer of the plant to parent Foxconn fell through earlier this year, so ¥85 billion in cash for an idle panel building is a good result. For Renesas, the risk sits between April 2027 and first output. A クリーンルーム (kurīn rūmu, cleanroom) built for glass panels has to be brought to wafer standards, and automotive-grade parts take long qualification. A subsidy request would put Kameyama in the queue for METI money in the fiscal 2027 budget alongside Rapidus, Micron Hiroshima and TSMC Kumamoto. Old panel sites are turning into the quickest route to AI capacity in Japan because they already have grid connections: KDDI converted Sharp's Sakai LCD plant into an AI data center (Issue #199). Renesas's February results should give a capex figure and a production date.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Renesas will pay ¥85 billion for Sharp's idle Kameyama No. 2 plant and turn it into a 300mm line for power MOSFETs and analog chips for AI data centers, taking ownership on April 9, 2027. The price covers the building only; tools could cost several hundred billion yen more, and Renesas may ask for state support. A capex figure and output date at February results will show how fast the site adds to its 2 to 2.5 times digital power capacity target.</div>
+    <div class="chart-box">
+      <div class="chart-title">Kameyama No. 2: from bid report to output</div>
+<svg viewBox="0 0 860 200" xmlns="http://www.w3.org/2000/svg">
+<line x1="60" y1="90" x2="830" y2="90" stroke="#c7cbe0" stroke-width="3"/>
+<circle cx="80" cy="90" r="8" fill="#5a6a8a"/>
+<text x="80" y="66" font-size="11" font-weight="700" fill="#5a6a8a" text-anchor="middle">Oct 29, 2026</text>
+<text x="80" y="120" font-size="10.5" font-weight="600" fill="#1a1a2e" text-anchor="middle">Q3 results:</text>
+<text x="80" y="136" font-size="10" fill="#5a6a8a" text-anchor="middle">digital power 2-2.5x from FY27</text>
+<circle cx="230" cy="90" r="8" fill="#5a6a8a"/>
+<text x="230" y="66" font-size="11" font-weight="700" fill="#5a6a8a" text-anchor="middle">Dec 4, 2026</text>
+<text x="230" y="120" font-size="10.5" font-weight="600" fill="#1a1a2e" text-anchor="middle">Nikkei: ~¥70bn</text>
+<text x="230" y="136" font-size="10" fill="#5a6a8a" text-anchor="middle">bid reported (#191)</text>
+<circle cx="380" cy="90" r="8" fill="#3730a3"/>
+<text x="380" y="66" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 15, 2026</text>
+<text x="380" y="120" font-size="10.5" font-weight="600" fill="#1a1a2e" text-anchor="middle">¥85bn agreement</text>
+<text x="380" y="136" font-size="10" fill="#5a6a8a" text-anchor="middle">signed with Sharp</text>
+<circle cx="530" cy="90" r="8" fill="#b45309"/>
+<text x="530" y="66" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">Feb 2027</text>
+<text x="530" y="120" font-size="10.5" font-weight="600" fill="#1a1a2e" text-anchor="middle">Results: watch for</text>
+<text x="530" y="136" font-size="10" fill="#5a6a8a" text-anchor="middle">capex and start date</text>
+<circle cx="655" cy="90" r="8" fill="#3730a3"/>
+<text x="655" y="66" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Apr 9, 2027</text>
+<text x="655" y="120" font-size="10.5" font-weight="600" fill="#1a1a2e" text-anchor="middle">Ownership</text>
+<text x="655" y="136" font-size="10" fill="#5a6a8a" text-anchor="middle">transfers to Renesas</text>
+<circle cx="770" cy="90" r="8" fill="#b91c1c"/>
+<text x="770" y="66" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">TBD</text>
+<text x="770" y="120" font-size="10.5" font-weight="600" fill="#1a1a2e" text-anchor="middle">300mm power MOSFET</text>
+<text x="770" y="136" font-size="10" fill="#5a6a8a" text-anchor="middle">and analog output</text>
+<text x="60" y="180" font-size="10.5" fill="#5a6a8a">Site: ~120,000 m² land, ~310,000 m² floor space; LCD plant completed 2006. Tool budget not disclosed.</text>
+</svg>
+      <div class="chart-note">Source: Renesas and Sharp release, Dec 15, 2026; Nikkei, Dec 4; Renesas Q3 results.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">液晶工場<span class="annotation-card-en">LCD plant</span></div>
+        <div class="annotation-card-body">Existing shell speeds Renesas's start.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">クリーンルーム<span class="annotation-card-en">cleanroom</span></div>
+        <div class="annotation-card-body">Capex and output date in February.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">資産売却<span class="annotation-card-en">asset sale</span></div>
+        <div class="annotation-card-body">Tools may add several hundred billion yen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">The Diet Enacts Takaichi's Food Tax Cut to 1% After Overturning a Committee Defeat, Leaving About ¥4.3 Trillion a Year for the Budget to Find</div>
+    <div class="story-insight"><p>The House of Councillors voted 126 to 117 on December 14 to cut the consumption tax on 食料品 (shokuryōhin, food products) and non-alcoholic drinks to 1% from 8% for two years from April 1, 2027. The 本会議 (honkaigi, plenary session) vote overturned a 委員会否決 (iinkai hiketsu, committee rejection) days earlier, the first time since 1979 that the chamber has passed a government bill its committee voted down. The ruling coalition lacks an upper house majority and needed independents and some opposition members. Restaurant meals stay at 10%. It is the first cut to the consumption tax since its introduction in 1989. 高市早苗 (Takaichi Sanae, Prime Minister Sanae Takaichi) proposed the cut in January and campaigned on it in the February election.</p>
+        <br>
+<p>The cut costs about ¥4.3 trillion a year in central and local revenue by Asahi's count, or about ¥4 trillion nationally by Reuters', and comes with a 給付金 (kyūfukin, cash benefit) program of about ¥600 billion a year for some 34 million low- and middle-income people, paying up to ¥25,000 each. Takaichi has promised no deficit-covering bonds. Finance Minister 片山さつき (Katayama Satsuki, Satsuki Katayama) says the funding is secure and cites more than ¥1 trillion of non-tax revenue from spending reviews, and the government also points to higher tax receipts and the surplus in the foreign exchange special account (Issue #192). The amounts will appear only when the fiscal 2027 budget and bond issuance plan are set by the end of December. The law has no extension clause, and the rate is due back at 8% in April 2029, nine months after the July 2028 upper house election.</p>
+        <br>
+<p>The measure will pull measured inflation down from April. The BOJ's October Outlook Report estimated it would take about 1.3 points off fiscal 2027 core CPI, and Daiwa Institute of Research puts the headline effect at 1.4 points. In a Nikkei and JCER survey, 68% of economists did not expect shelf prices to fall by the full amount and only 6% expected one-for-one pass-through, so households may gain less than the CPI drop suggests. Headline inflation could dip below 2% in fiscal 2027 while wages and firms' 2.5% price expectations in the Tankan stay firm (Issue #199), and the BOJ has signalled it watches underlying inflation, so a tax-driven fall should not stop further hikes. The bond market's test is the end-December budget. If one-off forex-account money fills most of the gap, the government has to find it again for the second year, and long-dated JGB buyers will ask for more yield. With the yen near ¥162 and a BOJ hike to 1.5% expected on Friday, any sign of hidden borrowing would cost more than usual.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Japan enacted a two-year cut in the food consumption tax to 1% from April 2027 that costs about ¥4.3 trillion a year plus ¥600 billion in cash benefits, with no deficit bonds promised and the funding still to be set in the budget due by end-December. The cut takes 1.3 to 1.4 points off measured inflation in fiscal 2027, which the BOJ can look through because it targets underlying inflation. Reliance on one-off forex-account money in the budget would push up long JGB yields.</div>
+    <div class="chart-box">
+      <div class="chart-title">Consumption tax on food and non-alcoholic drinks</div>
+<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
+<line x1="80" y1="190" x2="810" y2="190" stroke="#e8eaf2"/>
+<text x="70" y="194" font-size="10" fill="#5a6a8a" text-anchor="end">0%</text>
+<line x1="80" y1="158" x2="810" y2="158" stroke="#e8eaf2"/>
+<text x="70" y="162" font-size="10" fill="#5a6a8a" text-anchor="end">2%</text>
+<line x1="80" y1="126" x2="810" y2="126" stroke="#e8eaf2"/>
+<text x="70" y="130" font-size="10" fill="#5a6a8a" text-anchor="end">4%</text>
+<line x1="80" y1="94" x2="810" y2="94" stroke="#e8eaf2"/>
+<text x="70" y="98" font-size="10" fill="#5a6a8a" text-anchor="end">6%</text>
+<line x1="80" y1="62" x2="810" y2="62" stroke="#e8eaf2"/>
+<text x="70" y="66" font-size="10" fill="#5a6a8a" text-anchor="end">8%</text>
+<line x1="80" y1="30" x2="810" y2="30" stroke="#e8eaf2"/>
+<text x="70" y="34" font-size="10" fill="#5a6a8a" text-anchor="end">10%</text>
+<polyline points="90,30 800,30" fill="none" stroke="#9aa3c0" stroke-width="2" stroke-dasharray="5,4"/>
+<text x="800" y="22" font-size="10.5" fill="#5a6a8a" text-anchor="end">Restaurant meals and standard rate: 10%</text>
+<polyline points="90,62 330,62 330,174 620,174 620,62 800,62" fill="none" stroke="#3730a3" stroke-width="3"/>
+<text x="210" y="54" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Food 8%</text>
+<text x="475" y="166" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Food 1% (Apr 2027-Mar 2029)</text>
+<text x="710" y="54" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Back to 8% (scheduled)</text>
+<text x="330" y="210" font-size="10.5" fill="#5a6a8a" text-anchor="middle">Apr 2027</text>
+<text x="620" y="210" font-size="10.5" fill="#5a6a8a" text-anchor="middle">Apr 2029</text>
+<text x="530" y="210" font-size="10.5" fill="#b91c1c" text-anchor="middle">Jul 2028: upper house election</text>
+<text x="90" y="238" font-size="10.5" fill="#1a1a2e">Cost ~¥4.3tn/yr + ¥600bn cash benefits · CPI effect FY2027: BOJ -1.3pt core, Daiwa -1.4pt headline</text>
+</svg>
+      <div class="chart-note">Source: Diet vote Dec 14, 2026 (Reuters, Kyodo); BOJ October Outlook Report; Daiwa Institute of Research.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">給付金<span class="annotation-card-en">cash benefit</span></div>
+        <div class="annotation-card-body">¥600bn a year for 34 million people.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">本会議<span class="annotation-card-en">plenary session</span></div>
+        <div class="annotation-card-body">Funding detail in the late-December budget.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">食料品<span class="annotation-card-en">food products</span></div>
+        <div class="annotation-card-body">¥4.3tn a year gap; extension risk in 2028.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #200 · DECEMBER 16, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
