@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #201 · Thursday, December 17, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #201 · December 17, 2026</div>
+    <div class="masthead-sub">OpenAI Signs a Cyber Memorandum With Tokyo · SK hynix Eyes Miyagi · November Trade Deficit ¥1.22tn</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · CYBER</div>
+      <div class="card-num">$5m<span class="card-num-unit">API credits</span></div>
+      <div class="card-label">OpenAI Daybreak for regional banks and hospitals</div>
+      <div class="card-delta delta-green">NCO memorandum signed Dec 15</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMICONDUCTORS · MEMORY</div>
+      <div class="card-num">1st<span class="card-num-unit">Japan plant</span></div>
+      <div class="card-label">SK hynix back-end site weighed in Miyagi</div>
+      <div class="card-delta delta-amber">Several ¥100bn; details 2027</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · TRADE</div>
+      <div class="card-num">-¥1.22tn<span class="card-num-unit">Nov balance</span></div>
+      <div class="card-label">Exports +11.5% value, -1.3% volume</div>
+      <div class="card-delta delta-red">Double the ¥602bn forecast</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Japan's Cyber Office Signs OpenAI to Share Zero-Day Flaws and Train Its Staff, and OpenAI Offers $5 Million in Credits to Regional Banks and Hospitals</div>
+    <div class="story-insight"><p>国家サイバー統括室 (Kokka Saibā Tōkatsu-shitsu, National Cybersecurity Office) signed a 協力覚書 (kyōryoku oboegaki, memorandum of cooperation) with OpenAI on December 15, after cybersecurity minister 古川俊治 (Furukawa Toshiharu, Toshiharu Furukawa) met OpenAI chief strategy officer Jason Kwon at the Digital Agency in Tokyo. The memorandum has three parts. OpenAI will pass the government what it learns about attackers misusing AI and any ゼロデイ脆弱性 (zero-dei zeijakusei, zero-day vulnerability) it finds, meaning a flaw the software's developer has not yet identified. OpenAI staff will train the office's practitioners in AI-assisted defence, and the two sides will consider sending experts to each other. A joint pilot follows, and its results go to other ministries and to critical infrastructure operators. The document has no 法的拘束力 (hōteki kōsokuryoku, legal binding force), and neither side disclosed a budget.</p>
+        <br>
+<p>Kwon also brought OpenAI's Daybreak for Frontline Defenders program to Japan. It will hand out about $5 million in API credits, starting with 地域金融機関 (chiiki kin'yū kikan, regional financial institutions) and hospitals that lack security staff or money, and OpenAI says it will add expert support for government and public bodies from 2027. The memorandum builds on the Japan Cyber Action Plan and the AI safety memorandum with the Japan AI Safety Institute that OpenAI announced in May. Tokyo has been lining up this kind of access since summer. Government systems have used Anthropic's Mythos since June, officials asked Anthropic and OpenAI for wider access to vulnerability-finding models on October 30 (Issue #156), and Google promised early access to its cyber models on November 16 (Issue #171). The emergency cyber package adopted in November told METI to work with advanced AI developers of friendly nations (Issue #161), and the December 15 signing puts that instruction into a document with OpenAI.</p>
+        <br>
+<p>Japan gets early warning on flaws in systems that banks, utilities and agencies run, at little cost to the budget, because the model vendors pay for the work in credits and staff time. OpenAI gets a working relationship with the officials drafting the 2027 amendment to the AI Promotion Act, which would require advanced AI providers to report exploitable flaws and add penalties for those that do not (Issue #183). Signing voluntary terms first gives it a say in how that duty is written. The credits also open a door to regional lenders and hospitals, where US rivals are already selling, such as Anthropic at Dai-ichi Life (Issue #190). Domestic security firms such as NEC, Fujitsu and GMO Cybersecurity by Ierae sell testing and response work that frontier models now do faster, and a direct line from model vendor to government pushes them toward deployment and incident handling. The memorandum leaves disclosure open. Japan already routes flaw reports to software makers through IPA and JPCERT/CC, and the text does not say whether OpenAI's findings go through that channel. If the government holds them first, vendors get less time to patch.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Japan's cyber office signed a non-binding agreement for OpenAI to share zero-day flaws and AI-misuse intelligence, train its staff and run a pilot for critical infrastructure, and OpenAI added about $5 million of API credits for regional banks and hospitals. Tokyo now has cyber-model arrangements with OpenAI, Anthropic and Google ahead of a 2027 bill that would make flaw reporting mandatory. Domestic security integrators lose some detection work to the model vendors and keep deployment and response.</div>
+    <div class="chart-box">
+      <div class="chart-title">Japan's cyber-AI arrangements in 2026</div>
+<svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg">
+<line x1="40" y1="100" x2="830" y2="100" stroke="#c7cbe0" stroke-width="3"/>
+<circle cx="70" cy="100" r="7" fill="#5a6a8a"/>
+<text x="70" y="78" font-size="11" font-weight="700" fill="#5a6a8a" text-anchor="middle">May 2026</text>
+<text x="70" y="128" font-size="10" font-weight="600" fill="#1a1a2e" text-anchor="middle">OpenAI Japan</text>
+<text x="70" y="142" font-size="9.5" fill="#5a6a8a" text-anchor="middle">Cyber Action Plan</text>
+<circle cx="174" cy="100" r="7" fill="#5a6a8a"/>
+<text x="174" y="122" font-size="11" font-weight="700" fill="#5a6a8a" text-anchor="middle">Jun 2026</text>
+<text x="174" y="46" font-size="10" font-weight="600" fill="#1a1a2e" text-anchor="middle">Anthropic Mythos</text>
+<text x="174" y="60" font-size="9.5" fill="#5a6a8a" text-anchor="middle">access begins</text>
+<circle cx="279" cy="100" r="7" fill="#5a6a8a"/>
+<text x="279" y="78" font-size="11" font-weight="700" fill="#5a6a8a" text-anchor="middle">Oct 30</text>
+<text x="279" y="128" font-size="10" font-weight="600" fill="#1a1a2e" text-anchor="middle">Tokyo asks for</text>
+<text x="279" y="142" font-size="9.5" fill="#5a6a8a" text-anchor="middle">wider access (#156)</text>
+<circle cx="383" cy="100" r="7" fill="#5a6a8a"/>
+<text x="383" y="122" font-size="11" font-weight="700" fill="#5a6a8a" text-anchor="middle">Nov 6</text>
+<text x="383" y="46" font-size="10" font-weight="600" fill="#1a1a2e" text-anchor="middle">Emergency cyber</text>
+<text x="383" y="60" font-size="9.5" fill="#5a6a8a" text-anchor="middle">package (#161)</text>
+<circle cx="487" cy="100" r="7" fill="#5a6a8a"/>
+<text x="487" y="78" font-size="11" font-weight="700" fill="#5a6a8a" text-anchor="middle">Nov 16</text>
+<text x="487" y="128" font-size="10" font-weight="600" fill="#1a1a2e" text-anchor="middle">Google cyber-model</text>
+<text x="487" y="142" font-size="9.5" fill="#5a6a8a" text-anchor="middle">early access (#171)</text>
+<circle cx="591" cy="100" r="7" fill="#b91c1c"/>
+<text x="591" y="122" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">Nov 27</text>
+<text x="591" y="46" font-size="10" font-weight="600" fill="#1a1a2e" text-anchor="middle">AI-law draft adds</text>
+<text x="591" y="60" font-size="9.5" fill="#5a6a8a" text-anchor="middle">flaw-report duty (#183)</text>
+<circle cx="696" cy="100" r="9" fill="#3730a3"/>
+<text x="696" y="78" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 15</text>
+<text x="696" y="128" font-size="10" font-weight="600" fill="#1a1a2e" text-anchor="middle">NCO-OpenAI MoC</text>
+<text x="696" y="142" font-size="9.5" fill="#5a6a8a" text-anchor="middle">+ $5m Daybreak credits</text>
+<circle cx="800" cy="100" r="7" fill="#b45309"/>
+<text x="800" y="122" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">2027</text>
+<text x="800" y="46" font-size="10" font-weight="600" fill="#1a1a2e" text-anchor="middle">AI-law bill to Diet;</text>
+<text x="800" y="60" font-size="9.5" fill="#5a6a8a" text-anchor="middle">OpenAI public-sector aid</text>
+<text x="40" y="200" font-size="10.5" fill="#5a6a8a">Japan government arrangements with frontier AI developers on cyber defence, 2026. Red: regulatory step. Indigo: today's story.</text>
+</svg>
+      <div class="chart-note">Source: NCO and OpenAI, Dec 15, 2026; Japan Brief Issues #156, #161, #171, #183; ITmedia AI+.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">ゼロデイ脆弱性<span class="annotation-card-en">zero-day vulnerability</span></div>
+        <div class="annotation-card-body">Flaws shared before vendors know of them.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">協力覚書<span class="annotation-card-en">memorandum of cooperation</span></div>
+        <div class="annotation-card-body">Pilot results and the 2027 AI-law bill.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">法的拘束力<span class="annotation-card-en">legal binding force</span></div>
+        <div class="annotation-card-body">Non-binding; disclosure route unstated.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">SK hynix Weighs a Back-End Chip Plant Worth Several Hundred Billion Yen in Miyagi, Which Would Be Its First Production Site in Japan</div>
+    <div class="story-insight"><p>SKハイニックス (Esukei Hainikkusu, SK hynix) is weighing a 後工程 (atokōtei, back-end process) plant in 宮城県 (Miyagi-ken, Miyagi Prefecture) that would dice finished wafers into chips, package them and test them, Nikkei reported on December 15. It would be the Korean memory maker's first 生産拠点 (seisan kyoten, production base) in Japan. Nikkei put the cost at several hundred billion yen and said SK hynix has discussed the plan with the Korean and Japanese governments and may announce details in 2027. Before building, the company is considering a 研究拠点 (kenkyū kyoten, research base) near Tokyo and hiring Japanese engineers. Its official position is that additional production bases are 検討中 (kentō-chū, under consideration) and nothing is finalized, the line it gave the Korea Exchange in August and September after The Hankyoreh reported it was weighing a full memory fab in Miyagi (Issue #85).</p>
+        <br>
+<p>The likely site is the Second Sendai Northern Core 工業団地 (kōgyō danchi, industrial park) in Ohira village, where Miyagi has set aside about 300,000 square metres for chip plants and is upgrading water supply. Taiwan's PSMC and SBI Holdings planned a foundry there and dropped it in 2024, so the prefecture has had prepared land and no tenant. Nikkei said Miyagi beat other candidates because of its cluster of equipment and materials suppliers, including Tokyo Electron's plant in neighbouring Taiwa town, and research around Tohoku University. Back-end work also avoids objections in Seoul to core memory technology leaving Korea, which is why a Japanese wafer fab remains unlikely. Korean industry sources told the Seoul Economic Daily they expect an advanced packaging line for HBM, the stacked memory sold with Nvidia's AI accelerators. Nikkei did not name the product.</p>
+        <br>
+<p>HBM output depends on packaging as much as on wafers, because each stack has to be bonded, moulded and tested, and yields at that stage set how many accelerators ship. SK hynix is already building packaging capacity outside Korea. It broke ground on a $3.87 billion advanced packaging plant in Indiana in August and plans a conventional packaging plant in Malaysia for 2028, while its main HBM back-end expansion is the 19 trillion won P&T7 complex in Cheongju. A Miyagi line would put a large HBM customer next to Japanese makers of back-end tools and materials, such as Disco for dicing and grinding, Advantest for memory testers and Resonac for packaging materials. It would also add to SK hynix's ties with Japan beyond its indirect stake of about 14.1% in Kioxia (Issue #176). A subsidy request would join Micron Hiroshima, TSMC Kumamoto and Rapidus in METI's queue for the fiscal 2027 budget. The plan still needs Seoul's acceptance of HBM work moving abroad, so the 2027 announcement Nikkei expects is the test of whether it happens.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Nikkei reports SK hynix is weighing a back-end plant worth several hundred billion yen in Miyagi, its first production site in Japan, with details possibly announced in 2027; the company says nothing is decided. A packaging line, which Korean sources expect to serve HBM, would give Japanese back-end tool and materials makers such as Disco, Advantest and Resonac a large customer nearby. Seoul's tolerance for HBM work moving abroad and any METI subsidy request will decide whether the plant gets built.</div>
+    <div class="chart-box">
+      <div class="chart-title">SK hynix back-end and packaging footprint</div>
+<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="24" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">SITE</text>
+<text x="200" y="24" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">LOCATION</text>
+<text x="330" y="24" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">WORK</text>
+<text x="540" y="24" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">INVESTMENT</text>
+<text x="660" y="24" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">STATUS</text>
+<line x1="20" y1="34" x2="840" y2="34" stroke="#e8eaf2"/>
+<text x="30" y="70" font-size="11.5" font-weight="700" fill="#1a1a2e">Cheongju P&amp;T7</text>
+<text x="200" y="70" font-size="11" fill="#3a4a6a">Korea</text>
+<text x="330" y="70" font-size="11" fill="#3a4a6a">HBM back-end</text>
+<text x="540" y="70" font-size="11" font-weight="600" fill="#1a1a2e">19tn won</text>
+<text x="660" y="70" font-size="10.5" fill="#5a6a8a">Target 2027</text>
+<line x1="20" y1="88" x2="840" y2="88" stroke="#e8eaf2"/>
+<text x="30" y="112" font-size="11.5" font-weight="700" fill="#1a1a2e">West Lafayette</text>
+<text x="200" y="112" font-size="11" fill="#3a4a6a">Indiana, US</text>
+<text x="330" y="112" font-size="11" fill="#3a4a6a">Advanced packaging + R&amp;D</text>
+<text x="540" y="112" font-size="11" font-weight="600" fill="#1a1a2e">$3.87bn</text>
+<text x="660" y="112" font-size="10.5" fill="#5a6a8a">Broke ground Aug 2026</text>
+<line x1="20" y1="130" x2="840" y2="130" stroke="#e8eaf2"/>
+<text x="30" y="154" font-size="11.5" font-weight="700" fill="#1a1a2e">Malaysia</text>
+<text x="200" y="154" font-size="11" fill="#3a4a6a">Southeast Asia</text>
+<text x="330" y="154" font-size="11" fill="#3a4a6a">Conventional packaging</text>
+<text x="540" y="154" font-size="11" font-weight="600" fill="#1a1a2e">Not disclosed</text>
+<text x="660" y="154" font-size="10.5" fill="#5a6a8a">Target 2028</text>
+<line x1="20" y1="172" x2="840" y2="172" stroke="#e8eaf2"/>
+<rect x="20" y="172" width="820" height="36" fill="#e0e7ff" rx="4"/>
+<text x="30" y="196" font-size="11.5" font-weight="700" fill="#3730a3">Miyagi (Ohira)</text>
+<text x="200" y="196" font-size="11" fill="#3a4a6a">Japan</text>
+<text x="330" y="196" font-size="11" fill="#3a4a6a">Back-end; HBM expected</text>
+<text x="540" y="196" font-size="11" font-weight="600" fill="#3730a3">Several ¥100bn</text>
+<text x="660" y="196" font-size="10.5" fill="#b45309">Under consideration; details 2027</text>
+<line x1="20" y1="214" x2="840" y2="214" stroke="#e8eaf2"/>
+<text x="30" y="240" font-size="10.5" fill="#5a6a8a">SK hynix back-end and packaging sites. Miyagi figures are Nikkei's report; the company says nothing is finalized.</text>
+</svg>
+      <div class="chart-note">Source: Nikkei, Dec 15, 2026; Seoul Economic Daily; SK hynix disclosures.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">工業団地<span class="annotation-card-en">industrial park</span></div>
+        <div class="annotation-card-body">300,000 m² ready in Ohira village.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">研究拠点<span class="annotation-card-en">research base</span></div>
+        <div class="annotation-card-body">Tokyo research site and 2027 announcement.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">検討中<span class="annotation-card-en">under consideration</span></div>
+        <div class="annotation-card-body">Unconfirmed; Seoul may resist HBM moving out.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">November Exports Miss at 11.5% and Fall 1.3% by Volume, and a Record Crude Price Pushes the Trade Deficit to ¥1.22 Trillion, Double the Forecast</div>
+    <div class="story-insight"><p>Japan's exports rose 11.5% from a year earlier in November to ¥10.83 trillion, the slowest gain since February and well short of the 15.1% 市場予想 (shijō yosō, market forecast), the 財務省 (Zaimushō, Ministry of Finance) said on December 16. Imports rose 27.5% against a 25.7% forecast, and the trade balance swung to a deficit of ¥1.22 trillion from a ¥261.2 billion surplus a year earlier. Economists had expected ¥602.1 billion, so the 赤字幅 (akajihaba, size of the deficit) came in at twice the forecast. It was the seventh monthly deficit in a row and the widest since January 2025. Exports to North America rose 6.8% after 24% in October, Western Europe slowed to 2.5% from 21.9%, and shipments to China rose 8.8%.</p>
+        <br>
+<p>Quantities fell. 輸出数量 (yushutsu sūryō, export volume) dropped 1.3%, the first decline in nine months, as car shipments to the US pulled back after a strong October and the lift from lower US tariffs faded. Semiconductor exports rose 47.2% on AI demand and supplied much of the gain in value, which ties the export line to chip prices. Bank of America's Izumi Devalier said a correction in memory prices would hit nominal exports. On the import side, crude volume rose 1% but its value rose 84%, and the 原油輸入価格 (gen'yu yunyū kakaku, crude oil import price) hit a record ¥125,120 per kilolitre because of the weak yen, higher freight and insurance, and purchases from replacement suppliers since the Iran war. Semiconductor imports rose 58.3%.</p>
+        <br>
+<p>A worse trade position strengthens the case for Friday's BOJ hike. Import costs are feeding inflation: wholesale prices rose 7.7% in November with import prices up 28% (Issue #195), and Takeshi Minami of Norinchukin Research Institute expects inflationary pressure to persist in the coming months. A move to 1.5% is mostly priced (Issue #191), so the larger effect is on the yen. A bigger goods deficit means more yen sold to pay for oil, with the currency near ¥161.8 per dollar and Finance Minister Katayama already warning of decisive action (Issue #187). Falling volumes also point to little help from net exports in October to December GDP, after the 0.8% annualized contraction in July to September (Issue #193). For equities, export growth now rests on one product group. Kioxia fell 4.8% on December 16 as chip shares sold off, and if memory prices turn, the export figures lose their main support while the oil bill stays high.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> November exports rose 11.5% in value but fell 1.3% in volume, and a record crude import price pushed the trade deficit to ¥1.22 trillion, double the forecast. A 47.2% rise in chip exports now carries the export figures, which exposes them to any fall in memory prices. Imported inflation and yen selling to pay for oil support the BOJ's expected move to 1.5% on Friday and keep the yen under pressure near 162.</div>
+    <div class="chart-box">
+      <div class="chart-title">November trade: value up, volume down</div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="220" y1="14" x2="220" y2="250" stroke="#e8eaf2"/>
+<line x1="340" y1="14" x2="340" y2="250" stroke="#e8eaf2"/>
+<line x1="460" y1="14" x2="460" y2="250" stroke="#e8eaf2"/>
+<line x1="580" y1="14" x2="580" y2="250" stroke="#e8eaf2"/>
+<line x1="700" y1="14" x2="700" y2="250" stroke="#e8eaf2"/>
+<line x1="820" y1="14" x2="820" y2="250" stroke="#e8eaf2"/>
+<text x="280" y="266" font-size="10" fill="#5a6a8a" text-anchor="middle">0%</text>
+<text x="400" y="266" font-size="10" fill="#5a6a8a" text-anchor="middle">20%</text>
+<text x="520" y="266" font-size="10" fill="#5a6a8a" text-anchor="middle">40%</text>
+<text x="640" y="266" font-size="10" fill="#5a6a8a" text-anchor="middle">60%</text>
+<text x="760" y="266" font-size="10" fill="#5a6a8a" text-anchor="middle">80%</text>
+<line x1="280" y1="14" x2="280" y2="250" stroke="#9aa3c0"/>
+<text x="208" y="38" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Exports (value)</text>
+<rect x="280" y="22" width="69" height="24" fill="#3730a3" rx="3"/>
+<text x="379" y="38" font-size="11" font-weight="700" fill="#3730a3">+11.5% · forecast 15.1%</text>
+<line x1="371" y1="19" x2="371" y2="49" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="3,2"/>
+<text x="208" y="76" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Export volume</text>
+<rect x="272" y="60" width="8" height="24" fill="#b91c1c" rx="3"/>
+<text x="288" y="76" font-size="11" font-weight="700" fill="#b91c1c">-1.3%</text>
+<text x="208" y="114" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Chip exports</text>
+<rect x="280" y="98" width="283" height="24" fill="#3730a3" rx="3"/>
+<text x="571" y="114" font-size="11" font-weight="700" fill="#3730a3">+47.2%</text>
+<text x="208" y="152" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Imports (value)</text>
+<rect x="280" y="136" width="165" height="24" fill="#b45309" rx="3"/>
+<text x="453" y="152" font-size="11" font-weight="700" fill="#b45309">+27.5% · forecast 25.7%</text>
+<line x1="434" y1="133" x2="434" y2="163" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="3,2"/>
+<text x="208" y="190" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Chip imports</text>
+<rect x="280" y="174" width="350" height="24" fill="#b45309" rx="3"/>
+<text x="638" y="190" font-size="11" font-weight="700" fill="#b45309">+58.3%</text>
+<text x="208" y="228" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Crude imports (value)</text>
+<rect x="280" y="212" width="504" height="24" fill="#b45309" rx="3"/>
+<text x="792" y="228" font-size="11" font-weight="700" fill="#b45309">+84.0%</text>
+<text x="20" y="290" font-size="10.5" fill="#5a6a8a">November 2026, change from a year earlier. Dashed marks: Reuters poll forecast. Trade balance: -¥1.22tn vs -¥602.1bn forecast.</text>
+</svg>
+      <div class="chart-note">Source: Ministry of Finance provisional trade statistics, Dec 16, 2026; Reuters; CNBC.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">輸出数量<span class="annotation-card-en">export volume</span></div>
+        <div class="annotation-card-body">Chip exports up 47.2% in value.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">赤字幅<span class="annotation-card-en">size of the deficit</span></div>
+        <div class="annotation-card-body">BOJ decision Friday; yen near 162.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">原油輸入価格<span class="annotation-card-en">crude oil import price</span></div>
+        <div class="annotation-card-body">Record ¥125,120/kl; volumes down 1.3%.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #201 · DECEMBER 17, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
