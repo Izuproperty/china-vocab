@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #213 · December 18, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .grid-4 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .grid-4, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #213 · December 18, 2026</div>
+    <div class="masthead-sub">Tencent and Alibaba Eye US Data Centres · CXMT Takes 3% of ZTE · Guangzhou State Firms Defer Bonds as LGFV Issuance Falls 32.6%</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · COMPUTE ACCESS</div>
+      <div class="card-num">38<span class="card-num-unit">%</span></div>
+      <div class="card-label">Estimated share of China's AI compute from smuggled chips at end-2026 (Center for Technology and Statecraft)</div>
+      <div class="card-delta delta-red">US remote-rental route under review</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · MEMORY</div>
+      <div class="card-num">3<span class="card-num-unit">% of ZTE</span></div>
+      <div class="card-label">CXMT stake via 147.94M new H shares at HK$17.87, raising HK$2.64B ($340M)</div>
+      <div class="card-delta delta-amber">HKEX approval due Dec 31</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE &amp; MACRO · CREDIT</div>
+      <div class="card-num">-32.6<span class="card-num-unit">%</span></div>
+      <div class="card-label">November LGFV bond issuance y/y, to ¥136.8B ($20.4B); record 10 cancelled sales</div>
+      <div class="card-delta delta-red">AA yields +63bp vs Oct</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <!-- STORY 1 -->
+  <div class="story-card">
+    <div class="story-num">STORY 01 · AI &amp; TECH · COMPUTE ACCESS / EXPORT CONTROLS</div>
+    <div class="story-headline">Tencent and Alibaba Explore Renting Advanced Compute Inside US Data Centres After Washington Narrowed the Southeast Asia Route, Reuters Reports</div>
+    <div class="story-insight">
+      <p>Tencent (腾讯) and Alibaba (阿里巴巴) have each looked at renting computing power (算力) inside the US via remote access (远程访问), Reuters reported Dec 16. Renting on US soil is still legal; a November rule capped what overseas data centres can sell Chinese buyers.</p>
+      <br>
+      <p>Smuggled chips (走私芯片) are estimated at 38% of China's AI compute by end-2026. Megaspeed logged $13.3B in controlled Nvidia contracts; it and an Alibaba unit joined the Entity List (实体清单) in November. Congress is drafting a remote-access ban.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> US rentals would give Tencent and Alibaba lawful frontier compute in the short run, but Congress is already moving to close the channel, so investors should not treat it as durable capacity in 2027 capex models.</div>
+    <div class="chart-box">
+      <div class="chart-title">Where China's AI Compute Comes From, End-2026 Estimate</div>
+      <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">SHARE OF CHINA'S AI COMPUTING CAPACITY BY SOURCE</text>
+<rect x="250" y="40" width="380" height="26" fill="#c0392b"/><text x="240" y="58" font-size="11.5" fill="#1a1a2e" text-anchor="end">Smuggled chips</text><text x="638" y="58" font-size="12" font-weight="700" fill="#c0392b">38%</text>
+<rect x="250" y="74" width="200" height="26" fill="#b45309"/><text x="240" y="92" font-size="11.5" fill="#1a1a2e" text-anchor="end">Legal imports</text><text x="458" y="92" font-size="12" font-weight="700" fill="#b45309">~20%</text>
+<rect x="250" y="108" width="420" height="26" fill="#9a8a7a"/><text x="240" y="126" font-size="11.5" fill="#1a1a2e" text-anchor="end">Remainder (incl. domestic)</text><text x="678" y="126" font-size="12" font-weight="700" fill="#5a6a8a">~42%</text>
+<line x1="250" y1="34" x2="250" y2="140" stroke="#1a1a2e"/>
+<text x="250" y="156" font-size="9.5" fill="#9a8a7a">Remainder derived as 100% minus the two reported shares</text>
+<text x="30" y="188" font-size="11" font-weight="700" fill="#5a6a8a">ENFORCEMENT AND WORKAROUNDS</text>
+<rect x="30" y="200" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="226" font-size="16" font-weight="700" fill="#c0392b">$13.3B</text><text x="44" y="244" font-size="10" fill="#5a6a8a">Megaspeed controlled contracts</text>
+<rect x="222" y="200" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="236" y="226" font-size="16" font-weight="700" fill="#1a1a2e">7 firms</text><text x="236" y="244" font-size="10" fill="#5a6a8a">Entity List adds, November</text>
+<rect x="414" y="200" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="428" y="226" font-size="16" font-weight="700" fill="#b45309">~25</text><text x="428" y="244" font-size="10" fill="#5a6a8a">US export officers abroad</text>
+<rect x="606" y="200" width="180" height="56" rx="4" fill="#fff" stroke="#c0392b"/><text x="620" y="226" font-size="16" font-weight="700" fill="#166534">Legal</text><text x="620" y="244" font-size="10" fill="#5a6a8a">US-soil rental, for now</text>
+<text x="30" y="284" font-size="10.5" fill="#3a4a6a">New smuggling routes reported via Poland, Eastern Europe and South Korea · Blackwell chips advertised in Hong Kong and Shenzhen</text>
+<text x="30" y="322" font-size="10" fill="#9a8a7a">Source: Reuters via Entrepreneur Asia Pacific, WinBuzzer (Dec 16-17, 2026); Center for Technology and Statecraft estimate.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · LAWFUL ROUTE</div>
+        <div class="annotation-card-zh">远程访问<span class="annotation-card-en">yuǎnchéng fǎngwèn · remote access</span></div>
+        <div class="annotation-card-body">US-soil rental is legal today.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · CONGRESS</div>
+        <div class="annotation-card-zh">算力<span class="annotation-card-en">suànlì · computing power</span></div>
+        <div class="annotation-card-body">Remote-access ban in drafting.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · ENFORCEMENT</div>
+        <div class="annotation-card-zh">走私芯片<span class="annotation-card-en">zǒusī xīnpiàn · smuggled chips</span></div>
+        <div class="annotation-card-body">38% reliance invites tighter controls.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY 2 -->
+  <div class="story-card">
+    <div class="story-num">STORY 02 · AI &amp; TECH · CHIPS / MEMORY</div>
+    <div class="story-headline">CXMT Buys 3% of ZTE for HK$2.64 Billion ($340 Million), Tying China's Largest DRAM Maker to a Server Supplier Whose Computing Revenue Grew More Than 70%</div>
+    <div class="story-insight">
+      <p>ZTE (中兴通讯) will place 147.94M new H shares with CXMT (长鑫存储) at HK$17.87, about 5% below the prior close. The placement (配售) raises HK$2.64B ($340M), all for computing products (算力产品). ZTE's computing revenue grew 70%+ in 9M 2026 to 38% of sales.</p>
+      <br>
+      <p>Alibaba, ByteDance and Tencent are pushing Samsung and SK Hynix to cut multiyear memory volumes and are renegotiating with CXMT and YMTC, weeks after seeking long-term supply agreements (长期供货协议) to 2035.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> CXMT is buying a dependable server-DRAM customer just as hyperscalers renegotiate memory contracts; no volumes or prices were disclosed, so the earnings effect cannot yet be sized.</div>
+    <div class="chart-box">
+      <div class="chart-title">A Small Stake Against a Large IPO, in a Fast-Growing ZTE Unit</div>
+      <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">ZTE REVENUE MIX, FIRST NINE MONTHS OF 2026</text>
+<rect x="30" y="40" width="296" height="30" fill="#c0392b"/><rect x="326" y="40" width="484" height="30" fill="#9a8a7a"/>
+<text x="42" y="60" font-size="12" font-weight="700" fill="#fff">Computing 38% (+70%+ y/y)</text><text x="338" y="60" font-size="12" font-weight="700" fill="#fff">Other businesses 62%</text>
+<text x="30" y="110" font-size="11" font-weight="700" fill="#5a6a8a">CAPITAL SIZE, USD BILLIONS</text>
+<rect x="250" y="122" width="450" height="26" fill="#1a1a2e"/><text x="240" y="140" font-size="11.5" fill="#1a1a2e" text-anchor="end">CXMT July IPO</text><text x="708" y="140" font-size="12" font-weight="700" fill="#1a1a2e">$9.93B</text>
+<rect x="250" y="156" width="15" height="26" fill="#c0392b"/><text x="240" y="174" font-size="11.5" fill="#1a1a2e" text-anchor="end">ZTE stake (3%)</text><text x="273" y="174" font-size="12" font-weight="700" fill="#c0392b">$0.34B</text>
+<line x1="250" y1="116" x2="250" y2="188" stroke="#1a1a2e"/>
+<text x="30" y="216" font-size="11" font-weight="700" fill="#5a6a8a">PLACEMENT TERMS (DEC 16 FILING)</text>
+<rect x="30" y="228" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="254" font-size="16" font-weight="700" fill="#1a1a2e">147.94M</text><text x="44" y="272" font-size="10" fill="#5a6a8a">new H shares</text>
+<rect x="222" y="228" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="236" y="254" font-size="16" font-weight="700" fill="#b45309">HK$17.87</text><text x="236" y="272" font-size="10" fill="#5a6a8a">~5% below prior close</text>
+<rect x="414" y="228" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="428" y="254" font-size="16" font-weight="700" fill="#166534">100%</text><text x="428" y="272" font-size="10" fill="#5a6a8a">of proceeds to compute R&amp;D</text>
+<rect x="606" y="228" width="180" height="56" rx="4" fill="#fff" stroke="#c0392b"/><text x="620" y="254" font-size="16" font-weight="700" fill="#c0392b">0</text><text x="620" y="272" font-size="10" fill="#5a6a8a">supply volumes disclosed</text>
+<text x="30" y="318" font-size="10" fill="#9a8a7a">Source: ZTE filing via Caixin Global, Nikkei Asia (Dec 16-17, 2026); The Information (Dec 17). IPO ¥66.6B at USD ¥6.71/$ (PBOC parity, Dec 17, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · SUPPLY TIE-UP</div>
+        <div class="annotation-card-zh">产业链协同<span class="annotation-card-en">chǎnyèliàn xiétóng · industry-chain coordination</span></div>
+        <div class="annotation-card-body">Memory maker locks in a server buyer.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · DEC 31</div>
+        <div class="annotation-card-zh">配售<span class="annotation-card-en">pèishòu · share placement</span></div>
+        <div class="annotation-card-body">HKEX listing approval deadline.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · DEMAND RESET</div>
+        <div class="annotation-card-zh">长期供货协议<span class="annotation-card-en">chángqī gōnghuò xiéyì · long-term supply agreement</span></div>
+        <div class="annotation-card-body">Hyperscalers are cutting memory commitments.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY 3 -->
+  <div class="story-card">
+    <div class="story-num">STORY 03 · FINANCE &amp; MACRO · LOCAL GOVERNMENT DEBT</div>
+    <div class="story-headline">Two Guangzhou State Firms Push Bond Sales Into 2027 as Huafa's Debt Troubles Spread, and November LGFV Issuance Falls 32.6%</div>
+    <div class="story-insight">
+      <p>Two Huangpu district (黄埔区) firms are deferring bonds to 2027: Science City may hold back ¥1.6B ($238M) of perpetual bond (永续债) quota; Knowledge City moved a ¥1B ($149M) medium-term note (中期票据) to January. Huangpu plans a ¥3B ($447M) credit guarantee fund (信用保障基金), not yet funded.</p>
+      <br>
+      <p>After Zhuhai Huafa (珠海华发集团) missed trust payments, November LGFV bond (城投债) issuance fell to ¥136.8B ($20.4B), with ¥102.2B ($15.2B) of net repayments.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> AA LGFV yields rose 24bp more than AAA since October, so investors are tiering local state borrowers by quality, and record-low sovereign yields are not reaching the weaker ones. Science City's Dec 28 repayment is the next test.</div>
+    <div class="chart-box">
+      <div class="chart-title">LGFV Bond Issuance Drops and Weaker Credits Pay More</div>
+      <svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">MONTHLY LGFV BOND ISSUANCE, ¥ BILLIONS</text>
+<rect x="250" y="40" width="429" height="26" fill="#9a8a7a"/><text x="240" y="58" font-size="11.5" fill="#1a1a2e" text-anchor="end">Nov 2025 (implied)</text><text x="687" y="58" font-size="12" font-weight="700" fill="#5a6a8a">~203 ($30.3B)</text>
+<rect x="250" y="74" width="450" height="26" fill="#9a8a7a"/><text x="240" y="92" font-size="11.5" fill="#1a1a2e" text-anchor="end">Oct 2026 (implied)</text><text x="708" y="92" font-size="12" font-weight="700" fill="#5a6a8a">~213 ($31.8B)</text>
+<rect x="250" y="108" width="289" height="26" fill="#c0392b"/><text x="240" y="126" font-size="11.5" fill="#1a1a2e" text-anchor="end">Nov 2026</text><text x="547" y="126" font-size="12" font-weight="700" fill="#c0392b">136.8 ($20.4B)</text>
+<line x1="250" y1="34" x2="250" y2="140" stroke="#1a1a2e"/>
+<text x="250" y="156" font-size="9.5" fill="#9a8a7a">Implied bars back-calculated from reported -32.6% y/y and -35.8% m/m</text>
+<text x="30" y="188" font-size="11" font-weight="700" fill="#5a6a8a">3-YEAR LGFV YIELD CHANGE SINCE OCTOBER, BASIS POINTS</text>
+<rect x="250" y="200" width="450" height="26" fill="#c0392b"/><text x="240" y="218" font-size="11.5" fill="#1a1a2e" text-anchor="end">AA, no guarantee</text><text x="708" y="218" font-size="12" font-weight="700" fill="#c0392b">+63</text>
+<rect x="250" y="234" width="279" height="26" fill="#b45309"/><text x="240" y="252" font-size="11.5" fill="#1a1a2e" text-anchor="end">AAA</text><text x="537" y="252" font-size="12" font-weight="700" fill="#b45309">+39</text>
+<line x1="250" y1="194" x2="250" y2="266" stroke="#1a1a2e"/>
+<rect x="30" y="282" width="240" height="44" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="302" font-size="14" font-weight="700" fill="#c0392b">10 cancelled</text><text x="44" y="318" font-size="10" fill="#5a6a8a">Nov sales, ¥5.9B ($879M), a record</text>
+<rect x="290" y="282" width="240" height="44" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="304" y="302" font-size="14" font-weight="700" fill="#166534">¥18.8B ($2.80B)</text><text x="304" y="318" font-size="10" fill="#5a6a8a">Guangdong net LGFV financing, Jan-Nov</text>
+<rect x="550" y="282" width="240" height="44" rx="4" fill="#fff" stroke="#c0392b"/><text x="564" y="302" font-size="14" font-weight="700" fill="#b45309">Dec 28</text><text x="564" y="318" font-size="10" fill="#5a6a8a">Science City ¥850M ($127M) bond due</text>
+<text x="30" y="348" font-size="10" fill="#9a8a7a">Source: Caixin Global (Dec 16, 2026); CSCI Pengyuan (Dec 10). USD at ¥6.71/$ (PBOC central parity, Dec 17, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · LOCAL BACKSTOP</div>
+        <div class="annotation-card-zh">信用保障基金<span class="annotation-card-en">xìnyòng bǎozhàng jījīn · credit guarantee fund</span></div>
+        <div class="annotation-card-body">Huangpu plans ¥3B ($447M), unfunded.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · JANUARY REFINANCING</div>
+        <div class="annotation-card-zh">中期票据<span class="annotation-card-en">zhōngqī piàojù · medium-term note</span></div>
+        <div class="annotation-card-body">Knowledge City's ¥1B ($149M) note returns.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · CONTAGION</div>
+        <div class="annotation-card-zh">地方国企<span class="annotation-card-en">dìfāng guóqì · local state-owned enterprise</span></div>
+        <div class="annotation-card-body">Banks turning cautious since Huafa.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #213 · DECEMBER 18, 2026 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.71/$ (PBOC CENTRAL PARITY, DEC 17, 2026)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
