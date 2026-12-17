@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #202 · Friday, December 18, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #202 · December 18, 2026</div>
+    <div class="masthead-sub">Murata Builds Parts-Picking AI Agents · NITTOKU Humanoid Orders Reach ¥23.9bn · Tokyo Cedes ¥480bn of Business Tax</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · AGENTS</div>
+      <div class="card-num">10,000+<span class="card-num-unit">suppliers</span></div>
+      <div class="card-label">Suppliers an engineer may compare; Murata's agent searches its own catalogue</div>
+      <div class="card-delta delta-green">MLCCs and inductors first</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-robotics">ROBOTICS · HUMANOIDS</div>
+      <div class="card-num">¥23.9bn<span class="card-num-unit">orders</span></div>
+      <div class="card-label">Humanoid motor lines for one North American customer</div>
+      <div class="card-delta delta-amber">54% of FY3/27 sales forecast</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · TAX</div>
+      <div class="card-num">¥480bn<span class="card-num-unit">a year</span></div>
+      <div class="card-label">More of Tokyo's enterprise tax sent to other prefectures</div>
+      <div class="card-delta delta-red">Share ~30% to ~52%</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Murata Is Building AI Agents That Pick Parts From Its Catalogue for Customers' Circuit Designs, Starting With Capacitors and Inductors</div>
+    <div class="story-insight"><p>村田製作所 (Murata Seisakusho, Murata Manufacturing) is developing AI agents that recommend its components to engineers designing electronic devices, Nikkei reported on December 17. An engineer enters the requirements of a circuit, and the agent searches Murata's product database for parts that meet them. The first versions cover 積層セラミックコンデンサ (sekisō seramikku kondensa, multilayer ceramic capacitors, or MLCCs) and inductors, and Murata plans to release the agents to customers in stages. It is also considering versions tailored to specific departments inside a customer's organisation. The work comes out of a digital sales department Murata set up in December 2023, whose staff has nearly doubled to several dozen people. Murata gave no launch date and no price.</p>
+        <br>
+<p>The target is 部品選定 (buhin sentei, component selection). Component makers have traditionally waited for an engineer to ask for samples, and by then the shortlist is usually fixed. Engineers can now be comparing products from more than 10,000 suppliers, and a single smartphone carries around a thousand MLCCs. A part that makes the bill of materials at the 設計段階 (sekkei dankai, design stage) tends to stay for the life of the model, because swapping a qualified capacitor means retesting the board. Murata wants its agent in front of the engineer at that point. The timing fits its capacity plan: on October 30 it said it would spend ¥1 trillion over five years on MLCC production in Japan, the Philippines, China and Thailand for AI servers and devices.</p>
+        <br>
+<p>Murata holds roughly 40% of the global MLCC market, and its shares track AI server sentiment; the stock rose 14.89% to its daily limit on November 24 (Issue #179). Agents that steer designs to its catalogue help fill the new capacity with business won early, and the queries tell Murata what customers are designing months before orders arrive, which feeds production planning. The weakness is neutrality. An engineer choosing between Murata, TDK, Taiyo Yuden and Samsung Electro-Mechanics wants a comparison, and design-software vendors and distributors can build agents that search every supplier at once. A Murata-only agent wins where Murata already leads, in high-capacitance parts in very small cases, and adds little where parts are interchangeable. Its edge lasts only while Murata's product data beats what the multi-vendor tools can scrape.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Murata is building AI agents that recommend its MLCCs and inductors from a customer's design requirements, so its parts reach the shortlist before an engineer asks for samples. With ¥1 trillion of MLCC capacity coming over five years, early design wins decide how full the new lines run. Multi-vendor agents from design-software vendors and distributors are the threat to a tool that searches one catalogue.</div>
+    <div class="chart-box">
+      <div class="chart-title">Where Murata's agent enters the design cycle</div>
+<svg viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg">
+<line x1="60" y1="96" x2="800" y2="96" stroke="#c7cbe0" stroke-width="3"/>
+<rect x="30" y="66" width="140" height="60" rx="6" fill="#fff" stroke="#dde0ec"/>
+<text x="100" y="92" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Requirements</text>
+<text x="100" y="110" font-size="9.5" fill="#5a6a8a" text-anchor="middle">engineer sets specs</text>
+<rect x="195" y="66" width="140" height="60" rx="6" fill="#3730a3" stroke="#3730a3"/>
+<text x="265" y="92" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">Part selection</text>
+<text x="265" y="110" font-size="9.5" fill="#c7d2fe" text-anchor="middle">Murata AI agent</text>
+<rect x="360" y="66" width="140" height="60" rx="6" fill="#fff" stroke="#dde0ec"/>
+<text x="430" y="92" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Samples</text>
+<text x="430" y="110" font-size="9.5" fill="#5a6a8a" text-anchor="middle">maker traditionally enters</text>
+<rect x="525" y="66" width="140" height="60" rx="6" fill="#fff" stroke="#dde0ec"/>
+<text x="595" y="92" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Prototype board</text>
+<text x="595" y="110" font-size="9.5" fill="#5a6a8a" text-anchor="middle">parts qualified</text>
+<rect x="690" y="66" width="140" height="60" rx="6" fill="#fff" stroke="#dde0ec"/>
+<text x="760" y="92" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Mass production</text>
+<text x="760" y="110" font-size="9.5" fill="#5a6a8a" text-anchor="middle">volume orders</text>
+<text x="265" y="46" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">NEW ENTRY POINT</text>
+<text x="430" y="150" font-size="10" fill="#b45309" text-anchor="middle">Old entry point</text>
+<text x="595" y="150" font-size="10" fill="#b91c1c" text-anchor="middle">Swapping parts means retesting</text>
+<text x="60" y="196" font-size="10.5" fill="#5a6a8a">Where Murata's agents enter the design cycle. First coverage: MLCCs and inductors, released to customers in stages.</text>
+</svg>
+      <div class="chart-note">Source: Nikkei Asia, Dec 17, 2026; Murata.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">部品選定<span class="annotation-card-en">component selection</span></div>
+        <div class="annotation-card-body">Agents reach engineers before samples.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">設計段階<span class="annotation-card-en">design stage</span></div>
+        <div class="annotation-card-body">Rollout dates and which customers adopt.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">積層セラミックコンデンサ<span class="annotation-card-en">MLCC</span></div>
+        <div class="annotation-card-body">Multi-vendor agents compare all suppliers.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · ROBOTICS</div>
+    <div class="story-headline">NITTOKU Wins a Third Order for Humanoid Robot Motor Lines From an Unnamed North American Customer, Taking the Total to ¥23.9 Billion in Five Weeks</div>
+    <div class="story-insight"><p>ニットク (Nittoku, NITTOKU) said on December 15 that it had won a further order worth about ¥5.5 billion for equipment that makes motors for humanoid robots. It is an 追加受注 (tsuika juchū, additional order) on a project first disclosed on November 12 at about ¥8.2 billion, followed by another ¥10.2 billion the next day, so the cumulative order is about ¥23.9 billion. The 仕向け地 (shimukechi, shipping destination) is North America, and the customer's name is withheld under a 守秘義務契約 (shuhi gimu keiyaku, non-disclosure agreement). NITTOKU says it has no capital or personnel ties with the buyer. All revenue from the project will be booked from the year starting April 2027, and none falls in the current year. The shares rose ¥560, or 12.4%, to ¥5,070 on December 15.</p>
+        <br>
+<p>NITTOKU, founded in 1972 and listed on the TSE Standard market, makes 巻線機 (makisenki, coil winding machines) and automated lines that wind copper wire into motor coils. Winding quality sets a motor's torque, heat and size, and a humanoid needs dozens of small motors in its joints and hands, so the step is a bottleneck for anyone building robots in volume. NITTOKU's sales forecast for the year to March 2027 is ¥44 billion, which means five weeks of orders from one project equal about 54% of a year's revenue. The company says it concentrated resources on the humanoid market because labour shortages in factories and services are driving demand. A customer that buys production lines, not prototype equipment, is planning output at scale. Market speculation centres on US humanoid programmes, and NITTOKU has named no one.</p>
+        <br>
+<p>The orders are hard evidence that a humanoid maker is tooling up for volume, and the money is going to Japanese equipment makers before any robot ships. That fits Tokyo's draft growth plan, which targets 30% of the global physical AI robot market by 2030 (Issue #193), and it puts suppliers of reducers and actuators, such as Harmonic Drive Systems, in the same trade. NITTOKU collects its share of the build-out whether or not the robots sell well later. Concentration is the risk. One undisclosed buyer accounts for the jump in the order book, revenue only starts in April 2027, and a delay in the customer's humanoid schedule would stop the follow-on orders. After the December 15 rise, the share price depends on a single programme it cannot name.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> NITTOKU's orders for humanoid motor production lines from one North American customer reached about ¥23.9 billion in five weeks, about 54% of its ¥44 billion sales forecast for this year, with revenue booked from April 2027. A buyer ordering volume production lines means humanoid output is being planned at scale, and Japanese equipment makers are paid first. Dependence on one unnamed customer and its schedule is the main risk to further orders.</div>
+    <div class="chart-box">
+      <div class="chart-title">NITTOKU humanoid motor-line orders, cumulative</div>
+<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
+<line x1="200" y1="14" x2="200" y2="200" stroke="#9aa3c0"/>
+<text x="188" y="42" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Nov 12 order</text>
+<rect x="200" y="26" width="112" height="24" fill="#0e7490" rx="3"/>
+<text x="320" y="42" font-size="11" font-weight="700" fill="#0e7490">¥8.2bn</text>
+<text x="188" y="82" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">+ Nov 13</text>
+<rect x="200" y="66" width="112" height="24" fill="#67b7c7" rx="3"/>
+<rect x="312" y="66" width="139" height="24" fill="#0e7490" rx="3"/>
+<text x="459" y="82" font-size="11" font-weight="700" fill="#0e7490">¥18.4bn (+¥10.2bn)</text>
+<text x="188" y="122" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">+ Dec 15</text>
+<rect x="200" y="106" width="251" height="24" fill="#67b7c7" rx="3"/>
+<rect x="451" y="106" width="75" height="24" fill="#3730a3" rx="3"/>
+<text x="534" y="122" font-size="11" font-weight="700" fill="#3730a3">¥23.9bn (+¥5.5bn)</text>
+<text x="188" y="162" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">FY3/27 sales forecast</text>
+<rect x="200" y="146" width="600" height="24" fill="#e8eaf2" rx="3"/>
+<text x="792" y="162" font-size="11" font-weight="700" fill="#5a6a8a" text-anchor="end">¥44bn</text>
+<line x1="526" y1="100" x2="526" y2="176" stroke="#3730a3" stroke-dasharray="3,2"/>
+<text x="532" y="190" font-size="10" fill="#3730a3">54% of a year's sales</text>
+<text x="20" y="232" font-size="10.5" fill="#5a6a8a">Cumulative humanoid motor-line orders, one North American customer. Revenue booked from the year starting April 2027.</text>
+</svg>
+      <div class="chart-note">Source: NITTOKU TSE disclosures, Nov 12, Nov 13 and Dec 15, 2026; company FY3/27 forecast.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">追加受注<span class="annotation-card-en">additional order</span></div>
+        <div class="annotation-card-body">Third order; ¥23.9bn cumulative.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">仕向け地<span class="annotation-card-en">shipping destination</span></div>
+        <div class="annotation-card-body">Further orders from North America.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">守秘義務契約<span class="annotation-card-en">NDA</span></div>
+        <div class="annotation-card-body">One unnamed buyer; revenue from 2027.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Takaichi and Koike Agree to Move About ¥480 Billion More of Tokyo's Business Tax to Other Prefectures Each Year, on the Day the Tax Outline and the BOJ Decision Land</div>
+    <div class="story-insight"><p>高市早苗 (Takaichi Sanae, Prime Minister Sanae Takaichi) and 小池百合子 (Koike Yuriko, Tokyo Governor Yuriko Koike) agreed at the prime minister's office on December 17 to raise the share of Tokyo's 法人事業税 (hōjin jigyōzei, corporate enterprise tax) that the national government collects and passes to other prefectures to about 52% from about 30%. The 偏在是正 (henzai zesei, correction of the uneven distribution of tax revenue) moves about ¥480 billion a year out of Tokyo, on top of the roughly ¥700 billion the existing system already diverts, and the money is shared among prefectures by population. The LDP's tax commission approved the plan that evening, and the LDP and Ishin adopt the fiscal 2027 税制改正大綱 (zeisei kaisei taikō, tax reform outline) today.</p>
+        <br>
+<p>Koike had called the plan unreasonable and promised to fight it. She accepted after Takaichi offered four things: a clear statement of how the redistributed money will be spent, a review of the 地方交付税 (chihō kōfuzei, local allocation tax) that the state pays out according to each area's fiscal strength, budget support for rail and other infrastructure in Tokyo, and a new standing body for talks between the state and the metropolitan government. Koike said many of Tokyo's requests had been addressed and gave the deal what she called a degree of recognition. Tokyo has had part of its corporate taxes redistributed since 2008.</p>
+        <br>
+<p>The change moves revenue between governments; none of the reports describes a higher rate for companies. Tokyo has used its surplus to pay for its own child and education subsidies, and that room shrinks by about ¥480 billion a year, while prefectures competing for chip plants and data centres get more to spend on land, water and grid connections. The national totals do not change, so the effect on JGB supply is small next to Takaichi's other commitments: about ¥4.3 trillion a year for the food tax cut (Issue #200), ¥66.3 trillion for defense over five years (Issue #198) and an initial budget for next year that Kyodo says may exceed ¥120 trillion. Today's market events are larger. November national CPI comes at 8:30, and the BOJ announces its decision around noon, with all 70 economists in a Reuters poll expecting a rise to 1.5% (Issue #191). With the yen near 162 per dollar, Governor Ueda's comments on the pace of further hikes will move the currency more than the rate itself.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Tokyo will send about ¥480 billion more of its corporate enterprise tax to other prefectures each year, raising the redistributed share to about 52%, under the fiscal 2027 tax outline adopted today. Companies' tax rates are not reported to change, so the shift squeezes Tokyo's own spending and gives regions hosting fabs and data centres more money. Today's CPI and the BOJ's expected hike to 1.5% will drive the yen and JGBs.</div>
+    <div class="chart-box">
+      <div class="chart-title">Tokyo's business tax redistribution, and today's calendar</div>
+<svg viewBox="0 0 860 270" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="22" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">TOKYO ENTERPRISE TAX SENT TO OTHER PREFECTURES (ANNUAL, APPROX.)</text>
+<text x="200" y="58" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Current (~30%)</text>
+<rect x="210" y="42" width="261" height="24" fill="#b45309" rx="3"/>
+<text x="479" y="58" font-size="11" font-weight="700" fill="#b45309">~¥700bn</text>
+<text x="200" y="98" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">FY2027 plan (~52%)</text>
+<rect x="210" y="82" width="261" height="24" fill="#f0c48a" rx="3"/>
+<rect x="471" y="82" width="179" height="24" fill="#b45309" rx="3"/>
+<text x="658" y="98" font-size="11" font-weight="700" fill="#b45309">~¥1.18tn (+¥480bn)</text>
+<line x1="20" y1="128" x2="840" y2="128" stroke="#e8eaf2"/>
+<text x="20" y="152" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">FRIDAY, DECEMBER 18 (JST)</text>
+<line x1="80" y1="196" x2="800" y2="196" stroke="#c7cbe0" stroke-width="3"/>
+<circle cx="140" cy="196" r="7" fill="#5a6a8a"/><text x="140" y="180" font-size="11" font-weight="700" fill="#5a6a8a" text-anchor="middle">08:30</text><text x="140" y="220" font-size="10" fill="#1a1a2e" text-anchor="middle">November national CPI</text>
+<circle cx="380" cy="196" r="9" fill="#3730a3"/><text x="380" y="180" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">~12:00</text><text x="380" y="220" font-size="10" fill="#1a1a2e" text-anchor="middle">BOJ decision, 1.5% expected</text>
+<circle cx="580" cy="196" r="7" fill="#5a6a8a"/><text x="580" y="180" font-size="11" font-weight="700" fill="#5a6a8a" text-anchor="middle">Afternoon</text><text x="580" y="220" font-size="10" fill="#1a1a2e" text-anchor="middle">Ueda press conference</text>
+<circle cx="760" cy="196" r="7" fill="#b45309"/><text x="760" y="180" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">Dec 18</text><text x="760" y="220" font-size="10" fill="#1a1a2e" text-anchor="middle">Ruling-party tax outline</text>
+<text x="20" y="258" font-size="10.5" fill="#5a6a8a">Redistribution figures per Jiji Press and Nikkei, Dec 17. Shared among prefectures by population.</text>
+</svg>
+      <div class="chart-note">Source: Jiji Press, Nikkei, NHK, Dec 17, 2026; BOJ schedule; Reuters poll.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">偏在是正<span class="annotation-card-en">uneven revenue fix</span></div>
+        <div class="annotation-card-body">Koike accepts; share rises to ~52%.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">税制改正大綱<span class="annotation-card-en">tax reform outline</span></div>
+        <div class="annotation-card-body">Adopted today; BOJ decision at noon.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">地方交付税<span class="annotation-card-en">local allocation tax</span></div>
+        <div class="annotation-card-body">Tokyo spending room shrinks ¥480bn.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #202 · DECEMBER 18, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
