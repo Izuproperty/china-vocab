@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #203 · Saturday, December 19, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #203 · December 19, 2026</div>
+    <div class="masthead-sub">Noetra Ships Its First Models · Renesas Buys Aras for $2.25bn · BOJ Lifts Rates to 1.5%</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · MODELS</div>
+      <div class="card-num">226B<span class="card-num-unit">parameters</span></div>
+      <div class="card-label">Noetra's largest model; about 20B active per input</div>
+      <div class="card-delta delta-green">Beats gpt-oss-120b on its tests</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMIS · M&amp;A</div>
+      <div class="card-num">$2.25bn<span class="card-num-unit">cash</span></div>
+      <div class="card-label">Renesas buys PLM software maker Aras</div>
+      <div class="card-delta delta-amber">~13x Aras's 2025 revenue</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · BOJ</div>
+      <div class="card-num">1.5%<span class="card-num-unit">policy rate</span></div>
+      <div class="card-label">Highest since 1995; 7-2 vote</div>
+      <div class="card-delta delta-red">Yen still near 161</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Noetra Releases Its First Two Models and Says the 226-Billion-Parameter Version Beats gpt-oss-120b, but Only Japanese Organizations Can Apply, for One Week</div>
+    <div class="story-insight"><p>ノエトラ (Noetora, Noetra), the state-backed foundation-model company whose 44 shareholders are led by SoftBank, Sony Group, NEC and Honda, released its first two large language models on December 18. Noetra-110B is a dense model with 110 billion parameters. Noetra-226B-A20B has 226 billion parameters in a 混合エキスパート (kongō ekisupāto, mixture-of-experts) design, which routes each input through a subset of the network; the name indicates about 20 billion active parameters. The models are the first output of FRONTia, the project METI and NEDO launched in June, in which Noetra runs development and AIST runs the research track. Noetra says the larger model beat OpenAI's gpt-oss-120b and Alibaba's Qwen3-235B-A22B-Thinking-2507 on an aggregate of eight benchmarks covering Japanese and English instruction following, safety, and agent tasks that call external tools. The published summaries give no per-benchmark scores and no training-compute figures.</p>
+        <br>
+<p>Access is narrow. The weights are free for 非商用利用 (hi-shōyō riyō, non-commercial use), but only corporations and organizations based in Japan may apply; individuals and the overseas branches and subsidiaries of Japanese companies are excluded. Applications opened on December 18 and close on December 25, and each approved applicant receives the models individually after accepting a usage agreement and an acceptable-use policy. Noetra says it is considering a commercial release. Both models are text models. The multimodal 基盤モデル (kiban moderu, foundation model) for robots that justifies the program still depends on a cluster of about 27,500 Nvidia Rubin GPUs that is due to start construction in April 2027 and run from June 2028.</p>
+        <br>
+<p>The release gives METI a result to show before Noetra's next ステージゲート審査 (sutēji gēto shinsa, stage-gate review). NEDO contracts cover only fiscal 2026 and 2027, and Nikkei reported last month that the five-year cost estimate had risen to about ¥1.8 trillion from about ¥1 trillion because GPU prices climbed and the yen fell (Issue #176), with a revised plan due around early 2027. A model that scores above foreign open models of similar size makes that request easier to defend in the Diet. The benchmark claim is self-reported, and the comparison models date from mid-2025, so the result places Noetra roughly a year behind the open-weight frontier on Noetra's own chosen tests. The one-week window and non-commercial terms also mean no revenue and little outside testing for now. Listed exposure runs through the members that plan to build on the model, such as NEC, Hitachi and Kawasaki Heavy Industries, which said in October that it will run its planned autonomous humanoid on Noetra's platform. The next thing to check is whether a commercial licence arrives before the funding review.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Noetra released a 110B dense model and a 226B mixture-of-experts model that it says beats gpt-oss-120b and Qwen3-235B on eight benchmarks, free for non-commercial use by Japanese organizations that apply by December 25. The release supports METI's case for more money as the program's cost estimate rises toward ¥1.8 trillion, but the scores are self-reported against year-old rivals and there is no commercial licence yet.</div>
+    <div class="chart-box">
+      <div class="chart-title">Noetra's models against the open-weight rivals it cites</div>
+<svg viewBox="0 0 860 204" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">PARAMETERS, BILLIONS (DARK = ACTIVE PER INPUT)</text>
+<text x="190" y="46" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Noetra-110B</text>
+<rect x="200" y="30" width="199" height="22" fill="#3730a3" rx="3"/>
+<text x="407" y="46" font-size="11" font-weight="700" fill="#3730a3">110B dense</text>
+<text x="190" y="82" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Noetra-226B-A20B</text>
+<rect x="200" y="66" width="36" height="22" fill="#3730a3" rx="3"/>
+<rect x="236" y="66" width="372" height="22" fill="#a5b4fc" rx="3"/>
+<text x="617" y="82" font-size="11" font-weight="700" fill="#3730a3">226B total · ~20B active</text>
+<text x="190" y="118" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">gpt-oss-120b</text>
+<rect x="200" y="102" width="9" height="22" fill="#5a6a8a" rx="3"/>
+<rect x="209" y="102" width="202" height="22" fill="#c7cbe0" rx="3"/>
+<text x="420" y="118" font-size="11" font-weight="700" fill="#5a6a8a">117B total · 5.1B active</text>
+<text x="190" y="154" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Qwen3-235B-A22B</text>
+<rect x="200" y="138" width="40" height="22" fill="#5a6a8a" rx="3"/>
+<rect x="240" y="138" width="385" height="22" fill="#c7cbe0" rx="3"/>
+<text x="633" y="154" font-size="11" font-weight="700" fill="#5a6a8a">235B total · 22B active</text>
+<text x="20" y="188" font-size="10.5" fill="#5a6a8a">Noetra says 226B-A20B beat both rivals on an eight-benchmark aggregate (self-reported). Weights: Japan-based organizations, non-commercial, apply Dec 18-25.</text>
+</svg>
+      <div class="chart-note">Source: Noetra / NEDO, Dec 18, 2026; OpenAI and Alibaba model cards.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">混合エキスパート<span class="annotation-card-en">MoE</span></div>
+        <div class="annotation-card-body">226B total, ~20B active; beats gpt-oss-120b on Noetra's tests.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">非商用利用<span class="annotation-card-en">non-commercial use</span></div>
+        <div class="annotation-card-body">Applications close Dec 25; commercial licence under study.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">ステージゲート審査<span class="annotation-card-en">stage-gate review</span></div>
+        <div class="annotation-card-body">Cost seen near ¥1.8tn; scores self-reported.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">Renesas Agrees to Buy US Product Lifecycle Software Maker Aras for $2.25 Billion, Three Days After Signing for Sharp's Kameyama Plant</div>
+    <div class="story-insight"><p>ルネサスエレクトロニクス (Runesasu Erekutoronikusu, Renesas Electronics) agreed on December 18 to buy Aras Corporation of Andover, Massachusetts, from private investment firm GI Partners for $2.25 billion in cash, subject to adjustments for cash, debt and working capital. Aras sells Aras Innovator, a 製品ライフサイクル管理 (seihin raifu saikuru kanri, product lifecycle management, or PLM) platform that tracks a product's requirements, 部品表 (buhinhyō, bill of materials), approvals and engineering changes from design through manufacturing. It has more than 500 customers in automotive, industrial equipment and medical devices and reported 2025 revenue of $175 million, so Renesas is paying about 13 times sales. Renesas already runs Aras Innovator internally. Closing is expected in the first half of 2027 after regulatory approvals.</p>
+        <br>
+<p>Aras is the second software purchase in Renesas's plan to sell design tools alongside its chips. It bought PCB design software maker Altium in 2024 for about $5.9 billion and has since built Renesas 365, a cloud platform that links its parts catalogue to Altium's design environment. Renesas says it will first use Aras to manage revisions of schematics, circuit board layouts and engineering changes inside the Altium portfolio, then extend the デジタルスレッド (dejitaru sureddo, digital thread) beyond electronics to the rest of a product's life. CEO 柴田英利 (Shibata Hidetoshi, Hidetoshi Shibata) described Aras as an open platform that connects every stage of development. Schneider Electric agreed in October to buy PTC, a larger PLM vendor, for about $22.6 billion in equity, so two makers of physical products have now bought PLM companies this year.</p>
+        <br>
+<p>The deal comes three days after Renesas agreed to pay ¥85 billion for Sharp's Kameyama No. 2 plant to make power chips for AI data centres (Issue #200). Aras costs about four times as much as the plant, at roughly ¥360 billion at ¥161 per dollar, for a business with $175 million of revenue, so Renesas is spending more on getting its components chosen early in customers' designs than on new capacity this week. A chipmaker that sees customers' bills of materials and change histories can place its microcontrollers and power parts in designs sooner and learn what customers plan to build. That access is also the weakness. Aras sells itself as vendor-neutral, and manufacturers that buy chips from Infineon, NXP or STMicro may hesitate to keep product data on a platform owned by a competing supplier. After paying about $5.9 billion for Altium, Renesas now has to show that the software businesses grow faster under its ownership than they did before.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Renesas will pay $2.25 billion in cash, about 13 times 2025 sales, for Aras, a PLM software maker with more than 500 manufacturing customers, extending the Altium design-software strategy from circuit boards to the whole product lifecycle. The bet is that owning design and lifecycle data gets Renesas chips specified earlier, and the risk is that customers who buy from rival chipmakers treat a Renesas-owned PLM platform as no longer neutral.</div>
+    <div class="chart-box">
+      <div class="chart-title">Renesas's software bets against this week's plant deal</div>
+<svg viewBox="0 0 860 204" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">RENESAS DEALS, US$ BILLIONS (APPROX.)</text>
+<text x="220" y="46" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Altium (2024)</text>
+<rect x="230" y="30" width="362" height="22" fill="#be185d" rx="3"/>
+<text x="600" y="46" font-size="11" font-weight="700" fill="#be185d">~$5.9bn · PCB design software</text>
+<text x="220" y="82" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Aras (Dec 18, 2026)</text>
+<rect x="230" y="66" width="138" height="22" fill="#be185d" rx="3"/>
+<text x="376" y="82" font-size="11" font-weight="700" fill="#be185d">$2.25bn · PLM software</text>
+<text x="220" y="118" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Kameyama No. 2 (Dec 15)</text>
+<rect x="230" y="102" width="33" height="22" fill="#f9a8d4" rx="3"/>
+<text x="271" y="118" font-size="11" font-weight="700" fill="#9d174d">¥85bn (~$0.53bn) · power-chip plant</text>
+<text x="220" y="154" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Aras 2025 revenue</text>
+<rect x="230" y="138" width="11" height="22" fill="#e8eaf2" rx="3"/>
+<text x="249" y="154" font-size="11" font-weight="700" fill="#5a6a8a">$175m (price ~13x)</text>
+<text x="20" y="188" font-size="10.5" fill="#5a6a8a">Kameyama converted at about ¥161 per dollar. Aras close expected in the first half of 2027.</text>
+</svg>
+      <div class="chart-note">Source: Renesas, Dec 15 and 18, 2026; Beyond PLM; 2024 Altium terms.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">製品ライフサイクル管理<span class="annotation-card-en">PLM</span></div>
+        <div class="annotation-card-body">$2.25bn for Aras, ~13x 2025 sales; close H1 2027.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">デジタルスレッド<span class="annotation-card-en">digital thread</span></div>
+        <div class="annotation-card-body">Integration into Altium and Renesas 365.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">部品表<span class="annotation-card-en">bill of materials</span></div>
+        <div class="annotation-card-body">Rival chipmakers' customers may balk at a supplier-owned PLM.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">The BOJ Raises Its Policy Rate to 1.5%, the Highest Since 1995, in a 7-2 Vote, and the Yen Gives Back Its Gains Near 161</div>
+    <div class="story-insight"><p>The 日本銀行 (Nihon Ginkō, Bank of Japan) raised its target for the 無担保コール翌日物金利 (mutanpo kōru yokujitsumono kinri, uncollateralized overnight call rate) to about 1.5% from about 1.25% on December 18, effective December 21. It is the third hike of 2026, after June and September, and takes the rate to its highest since 1995. The vote was 7-2. 浅田統一郎 (Asada Tōichirō, Toichiro Asada) and 佐藤綾野 (Satō Ayano, Ayano Sato) cast 反対票 (hantaihyō, dissenting votes), preferring to hold and examine the lagged effects of earlier hikes. The statement repeated that the bank will keep raising rates if its outlook is realized and said financial conditions will stay accommodative after the move. Nationwide core CPI, released the same morning, rose 2.6% in November from 2.2% in October.</p>
+        <br>
+<p>At his press conference Governor 植田和男 (Ueda Kazuo, Kazuo Ueda) said underlying inflation has largely returned to 2% and the task now is to keep it there. He said exchange-rate moves now pass into underlying inflation more than before, because companies raise prices more readily and inflation expectations respond, so the bank must stay vigilant about the yen. He declined to set a pace and said every meeting, including January's, will be decided on the data. The bank's estimate of the 中立金利 (chūritsu kinri, neutral rate) remains a range of about 1.1% to 2.5%, which leaves 1.5% in the lower half; Ueda said the bank would consider updating the estimate once it has more data.</p>
+        <br>
+<p>The market had priced the hike, so the guidance moved prices. The yen rose as much as 0.4% to 160.92 per dollar after the statement and gave back most of the gain during the press conference, trading near 161. The 10-year JGB yield rose about 6 basis points to 2.715%, and the Nikkei 225 closed up about 1.2%. After the Federal Reserve's hike to 4.00-4.25% earlier this month (Issue #196), the US-Japan policy gap is still above 250 basis points, and a hike every three months does not narrow it while the Fed is also tightening. That leaves the Ministry of Finance as the near-term defence for the yen if dollar-yen moves toward 162 and beyond. Most economists now expect the next move to 1.75% in March or April. The two doves' dissent shows the board will not speed up without new evidence, so a faster path depends on the yen weakening further or the spring wage talks coming in strong. The Summary of Opinions at the end of December will show how many members want to move in January.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The BOJ raised its policy rate to 1.5%, the highest since 1995, by 7-2, with Asada and Sato preferring to hold, and Ueda tied future moves more closely to the yen's effect on inflation. The yen gave back its gains and stayed near 161 because the US-Japan rate gap remains above 250 basis points, so the next hike, expected in March or April, and any Ministry of Finance intervention matter more for the currency than this move.</div>
+    <div class="chart-box">
+      <div class="chart-title">BOJ policy rate since the end of negative rates</div>
+<svg viewBox="0 0 860 280" xmlns="http://www.w3.org/2000/svg">
+<rect x="90" y="56" width="710" height="92" fill="#fef3e2"/>
+<text x="794" y="70" font-size="10" fill="#b45309" text-anchor="end">BOJ neutral-rate estimate ~1.1%-2.5%</text>
+<line x1="90" y1="220" x2="800" y2="220" stroke="#e8eaf2"/>
+<text x="82" y="224" font-size="10" fill="#5a6a8a" text-anchor="end">0.0%</text>
+<line x1="90" y1="187" x2="800" y2="187" stroke="#e8eaf2"/>
+<text x="82" y="191" font-size="10" fill="#5a6a8a" text-anchor="end">0.5%</text>
+<line x1="90" y1="155" x2="800" y2="155" stroke="#e8eaf2"/>
+<text x="82" y="159" font-size="10" fill="#5a6a8a" text-anchor="end">1.0%</text>
+<line x1="90" y1="122" x2="800" y2="122" stroke="#e8eaf2"/>
+<text x="82" y="126" font-size="10" fill="#5a6a8a" text-anchor="end">1.5%</text>
+<line x1="90" y1="89" x2="800" y2="89" stroke="#e8eaf2"/>
+<text x="82" y="93" font-size="10" fill="#5a6a8a" text-anchor="end">2.0%</text>
+<line x1="90" y1="56" x2="800" y2="56" stroke="#e8eaf2"/>
+<text x="82" y="60" font-size="10" fill="#5a6a8a" text-anchor="end">2.5%</text>
+<circle cx="141" cy="213" r="4" fill="#b45309"/>
+<text x="141" y="203" font-size="10.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">0.1%</text>
+<text x="141" y="238" font-size="10" fill="#5a6a8a" text-anchor="middle">Mar 24</text>
+<circle cx="242" cy="204" r="4" fill="#b45309"/>
+<text x="242" y="194" font-size="10.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">0.25%</text>
+<text x="242" y="238" font-size="10" fill="#5a6a8a" text-anchor="middle">Jul 24</text>
+<circle cx="344" cy="187" r="4" fill="#b45309"/>
+<text x="344" y="177" font-size="10.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">0.5%</text>
+<text x="344" y="238" font-size="10" fill="#5a6a8a" text-anchor="middle">Jan 25</text>
+<circle cx="445" cy="171" r="4" fill="#b45309"/>
+<text x="445" y="161" font-size="10.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">0.75%</text>
+<text x="445" y="238" font-size="10" fill="#5a6a8a" text-anchor="middle">Dec 25</text>
+<circle cx="546" cy="155" r="4" fill="#b45309"/>
+<text x="546" y="145" font-size="10.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">1%</text>
+<text x="546" y="238" font-size="10" fill="#5a6a8a" text-anchor="middle">Jun 26</text>
+<circle cx="648" cy="138" r="4" fill="#b45309"/>
+<text x="648" y="128" font-size="10.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">1.25%</text>
+<text x="648" y="238" font-size="10" fill="#5a6a8a" text-anchor="middle">Sep 26</text>
+<circle cx="749" cy="122" r="6" fill="#3730a3"/>
+<text x="749" y="112" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">1.5%</text>
+<text x="749" y="238" font-size="10" fill="#5a6a8a" text-anchor="middle">Dec 26</text>
+<path d="M141,213 L242,213 L242,204 L344,204 L344,187 L445,187 L445,171 L546,171 L546,155 L648,155 L648,138 L749,138 L749,122" fill="none" stroke="#b45309" stroke-width="2"/>
+<text x="20" y="264" font-size="10.5" fill="#5a6a8a">Policy rate after each hike (Mar 2024 = upper end of 0-0.1%). Dec 18 vote 7-2; effective Dec 21. Next hike priced for March or April.</text>
+</svg>
+      <div class="chart-note">Source: Bank of Japan statements; Reuters; Bloomberg, Dec 18, 2026.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">無担保コール翌日物金利<span class="annotation-card-en">overnight call rate</span></div>
+        <div class="annotation-card-body">1.5% from 1.25%, effective Dec 21.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">中立金利<span class="annotation-card-en">neutral rate</span></div>
+        <div class="annotation-card-body">1.1%-2.5% range; Ueda may update it.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">反対票<span class="annotation-card-en">dissenting votes</span></div>
+        <div class="annotation-card-body">Two doves; yen still ~161 with US gap &gt;250bp.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #203 · DECEMBER 19, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
