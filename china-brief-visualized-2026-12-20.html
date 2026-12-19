@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #215 · December 20, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .grid-4 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .grid-4, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #215 · December 20, 2026</div>
+    <div class="masthead-sub">Huawei Plans for 2 Million Ascend Chips in 2027 · Nine Ministries Set 100 Humanoid Standards by 2028 · Vanke Defers ¥3.04 Billion ($453 Million) to 2031 After Fitch RD</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · CHIPS</div>
+      <div class="card-num">2M+<span class="card-num-unit">chips</span></div>
+      <div class="card-label">Huawei's 2027 AI chip planning target for suppliers, double 2026's 1M+ Ascend shipments</div>
+      <div class="card-delta delta-amber">HBM covers ~800K</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · ROBOTICS</div>
+      <div class="card-num">100<span class="card-num-unit">standards</span></div>
+      <div class="card-label">Key humanoid robot standards targeted by 2028 under a nine-ministry guide released Dec 18</div>
+      <div class="card-delta delta-green">200+ adopters targeted</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE &amp; MACRO · CREDIT</div>
+      <div class="card-num">¥3.04<span class="card-num-unit">B ($453M)</span></div>
+      <div class="card-label">Vanke's Guangzhou Wanxi premium, now not reclaimable before Jan 28, 2031</div>
+      <div class="card-delta delta-red">Fitch: RD since Dec 17</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <!-- STORY 1 -->
+  <div class="story-card">
+    <div class="story-num">STORY 01 · AI &amp; TECH · CHIPS / DOMESTIC ACCELERATORS</div>
+    <div class="story-headline">Huawei Tells Suppliers to Plan for 2 Million Ascend Chips in 2027, but China's HBM Output Covers About 800,000</div>
+    <div class="story-insight">
+      <p>Huawei (华为) gave suppliers a 2027 planning figure of more than 2 million AI chips, Reuters reported Dec 18, after Ascend (昇腾) shipments passed 1 million in 2026. A source called it planning guidance (规划指引), not a delivery forecast.</p>
+      <br>
+      <p>Morgan Stanley estimates CXMT's (长鑫存储) HBM3E, in mass production since November at about 40% yield, supports roughly 800,000 accelerators next year. Huawei has asked some customers to source their own high-bandwidth memory (高带宽内存) and may use older HBM2/HBM2E or LPDDR5.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> CXMT's HBM3E yield will set Huawei's 2027 volume, so treat 2 million as a ceiling and track memory output, any shift to older memory, and the 960DT's first-quarter launch for the realistic number.</div>
+    <div class="chart-box">
+      <div class="chart-title">Huawei's 2027 Target Runs Far Ahead of Domestic HBM Supply</div>
+      <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">HUAWEI AI CHIP UNITS, MILLIONS</text>
+<rect x="250" y="40" width="225" height="26" fill="#9a8a7a"/><text x="240" y="58" font-size="11.5" fill="#1a1a2e" text-anchor="end">2026 shipped (Xu)</text><text x="483" y="58" font-size="12" font-weight="700" fill="#5a6a8a">1.0+</text>
+<rect x="250" y="74" width="450" height="26" fill="#c0392b"/><text x="240" y="92" font-size="11.5" fill="#1a1a2e" text-anchor="end">2027 supplier target</text><text x="708" y="92" font-size="12" font-weight="700" fill="#c0392b">2.0+</text>
+<rect x="250" y="108" width="180" height="26" fill="#b45309"/><text x="240" y="126" font-size="11.5" fill="#1a1a2e" text-anchor="end">2027 HBM3E-supported</text><text x="438" y="126" font-size="12" font-weight="700" fill="#b45309">~0.8 (Morgan Stanley)</text>
+<line x1="250" y1="34" x2="250" y2="140" stroke="#1a1a2e"/>
+<line x1="430" y1="34" x2="430" y2="146" stroke="#b45309" stroke-dasharray="4 3"/><text x="430" y="158" font-size="9.5" fill="#b45309" text-anchor="middle">memory ceiling</text>
+<text x="30" y="188" font-size="11" font-weight="700" fill="#5a6a8a">CONSTRAINTS AND CALENDAR</text>
+<rect x="30" y="200" width="180" height="56" rx="4" fill="#fff" stroke="#c0392b"/><text x="44" y="226" font-size="16" font-weight="700" fill="#c0392b">~40%</text><text x="44" y="244" font-size="10" fill="#5a6a8a">CXMT HBM3E yield (Nov)</text>
+<rect x="222" y="200" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="236" y="226" font-size="16" font-weight="700" fill="#1a1a2e">&gt;40%</text><text x="236" y="244" font-size="10" fill="#5a6a8a">SMIC yield, ~400mm² dies</text>
+<rect x="414" y="200" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="428" y="226" font-size="16" font-weight="700" fill="#166534">Q1 2027</text><text x="428" y="244" font-size="10" fill="#5a6a8a">Ascend 960DT training chip</text>
+<rect x="606" y="200" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="620" y="226" font-size="16" font-weight="700" fill="#b45309">Q3 2027</text><text x="620" y="244" font-size="10" fill="#5a6a8a">Ascend 960PR inference chip</text>
+<text x="30" y="284" font-size="10.5" fill="#3a4a6a">Fallback memory: HBM2, HBM2E or LPDDR5 · Some customers asked to bring their own HBM</text>
+<text x="30" y="332" font-size="10" fill="#9a8a7a">Source: Reuters (Dec 18, 2026), three people familiar; Morgan Stanley estimate; SCMP (Dec 13). Target is planning guidance, not a forecast.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · DEMAND</div>
+        <div class="annotation-card-zh">昇腾<span class="annotation-card-en">Shēngténg · Ascend</span></div>
+        <div class="annotation-card-body">1M+ shipped in 2026, above plan.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · YIELD</div>
+        <div class="annotation-card-zh">长鑫存储<span class="annotation-card-en">Chángxīn Cúnchǔ · CXMT</span></div>
+        <div class="annotation-card-body">HBM3E yield sets the 2027 ceiling.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · MEMORY</div>
+        <div class="annotation-card-zh">高带宽内存<span class="annotation-card-en">gāo dàikuān nèicún · high-bandwidth memory</span></div>
+        <div class="annotation-card-body">Older memory cuts compute per chip.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY 2 -->
+  <div class="story-card">
+    <div class="story-num">STORY 02 · AI &amp; TECH · ROBOTICS / STANDARDS POLICY</div>
+    <div class="story-headline">Nine Ministries Set a 2028 Deadline for 100 Humanoid Robot Standards Covering Robot Brains, Joints and Ethics</div>
+    <div class="story-insight">
+      <p>MIIT (工业和信息化部) and eight agencies released a humanoid robot (人形机器人) standards system (标准体系) guide on Dec 18: 100+ key standards and 200+ adopting organisations by 2028, across six parts from basic definitions to safety and ethics (安全伦理).</p>
+      <br>
+      <p>It covers robot "big and small brain" (大小脑) models and a middle layer linking model outputs to actuators. Civil affairs, health, transport and tourism agencies co-signed, pointing to eldercare, hospital and public-venue deployment.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> The guide sets entry rules for public-sector and service deployment by 2028; common model-to-actuator interfaces would squeeze component margins and favour integrators with scale, so the first drafts on interfaces and safety matter more than the headline count.</div>
+    <div class="chart-box">
+      <div class="chart-title">The 2026 Humanoid Standards System: Six Parts, 2028 Targets</div>
+      <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">SIX-PART STANDARDS FRAMEWORK (A-F)</text>
+<rect x="30" y="40" width="245" height="50" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="62" font-size="13" font-weight="700" fill="#1a1a2e">A · Basic definitions</text><text x="44" y="80" font-size="10" fill="#5a6a8a">vocabulary, concepts, scenarios</text>
+<rect x="287" y="40" width="245" height="50" rx="4" fill="#fff" stroke="#c0392b"/><text x="301" y="62" font-size="13" font-weight="700" fill="#c0392b">B · Brains and compute</text><text x="301" y="80" font-size="10" fill="#5a6a8a">models, training data, middle layer</text>
+<rect x="544" y="40" width="245" height="50" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="558" y="62" font-size="13" font-weight="700" fill="#1a1a2e">C · Limbs and components</text><text x="558" y="80" font-size="10" fill="#5a6a8a">joints, dexterous hands, sensors</text>
+<rect x="30" y="100" width="245" height="50" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="122" font-size="13" font-weight="700" fill="#1a1a2e">D · Complete machines</text><text x="44" y="140" font-size="10" fill="#5a6a8a">whole-robot and system specs</text>
+<rect x="287" y="100" width="245" height="50" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="301" y="122" font-size="13" font-weight="700" fill="#1a1a2e">E · Applications</text><text x="301" y="140" font-size="10" fill="#5a6a8a">service, interaction, sectors</text>
+<rect x="544" y="100" width="245" height="50" rx="4" fill="#fff" stroke="#b45309"/><text x="558" y="122" font-size="13" font-weight="700" fill="#b45309">F · Safety and ethics</text><text x="558" y="140" font-size="10" fill="#5a6a8a">design principles, lifecycle rules</text>
+<text x="30" y="184" font-size="11" font-weight="700" fill="#5a6a8a">2028 TARGETS AND CONTEXT</text>
+<rect x="30" y="196" width="180" height="56" rx="4" fill="#fff" stroke="#c0392b"/><text x="44" y="222" font-size="16" font-weight="700" fill="#c0392b">100+</text><text x="44" y="240" font-size="10" fill="#5a6a8a">key standards by 2028</text>
+<rect x="222" y="196" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="236" y="222" font-size="16" font-weight="700" fill="#166534">200+</text><text x="236" y="240" font-size="10" fill="#5a6a8a">adopting firms and institutions</text>
+<rect x="414" y="196" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="428" y="222" font-size="16" font-weight="700" fill="#1a1a2e">9</text><text x="428" y="240" font-size="10" fill="#5a6a8a">co-signing agencies</text>
+<rect x="606" y="196" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="620" y="222" font-size="16" font-weight="700" fill="#b45309">40,000+</text><text x="620" y="240" font-size="10" fill="#5a6a8a">humanoids shipped H1 2026</text>
+<text x="30" y="282" font-size="10.5" fill="#3a4a6a">Co-signers: MIIT, CAC, NDRC, Civil Affairs, Transport, Culture and Tourism, Health Commission, SAMR, Data Administration</text>
+<text x="30" y="332" font-size="10" fill="#9a8a7a">Source: MIIT notice 工信部联科〔2026〕285号; Xinhua (Dec 18, 2026); China Securities Journal (Dec 19). Shipment figure from MIIT data (Aug 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · ROADMAP</div>
+        <div class="annotation-card-zh">标准体系<span class="annotation-card-en">biāozhǔn tǐxì · standards system</span></div>
+        <div class="annotation-card-body">100 standards and 200+ adopters by 2028.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · INTERFACES</div>
+        <div class="annotation-card-zh">大小脑<span class="annotation-card-en">dà xiǎo nǎo · robot big and small brain</span></div>
+        <div class="annotation-card-body">Model-to-actuator specs shape margins.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · SUBSTANCE</div>
+        <div class="annotation-card-zh">安全伦理<span class="annotation-card-en">ānquán lúnlǐ · safety and ethics</span></div>
+        <div class="annotation-card-body">Framework only; no technical specs yet.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY 3 -->
+  <div class="story-card">
+    <div class="story-num">STORY 03 · FINANCE &amp; MACRO · PROPERTY CREDIT</div>
+    <div class="story-headline">Vanke Pushes a ¥3.04 Billion ($453 Million) Guangzhou Claim to 2031 After Fitch Cuts It to Restricted Default</div>
+    <div class="story-insight">
+      <p>Vanke (万科) agreed with CITIC Trust (中信信托) on Dec 18 that a ¥3.04B ($453M) Guangzhou Wanxi premium cannot be reclaimed before Jan 28, 2031. A day earlier Fitch (惠誉) cut Vanke to restricted default (限制性违约) over an unpaid ¥1.2B ($179M) bond due Dec 15.</p>
+      <br>
+      <p>Fitch puts cash at ¥47B ($7.0B) against ¥190B ($28.3B) due within a year. Shenzhen Metro (深圳地铁) loans have funded restructured payments. Holders vote Dec 21-23 on a three-year extension of a note due Dec 28.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Vanke's onshore bonds are moving into rolling default status while Shenzhen Metro funds the gaps; the Dec 21-23 bondholder meeting (债券持有人会议) shows whether creditors keep accepting 5%-upfront terms, and a rejection would put a second bond into a grace period before year-end.</div>
+    <div class="chart-box">
+      <div class="chart-title">Cash Covers a Quarter of Vanke's One-Year Debt; the Calendar Is Crowded</div>
+      <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">VANKE LIQUIDITY, ¥ BILLIONS (FITCH, END-SEPTEMBER 2026)</text>
+<rect x="250" y="40" width="450" height="26" fill="#c0392b"/><text x="240" y="58" font-size="11.5" fill="#1a1a2e" text-anchor="end">Debt due within 1 year</text><text x="708" y="58" font-size="12" font-weight="700" fill="#c0392b">190 ($28.3B)</text>
+<rect x="250" y="74" width="111" height="26" fill="#166534"/><text x="240" y="92" font-size="11.5" fill="#1a1a2e" text-anchor="end">Cash (much restricted)</text><text x="369" y="92" font-size="12" font-weight="700" fill="#166534">47 ($7.0B)</text>
+<rect x="250" y="108" width="47" height="26" fill="#b45309"/><text x="240" y="126" font-size="11.5" fill="#1a1a2e" text-anchor="end">Bonds due to Nov 2027</text><text x="305" y="126" font-size="12" font-weight="700" fill="#b45309">20 ($2.98B)</text>
+<line x1="250" y1="34" x2="250" y2="140" stroke="#1a1a2e"/>
+<text x="30" y="172" font-size="11" font-weight="700" fill="#5a6a8a">DEBT CALENDAR</text>
+<line x1="40" y1="222" x2="790" y2="222" stroke="#9a8a7a"/>
+<circle cx="70" cy="222" r="6" fill="#c0392b"/><text x="70" y="200" font-size="12" font-weight="700" fill="#c0392b" text-anchor="middle">Dec 15</text><text x="70" y="246" font-size="9.5" fill="#5a6a8a" text-anchor="middle">¥1.2B ($179M)</text><text x="70" y="259" font-size="9.5" fill="#5a6a8a" text-anchor="middle">unpaid</text>
+<circle cx="200" cy="222" r="6" fill="#c0392b"/><text x="200" y="200" font-size="12" font-weight="700" fill="#c0392b" text-anchor="middle">Dec 17</text><text x="200" y="246" font-size="9.5" fill="#5a6a8a" text-anchor="middle">Fitch CC to RD</text>
+<circle cx="330" cy="222" r="6" fill="#166534"/><text x="330" y="200" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">Dec 18</text><text x="330" y="246" font-size="9.5" fill="#5a6a8a" text-anchor="middle">Wanxi deal with</text><text x="330" y="259" font-size="9.5" fill="#5a6a8a" text-anchor="middle">CITIC Trust</text>
+<circle cx="460" cy="222" r="6" fill="#b45309"/><text x="460" y="200" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">Dec 21-23</text><text x="460" y="246" font-size="9.5" fill="#5a6a8a" text-anchor="middle">bondholder vote</text>
+<circle cx="590" cy="222" r="6" fill="#b45309"/><text x="590" y="200" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">Dec 28</text><text x="590" y="246" font-size="9.5" fill="#5a6a8a" text-anchor="middle">onshore note due</text>
+<circle cx="740" cy="222" r="6" fill="#1a1a2e"/><text x="740" y="200" font-size="12" font-weight="700" fill="#1a1a2e" text-anchor="middle">Jan 28, 2031</text><text x="740" y="246" font-size="9.5" fill="#5a6a8a" text-anchor="middle">¥3.04B ($453M)</text><text x="740" y="259" font-size="9.5" fill="#5a6a8a" text-anchor="middle">claim earliest</text>
+<text x="30" y="292" font-size="10.5" fill="#3a4a6a">Extension offered on Dec 28 note: three years, 5% upfront · Same terms rejected on the Dec 15 bond</text>
+<text x="30" y="332" font-size="10" fill="#9a8a7a">Source: Fitch via AASTOCKS (Dec 17); Vanke filing via FinScans (Dec 18); Reuters (Dec 11). USD at ¥6.71/$ (onshore spot, Dec 18, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · BREATHING ROOM</div>
+        <div class="annotation-card-zh">中信信托<span class="annotation-card-en">Zhōngxìn Xìntuō · CITIC Trust</span></div>
+        <div class="annotation-card-body">¥3.04B ($453M) claim pushed to 2031.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · DEC 21-23</div>
+        <div class="annotation-card-zh">债券持有人会议<span class="annotation-card-en">zhàiquàn chíyǒurén huìyì · bondholder meeting</span></div>
+        <div class="annotation-card-body">Vote on the note due Dec 28.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · DEFAULT</div>
+        <div class="annotation-card-zh">限制性违约<span class="annotation-card-en">xiànzhìxìng wéiyuē · restricted default</span></div>
+        <div class="annotation-card-body">Fitch expects more missed payments.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #215 · DECEMBER 20, 2026 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.71/$ (ONSHORE SPOT CLOSE, DEC 18, 2026: 6.7114)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
