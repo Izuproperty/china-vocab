@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #204 · Sunday, December 20, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #204 · December 20, 2026</div>
+    <div class="masthead-sub">Data Center Action Plan · JX Commits ¥120bn to Indium Phosphide · Week Ahead: Record Budget and Tokyo CPI</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · POLICY</div>
+      <div class="card-num">Mid-2027<span class="card-num-unit">guidelines</span></div>
+      <div class="card-label">Data center coexistence rules; MIC subsidy condition</div>
+      <div class="card-delta delta-amber">Heat rules after FY2028</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMIS · MATERIALS</div>
+      <div class="card-num">¥120bn<span class="card-num-unit">capex</span></div>
+      <div class="card-label">JX indium phosphide expansion, ~10x by 2030</div>
+      <div class="card-delta delta-green">~10% share today</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · WEEK AHEAD</div>
+      <div class="card-num">&gt;¥140tn<span class="card-num-unit">FY2027 budget</span></div>
+      <div class="card-label">Cabinet decision as early as Dec 25</div>
+      <div class="card-delta delta-red">New bonds ~¥40tn</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Tokyo Adopts a Data Center Action Plan, Applying Noise and Emissions Law to Server Halls and Tying Subsidies to Local Guidelines Due by Mid-2027</div>
+    <div class="story-insight"><p>The 関係省庁連絡会議 (kankei shōchō renraku kaigi, inter-ministerial liaison council) on data center siting, which the Cabinet Secretariat set up in September, adopted an action plan on December 17 that treats 地域共生 (chiiki kyōsei, coexistence with local communities) as a condition for building more AI capacity. The plan applies laws already on the books. The Environment Ministry told local governments that data centers with specified equipment, such as fans driven by motors of 7.5 kW or more, fall under the 騒音規制法 (sōon kisei-hō, Noise Regulation Act) in designated zones, and that zones can be drawn outside urban-planning districts. In a government survey, 75% of responding data centers said they have such equipment. Emergency diesel generators count as smoke-emitting facilities under air-pollution law, but their emission standards remain deferred, so operators are asked to monitor output and fit particulate filters near homes and schools. For 排熱 (hainetsu, exhaust heat), the government will study volumes and local effects in fiscal 2027 and 2028 and set evaluation methods by fiscal 2028.</p>
+        <br>
+<p>Enforcement runs through money and municipal ordinances. The council will publish guidelines on data center coexistence around mid-2027, and the 総務省 (Sōmushō, Ministry of Internal Affairs and Communications) plans to require compliance before it awards data center subsidies. Municipalities are told to have their investment-promotion, urban-planning and environment departments review projects together and to use ordinances that require operators to brief residents. Operators will have to describe their coexistence measures to retail power suppliers when they sign electricity contracts. The plan also carries promotion measures: a review of lithium-ion battery safety rules by the Fire and Disaster Management Agency within fiscal 2026, support for sites outside Tokyo and Osaka, and power supply. It follows the December 2 GX package, which created 優先誘導エリア (yūsen yūdō eria, priority siting areas) near substations with spare capacity to serve more than 10 GW of AI data center demand over five years. On December 18 the mayor of Minoh in Osaka Prefecture was due to ask the environment, industry and land ministries for a national position on power supply and renewables for large data centers.</p>
+        <br>
+<p>The plan adds a permitting step for developers and leaves most hard limits for later. Noise rules already existed, generator emission standards stay deferred, and heat rules cannot arrive before fiscal 2028, so projects already in the pipeline face more paperwork but no new caps. The subsidy condition and municipal briefing ordinances will cause the delays, because each ordinance can set its own disclosure and consultation timetable. That raises schedule risk for listed builders and operators such as NTT Data, KDDI and SoftBank, and it favors sites inside the priority areas, where the state has already lined up power. JLL expects Tokyo's share of national capacity to fall to 62% from 73% by 2030 (Issue #199), and the plan pushes in the same direction. The draft guidelines in mid-2027 will show whether Tokyo sets uniform national standards or leaves municipalities to write stricter local rules.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Tokyo's data center action plan applies existing noise and air-pollution law to server halls, defers heat rules to fiscal 2028, and will make coexistence guidelines due in mid-2027 a condition for Internal Affairs Ministry subsidies. Few new caps arrive soon, but resident-briefing ordinances add schedule risk outside the state's priority power areas, which helps operators that build where Tokyo has already reserved grid capacity.</div>
+    <div class="chart-box">
+      <div class="chart-title">Data center siting: what Tokyo has decided and what comes later</div>
+<svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">DATA CENTER SITING POLICY TIMELINE</text>
+<line x1="50" y1="110" x2="830" y2="110" stroke="#c7cbe0" stroke-width="2"/>
+<circle cx="70" cy="110" r="5" fill="#5a6a8a"/>
+<text x="70" y="56" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Sep 10, 2026</text>
+<text x="70" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Liaison council</text>
+<text x="70" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">set up</text>
+<circle cx="200" cy="110" r="5" fill="#5a6a8a"/>
+<text x="200" y="146" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Dec 2, 2026</text>
+<text x="200" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">GX package: priority</text>
+<text x="200" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle">areas, 10 GW+ demand</text>
+<circle cx="330" cy="110" r="7" fill="#3730a3"/>
+<text x="330" y="56" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 17, 2026</text>
+<text x="330" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Action plan adopted</text>
+<text x="330" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">noise, generators</text>
+<circle cx="460" cy="110" r="5" fill="#5a6a8a"/>
+<text x="460" y="146" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">By Mar 2027</text>
+<text x="460" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Battery safety</text>
+<text x="460" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle">rule review</text>
+<circle cx="590" cy="110" r="7" fill="#3730a3"/>
+<text x="590" y="56" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">Mid-2027</text>
+<text x="590" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Coexistence guidelines;</text>
+<text x="590" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">MIC subsidy condition</text>
+<circle cx="720" cy="110" r="5" fill="#5a6a8a"/>
+<text x="720" y="146" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">FY2027-28</text>
+<text x="720" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Exhaust-heat study;</text>
+<text x="720" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle">methods by FY2028</text>
+<text x="20" y="214" font-size="10.5" fill="#5a6a8a">Noise rules apply to data centers with fans on 7.5 kW+ motors in designated zones; 75% of surveyed sites have such equipment.</text>
+</svg>
+      <div class="chart-note">Source: Inter-ministerial liaison council, Dec 17, 2026; GX Implementation Council, Dec 2, 2026; NOVAIST; Reuters.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">地域共生<span class="annotation-card-en">local coexistence</span></div>
+        <div class="annotation-card-body">Coexistence guidelines due mid-2027; MIC subsidies to require them.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">優先誘導エリア<span class="annotation-card-en">priority siting areas</span></div>
+        <div class="annotation-card-body">Sites near spare substations get power first.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">排熱<span class="annotation-card-en">exhaust heat</span></div>
+        <div class="annotation-card-body">Heat rules only after FY2028; local ordinances vary.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">JX Advanced Metals Commits the Full ¥120 Billion to Indium Phosphide Substrates for AI Optical Links, Targeting Ten Times Its 2025 Capacity by 2030</div>
+    <div class="story-insight"><p>JX金属 (JX Kinzoku, JX Advanced Metals) said in a December 15 filing that it will spend about ¥120 billion to expand capacity for インジウムリン基板 (injiumu rin kiban, indium phosphide substrates), the maximum of the up-to-¥120 billion, four-year plan it announced on June 16. The money adds equipment at the Isohara plant in Kitaibaraki and new buildings and equipment in the Hitachinaka area, both in Ibaraki Prefecture. With earlier steps since July 2025, total spending reaches about ¥150 billion, and JX targets about ten times its fiscal 2025 capacity by 2030; in June it had given a range of seven to ten times. The new lines start in stages from fiscal 2028, and JX expects little effect on results for the year to March 2027. The company chose the maximum because inquiries remain strong and talks with major customers on medium- and long-term supply terms have advanced. It raised ¥24 billion in five- and ten-year bonds on December 7, earmarked partly for this capacity.</p>
+        <br>
+<p>Indium phosphide wafers are the base on which the lasers and photodiodes in 800G and 1.6T 光トランシーバー (hikari toransībā, optical transceivers) are built, and AI clusters need more of them as they connect more GPUs. JX says optics is moving from links between servers to links inside them, the shift Japanese industry calls 光電融合 (kōden yūgō, photonics-electronics convergence). Supply is concentrated. Sumitomo Electric and AXT make almost 80% of the world's substrates and JX about 10%, according to TrendForce citing Reuters. AXT makes its wafers in China, and after Beijing put indium compounds under export licensing in February 2025, average prices for 6-inch wafers rose about 250% to roughly $5,000, TrendForce says. JX has said it will discuss price revisions with customers.</p>
+        <br>
+<p>The investment adds supply outside China for a material that transceiver makers cannot easily replace. If competitors expand more slowly, a tenfold increase from about 10% of supply would make JX one of the two largest suppliers by 2030. JX says it weighed rivals' plans before choosing the top of the range, but it has not named customers or disclosed contract terms, so the volume commitments behind the decision cannot be checked yet. The timing carries risk: capacity arrives from fiscal 2028, and by then transceiver makers may have qualified other suppliers, or Chinese export licences may have loosened enough to pull prices back from current levels. JX's results in February should show how much of the new capacity is covered by long-term agreements and at what prices.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> JX Advanced Metals will spend the full ¥120 billion of its plan, about ¥150 billion in total, to raise indium phosphide substrate capacity about tenfold by 2030, with lines starting from fiscal 2028. It holds about 10% of a market led by Sumitomo Electric and China-based AXT, so the expansion gives transceiver makers a Japanese source as Chinese export licensing keeps prices high, but customers and contract terms are still undisclosed.</div>
+    <div class="chart-box">
+      <div class="chart-title">JX Advanced Metals' indium phosphide expansion and market position</div>
+<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">JX INP SUBSTRATE CAPACITY INDEX (FY2025 = 1)</text>
+<text x="220" y="46" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">FY2025</text>
+<rect x="230" y="30" width="46" height="22" fill="#f9a8d4" rx="3"/>
+<text x="284" y="46" font-size="11" font-weight="700" fill="#9d174d">1x</text>
+<text x="220" y="78" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">June 2026 plan</text>
+<rect x="230" y="62" width="460" height="22" fill="#f9a8d4" rx="3"/>
+<text x="698" y="78" font-size="11" font-weight="700" fill="#9d174d">7-10x by FY2030</text>
+<rect x="230" y="62" width="322" height="22" fill="#f472b6" rx="3"/>
+<text x="220" y="110" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Dec 15 decision</text>
+<rect x="230" y="94" width="460" height="22" fill="#be185d" rx="3"/>
+<text x="698" y="110" font-size="11" font-weight="700" fill="#be185d">~10x by 2030 · ¥120bn</text>
+<text x="20" y="150" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">GLOBAL INP SUBSTRATE SUPPLY SHARE (TRENDFORCE, APPROX.)</text>
+<rect x="230" y="162" width="440" height="24" fill="#c7cbe0" rx="3"/>
+<rect x="670" y="162" width="55" height="24" fill="#be185d"/>
+<rect x="725" y="162" width="55" height="24" fill="#e8eaf2"/>
+<text x="220" y="179" font-size="11.5" font-weight="600" fill="#1a1a2e" text-anchor="end">Share of supply</text>
+<text x="450" y="179" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">Sumitomo Electric + AXT ~80%</text>
+<text x="697" y="179" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">JX ~10%</text>
+<text x="752" y="179" font-size="10" fill="#5a6a8a" text-anchor="middle">Other</text>
+<text x="20" y="226" font-size="10.5" fill="#5a6a8a">Lines start in stages from FY2028. 6-inch InP wafer prices rose ~250% to ~$5,000 after China licensed indium exports (Feb 2025).</text>
+</svg>
+      <div class="chart-note">Source: JX Advanced Metals filings, Jun 16 and Dec 15, 2026; TrendForce citing Reuters.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">インジウムリン基板<span class="annotation-card-en">InP substrate</span></div>
+        <div class="annotation-card-body">Full ¥120bn approved; ~¥150bn in total since 2025.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">光トランシーバー<span class="annotation-card-en">optical transceivers</span></div>
+        <div class="annotation-card-body">Customer contracts and price terms at February results.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">光電融合<span class="annotation-card-en">co-packaged optics</span></div>
+        <div class="annotation-card-body">Capacity arrives FY2028; rivals and China licences may shift prices.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Week Ahead: The Cabinet Is Set to Approve a Record Budget Above ¥140 Trillion on Friday With New Bonds Near ¥40 Trillion, the Same Morning as Tokyo CPI</div>
+    <div class="story-insight"><p>The government aims to approve its fiscal 2027 予算案 (yosan'an, draft budget) by 閣議決定 (kakugi kettei, cabinet decision) as early as Friday, December 25, Reuters reported on December 17, citing government sources. Kyodo reported the same day that general-account spending will exceed ¥140 trillion, against ¥122.3 trillion in the fiscal 2026 initial budget, a record for the third straight year. Added to the fiscal 2026 second supplementary budget compiled alongside it, the total is likely to pass ¥150 trillion. Tax revenue is projected above ¥90 trillion in both years, and 新規国債発行額 (shinki kokusai hakkōgaku, new bond issuance) will be held near ¥40 trillion, about the fiscal 2025 level including supplementaries. The budget is bigger partly because Prime Minister Takaichi moved spending that normally goes into year-end supplementaries into the initial budget, and partly because defense and growth investment rose; the Defense Ministry requested a record ¥8.9 trillion.</p>
+        <br>
+<p>The figures to check on Friday are the ¥40 trillion and the 想定金利 (sōtei kinri, assumed interest rate). In August the Finance Ministry requested ¥36.6 trillion for debt service, including ¥16.6 trillion of interest, at an assumed rate of 3.8%, up from 3.0% in fiscal 2026. Its formula adds about 1.1 percentage points to market yields, and the 10-year JGB traded near 2.7% after the BOJ's hike to 1.5% (Issue #203), so the request-stage rate still matches the market. The ¥40 trillion headline also excludes economic-security programs that the government has moved into a special account funded by bridge bonds, which Takahide Kiuchi of Nomura Research Institute says will let total borrowing rise while the general-account figure stays flat. The Finance Ministry's bond issuance plan, released with the budget, will show how much of that borrowing reaches the market and at which maturities, after this year's cuts to super-long issuance.</p>
+        <br>
+<p>Friday morning also brings Tokyo's December CPI, which economists expect to show core inflation accelerating to 3.2%, according to Trading Economics, and the November unemployment rate, seen steady at 2.4%. The BOJ releases minutes of its October meeting and the services producer price index earlier in the week. A record budget that still keeps issuance near ¥40 trillion would limit pressure on super-long yields, and a strong Tokyo print would support the case for a hike to 1.75% in the spring. If the issuance figure rises above ¥40 trillion or the assumed rate comes in below market yields, investors will read the budget as looser than the headline, and the yen near 161 per dollar leaves little room for that.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The cabinet is expected to approve a fiscal 2027 budget above ¥140 trillion as early as Friday, with tax revenue above ¥90 trillion and new bonds near ¥40 trillion. The bond figure, the assumed interest rate and the Finance Ministry's issuance plan decide how much supply reaches the JGB market, and Tokyo CPI the same morning tests the case for a spring hike to 1.75%.</div>
+    <div class="chart-box">
+      <div class="chart-title">Japan's initial budgets and debt service</div>
+<svg viewBox="0 0 860 280" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">GENERAL-ACCOUNT BUDGET, ¥ TRILLION (DARK = DEBT SERVICE)</text>
+<line x1="90" y1="220" x2="800" y2="220" stroke="#e8eaf2"/>
+<text x="82" y="224" font-size="10" fill="#5a6a8a" text-anchor="end">0</text>
+<line x1="90" y1="162" x2="800" y2="162" stroke="#e8eaf2"/>
+<text x="82" y="166" font-size="10" fill="#5a6a8a" text-anchor="end">50</text>
+<line x1="90" y1="105" x2="800" y2="105" stroke="#e8eaf2"/>
+<text x="82" y="109" font-size="10" fill="#5a6a8a" text-anchor="end">100</text>
+<line x1="90" y1="48" x2="800" y2="48" stroke="#e8eaf2"/>
+<text x="82" y="52" font-size="10" fill="#5a6a8a" text-anchor="end">150</text>
+<rect x="150" y="88" width="100" height="100" fill="#fbd38d" rx="3"/>
+<rect x="150" y="188" width="100" height="32" fill="#b45309"/>
+<text x="200" y="80" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">¥115.2tn</text>
+<text x="200" y="208" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">¥28.2tn</text>
+<text x="200" y="238" font-size="10.5" fill="#5a6a8a" text-anchor="middle">FY2025 initial · rate 2.0%</text>
+<rect x="370" y="79" width="100" height="105" fill="#fbd38d" rx="3"/>
+<rect x="370" y="184" width="100" height="36" fill="#b45309"/>
+<text x="420" y="71" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">¥122.3tn</text>
+<text x="420" y="206" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">¥31.2tn</text>
+<text x="420" y="238" font-size="10.5" fill="#5a6a8a" text-anchor="middle">FY2026 initial · rate 3.0%</text>
+<rect x="590" y="59" width="100" height="119" fill="#f6ad55" rx="3"/>
+<rect x="590" y="178" width="100" height="42" fill="#b45309"/>
+<text x="640" y="51" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">&gt;¥140tn</text>
+<text x="640" y="203" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">¥36.6tn</text>
+<text x="640" y="238" font-size="10.5" fill="#5a6a8a" text-anchor="middle">FY2027 draft · rate 3.8% (request)</text>
+<text x="20" y="264" font-size="10.5" fill="#5a6a8a">FY2027 debt service is the August request. New bonds to be held near ¥40tn; cabinet decision as early as Dec 25.</text>
+</svg>
+      <div class="chart-note">Source: Ministry of Finance; Kyodo and Reuters, Dec 17, 2026; Nikkei (FY2027 request).</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">予算案<span class="annotation-card-en">draft budget</span></div>
+        <div class="annotation-card-body">Above ¥140tn; tax revenue above ¥90tn.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">想定金利<span class="annotation-card-en">assumed rate</span></div>
+        <div class="annotation-card-body">Final rate and issuance plan on Dec 25; Tokyo CPI same day.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">新規国債発行額<span class="annotation-card-en">new bond issuance</span></div>
+        <div class="annotation-card-body">Special-account bridge bonds sit outside the ¥40tn figure.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #204 · DECEMBER 20, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
