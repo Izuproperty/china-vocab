@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #206 · Tuesday, December 22, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #206 · December 22, 2026</div>
+    <div class="masthead-sub">NTT Plans for AI Code-Breaking · MATCH Act Clears Congress 331-0 · Takaichi Seeks Raises Near 5%</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · SECURITY</div>
+      <div class="card-num">2<span class="card-num-unit">requirements</span></div>
+      <div class="card-label">NTT's AI-era rules: security margin and crypto-agility</div>
+      <div class="card-delta delta-green">PQC service widened beyond banks</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMIS · EXPORT CONTROLS</div>
+      <div class="card-num">150<span class="card-num-unit">days</span></div>
+      <div class="card-label">Clock for Japan to match US chip-tool curbs once law</div>
+      <div class="card-delta delta-red">House 331-0; Kokusai -6.6%</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · WAGES</div>
+      <div class="card-num">~6%<span class="card-num-unit">Rengo ask</span></div>
+      <div class="card-label">2027 shunto demand after 5.01% in 2026</div>
+      <div class="card-delta delta-amber">PM asks for raises like recent years</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">NTT Tells Japanese Companies to Plan for AI-Driven Code-Breaking and Widens Post-Quantum Migration Services From Banks to Infrastructure and Factories</div>
+    <div class="story-insight"><p>On December 21 日本電信電話 (Nippon Denshin Denwa, NTT), NTT Data and NTT Docomo Business published a joint proposal on how encryption should be designed now that AI is speeding up cryptanalysis. NTT set two requirements. Designers should give security margin priority over computational efficiency, for example by choosing longer keys. Systems should also be able to swap one cipher for another without stopping service, a property NTT calls クリプトアジリティ (kuriputo ajiriti, crypto-agility). NTT Data widened its 耐量子計算機暗号 (taiyōshi keisanki angō, post-quantum cryptography, PQC) migration service, sold to financial institutions since December 2024, to public agencies, critical infrastructure operators and manufacturers, and released a free vendor-neutral format for cataloguing the encryption an organization runs. NTT Docomo Business sells network links that change algorithms mid-session and showed a SIM-based version for edge devices.</p>
+        <br>
+<p>The trigger came from the United States. In early December a US AI company reported findings to the US government that affect the security of some encryption now in use. On December 2 the NSA told operators of national security systems to accelerate PQC migration, although a joint NSA, CISA and ONCD statement the same day said the AI threat is not imminent or widespread. Agencies in the UK, Germany and Australia then urged early migration, and on December 5 OpenAI and Anthropic said they would move their own systems to PQC in the first half of 2027. The planning assumption had been that quantum computers would threaten RSA and elliptic-curve keys sometime in the 2030s. Brent Waters, who runs NTT Research's cryptography lab, said current encryption is not broken but could become breakable far sooner than expected, and recommended longer keys and running algorithms in combination. NTT develops 格子暗号 (kōshi angō, lattice cryptography) such as NTRU, along with the QR-UOV and SQIsign schemes.</p>
+        <br>
+<p>NTT's release cites US, UK, German and Australian guidance and no Japanese government timetable, so Japan's largest telecom group is writing the domestic playbook and NTT Data is selling the first stage of it. That first stage is an inventory of where encryption sits inside a bank, utility or factory, which is slow consulting work billed by the hour. Demand of this kind flows to systems integrators such as NTT Data, Fujitsu and NEC and to security vendors. The cost falls on regional banks and manufacturers running old control systems, where 危殆化 (kitaika, a cipher becoming unsafe) in embedded hardware is expensive to fix because the crypto cannot be patched remotely. A migration deadline from the FSA or the Digital Agency would turn this from advice into fiscal 2027 budget lines.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> NTT now argues that AI could break some current encryption before quantum computers can, and it has extended PQC migration services from banks to government, infrastructure and factories. Encryption inventories and migration projects become a new revenue line for Japanese integrators. The bill lands on banks and manufacturers with old systems, and a regulator deadline would set the pace of spending.</div>
+    <div class="chart-box">
+      <div class="chart-title">From quantum timeline to AI timeline: PQC migration in 2026</div>
+<svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">POST-QUANTUM MIGRATION, TIMELINE</text>
+<line x1="50" y1="110" x2="830" y2="110" stroke="#c7cbe0" stroke-width="2"/>
+<circle cx="70" cy="110" r="5" fill="#5a6a8a"/>
+<text x="70" y="56" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Dec 2024</text>
+<text x="70" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">NTT Data PQC</text>
+<text x="70" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">service for banks</text>
+<circle cx="214" cy="110" r="5" fill="#5a6a8a"/>
+<text x="214" y="146" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Dec 2, 2026</text>
+<text x="214" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">NSA: accelerate</text>
+<text x="214" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle">PQC migration</text>
+<circle cx="358" cy="110" r="5" fill="#5a6a8a"/>
+<text x="358" y="56" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Dec 2-3</text>
+<text x="358" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">UK, Germany,</text>
+<text x="358" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Australia follow</text>
+<circle cx="502" cy="110" r="5" fill="#5a6a8a"/>
+<text x="502" y="146" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Dec 5</text>
+<text x="502" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">OpenAI, Anthropic:</text>
+<text x="502" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle">PQC by 1H 2027</text>
+<circle cx="646" cy="110" r="7" fill="#3730a3"/>
+<text x="646" y="56" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 21</text>
+<text x="646" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">NTT proposal:</text>
+<text x="646" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">crypto-agility</text>
+<circle cx="790" cy="110" r="5" fill="#5a6a8a"/>
+<text x="790" y="146" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">1H 2027</text>
+<text x="790" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">US AI labs'</text>
+<text x="790" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle">migration target</text>
+<text x="20" y="214" font-size="10.5" fill="#5a6a8a">Earlier planning assumed quantum computers would threaten RSA and ECC in the 2030s; the December guidance cites AI-driven cryptanalysis.</text></svg>
+      <div class="chart-note">Source: NTT, NTT Data, NTT Docomo Business joint release (Dec 21, 2026); BigGo Finance; Internet Watch.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">クリプトアジリティ<span class="annotation-card-en">crypto-agility</span></div>
+        <div class="annotation-card-body">NTT makes swappable ciphers a basic design requirement.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">耐量子計算機暗号<span class="annotation-card-en">PQC</span></div>
+        <div class="annotation-card-body">Whether the FSA or Digital Agency sets a migration deadline.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">危殆化<span class="annotation-card-en">compromise</span></div>
+        <div class="annotation-card-body">Old factory control systems with embedded crypto are costly to fix.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">Congress Sends the MATCH Act to Trump 331-0, Starting a 150-Day Clock for Tokyo to Match US Curbs on Chip Tools and Servicing in China</div>
+    <div class="story-insight"><p>The chip clauses that died with the fiscal 2027 defense bill came back as a standalone Export Controls Modernization Act (S.6088). The Senate passed it by unanimous consent early on December 20, Washington time, and the House passed it 331-0 on December 21, sending it to President Trump. The package joins three bills. AI OVERWATCH gives Congress a review of licences for advanced AI chips to China. The Chip Security Act requires location verification on exported data-center chips. The MATCH Act requires the Commerce and State departments to certify whether allies such as Japan and the Netherlands control sales and servicing of 半導体製造装置 (handōtai seizō sōchi, chipmaking equipment) to China as tightly as the US does. An ally judged short gets 150 days, extendable once by 90 days on national-security grounds, before US rules apply to its companies' tools and service work in China. Civil fines for violations rise about fourfold, to $1.2 million. For Tokyo Electron and its peers that means 域外適用 (ikigai tekiyō, extraterritorial application) of US law to Japanese-made machines.</p>
+        <br>
+<p>Tokyo traded the Senate vote on December 21. 国際電気 (Kokusai Denki, Kokusai Electric) fell as much as 6.6%, Screen Holdings almost 5% and 東京エレクトロン (Tōkyō Erekutoron, Tokyo Electron) as much as 2.1%, while the Nikkei rose 1.58% to 61,438.76 on AI and defense buying. China supplies at least a third of revenue at each company, including 36.4% of TEL's July-September sales and about 35% of Kokusai's. Service and parts are about a fifth of Kokusai's revenue, which is why it fell hardest: the MATCH text reaches 保守サービス (hoshu sābisu, maintenance services) for tools already installed in China, and that income keeps flowing after new sales stop. Analysts cited in market coverage estimate a 20-25% cut to annual operating profit for China-exposed Japanese toolmakers if servicing is caught.</p>
+        <br>
+<p>When the House blocked the defense bill on December 10 (Issue #196), investors read the delay as pushing Japan's deadline into late 2027, because bills not enacted by January 3 have to restart. Passage this week puts the 150-day window back to around late May 2027 if Trump signs soon, or late August with the waiver. The White House has not said whether he will sign, but neither chamber recorded a vote against. METI already widened prior reporting on lithography light-source and ceramic-chuck know-how on December 13 (Issue #197). Tokyo can now extend its own 外為法 (Gaitame-hō, Foreign Exchange and Foreign Trade Act) controls to servicing so that Washington certifies it as aligned, or it can leave Japanese firms to apply for US licences on their China business. Both paths reduce China service income. Aligning keeps the licensing decisions in Japanese hands, which matters to companies that need predictable rules. TEL's February 5 results are the first chance for management to size its China service exposure.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Congress passed the MATCH Act without a vote against, so Japan has roughly until late May 2027 to align its controls on chip tools and servicing in China, or Washington will regulate Japanese toolmakers' China business directly. Either route cuts China service revenue at Kokusai Electric, Screen and Tokyo Electron. The December 21 selloff priced risk to new tool sales more fully than the servicing exposure, which no company has yet quantified.</div>
+    <div class="chart-box">
+      <div class="chart-title">Tokyo moves on Dec 21 after the Senate vote (intraday, %)</div>
+<svg viewBox="0 0 860 236" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">JAPANESE CHIP-TOOL STOCKS VS NIKKEI, DEC 21, 2026</text>
+<text x="250" y="49" font-size="11" fill="#1a1a2e" text-anchor="end">Kokusai Electric (6525)</text>
+<rect x="262" y="34" width="480" height="22" fill="#e8eaf2" rx="3"/>
+<rect x="262" y="34" width="422" height="22" fill="#be185d" rx="3"/>
+<text x="692" y="49" font-size="11.5" font-weight="700" fill="#1a1a2e">-6.6% (max)</text>
+<text x="250" y="93" font-size="11" fill="#1a1a2e" text-anchor="end">Screen Holdings (7735)</text>
+<rect x="262" y="78" width="480" height="22" fill="#e8eaf2" rx="3"/>
+<rect x="262" y="78" width="320" height="22" fill="#be185d" rx="3"/>
+<text x="590" y="93" font-size="11.5" font-weight="700" fill="#1a1a2e">almost -5%</text>
+<text x="250" y="137" font-size="11" fill="#1a1a2e" text-anchor="end">Tokyo Electron (8035)</text>
+<rect x="262" y="122" width="480" height="22" fill="#e8eaf2" rx="3"/>
+<rect x="262" y="122" width="134" height="22" fill="#f472b6" rx="3"/>
+<text x="404" y="137" font-size="11.5" font-weight="700" fill="#1a1a2e">-2.1% (max)</text>
+<text x="250" y="181" font-size="11" fill="#1a1a2e" text-anchor="end">Nikkei 225 (close)</text>
+<rect x="262" y="166" width="480" height="22" fill="#e8eaf2" rx="3"/>
+<rect x="262" y="166" width="101" height="22" fill="#3730a3" rx="3"/>
+<text x="371" y="181" font-size="11.5" font-weight="700" fill="#1a1a2e">+1.58%</text>
+<text x="20" y="220" font-size="10.5" fill="#5a6a8a">MATCH clock: 150 days after enactment, +90 days with waiver. China is 36.4% of TEL sales, ~35% of Kokusai's.</text></svg>
+      <div class="chart-note">Source: Bloomberg via market reports (Dec 21, 2026); Senate S.6088; House vote 331-0 (Dec 21).</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">域外適用<span class="annotation-card-en">extraterritorial reach</span></div>
+        <div class="annotation-card-body">Congress passed MATCH without a vote against; Trump to sign or not.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">外為法<span class="annotation-card-en">FEFTA</span></div>
+        <div class="annotation-card-body">Whether METI extends Japan's controls to servicing to win certification.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">保守サービス<span class="annotation-card-en">maintenance</span></div>
+        <div class="annotation-card-body">Service on installed China tools is ~20% of Kokusai revenue.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Takaichi Asks Business and Unions for 2027 Raises Comparable to Recent Years as Rengo Targets About 6%, Feeding the Wage Data the BOJ Needs for Its Next Hike</div>
+    <div class="story-insight"><p>Prime Minister Sanae Takaichi convened a 政労使会議 (seirōshi kaigi, government-labor-management meeting) at her office on December 21 with Keidanren chair Yoshinobu Tsutsui, Japan Chamber of Commerce and Industry chair Ken Kobayashi and Rengo president Tomoko Yoshino. She asked for 2027 spring wage settlements at a level comparable to recent years and, in particular, a ベースアップ (bēsu appu, base pay increase) that beats inflation, and said the raises need to spread across the economy. She put weight on conditions for small and mid-sized firms, meaning cost pass-through and fair dealing with large customers, and said the government's Japan Growth Strategy and its regional strategy would be used together to draw out domestic investment.</p>
+        <br>
+<p>The labor side has already set its number. Under 連合 (Rengō, Rengo, the Japanese Trade Union Confederation), member unions won an average 5.01% in 2026, the third straight year above 5%, and Rengo's 2027 policy asks for about 6% and at least 5%, counting base pay and 定期昇給 (teiki shōkyū, scheduled seniority raises) together. Yoshino told reporters that fewer than half of unions reached 5% this year and that the test for 2027 is whether raises reach smaller employers. Tsutsui said he wants raises to take hold across supply chains, including subcontractors. Takaichi did not name a percentage, but 'comparable to recent years' points to another round near 5%.</p>
+        <br>
+<p>The Bank of Japan raised its policy rate to 1.5% on December 18 in a 7-2 vote, and Governor Kazuo Ueda said the bank has no preset pace and that the timing of the next move depends on data. Wage settlements are the data the board watches most closely, because they decide whether inflation driven by a weak yen and record crude prices turns into inflation sustained by pay. A prime minister, Keidanren and Rengo all backing raises near 5% makes another hike by mid-2027 more likely and keeps upward pressure on short-dated JGB yields, with the 2-year near 1.87%. For equities, base-pay gains support domestic consumption names, while smaller suppliers face margin pressure unless they can pass costs on. Keidanren's management guidelines for the round come out in January, and Rengo's first tally in mid-March is the number the BOJ will act on.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The prime minister, Keidanren and Rengo all support another year of raises near 5%, with Rengo asking for about 6%. That strengthens the BOJ's case for a further hike from 1.5% by mid-2027 and keeps short-dated JGB yields under upward pressure. The weak point is small firms, where fewer than half of unions reached 5% this year.</div>
+    <div class="chart-box">
+      <div class="chart-title">Rengo average settlement rate, %</div>
+<svg viewBox="0 0 860 236" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">RENGO WAGE SETTLEMENTS AND 2027 DEMAND</text>
+<text x="250" y="49" font-size="11" fill="#1a1a2e" text-anchor="end">2024 shunto (final)</text>
+<rect x="262" y="34" width="480" height="22" fill="#e8eaf2" rx="3"/>
+<rect x="262" y="34" width="350" height="22" fill="#fbd38d" rx="3"/>
+<text x="620" y="49" font-size="11.5" font-weight="700" fill="#1a1a2e">5.10%</text>
+<text x="250" y="93" font-size="11" fill="#1a1a2e" text-anchor="end">2025 shunto (final)</text>
+<rect x="262" y="78" width="480" height="22" fill="#e8eaf2" rx="3"/>
+<rect x="262" y="78" width="360" height="22" fill="#fbd38d" rx="3"/>
+<text x="630" y="93" font-size="11.5" font-weight="700" fill="#1a1a2e">5.25%</text>
+<text x="250" y="137" font-size="11" fill="#1a1a2e" text-anchor="end">2026 shunto</text>
+<rect x="262" y="122" width="480" height="22" fill="#e8eaf2" rx="3"/>
+<rect x="262" y="122" width="344" height="22" fill="#fbd38d" rx="3"/>
+<text x="614" y="137" font-size="11.5" font-weight="700" fill="#1a1a2e">5.01%</text>
+<text x="250" y="181" font-size="11" fill="#1a1a2e" text-anchor="end">2027 Rengo demand</text>
+<rect x="262" y="166" width="480" height="22" fill="#e8eaf2" rx="3"/>
+<rect x="262" y="166" width="411" height="22" fill="#b45309" rx="3"/>
+<text x="681" y="181" font-size="11.5" font-weight="700" fill="#1a1a2e">~6% (at least 5%)</text>
+<text x="20" y="220" font-size="10.5" fill="#5a6a8a">Base pay plus scheduled raises. Fewer than half of unions reached 5% in 2026 (Yoshino). BOJ policy rate 1.5% since Dec 21.</text></svg>
+      <div class="chart-note">Source: Rengo; Kyodo; Jiji Press (Dec 21, 2026).</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">政労使会議<span class="annotation-card-en">tripartite meeting</span></div>
+        <div class="annotation-card-body">PM, Keidanren and Rengo all back raises near 5%.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">連合<span class="annotation-card-en">Rengo</span></div>
+        <div class="annotation-card-body">First tally in mid-March sets up the BOJ's next move.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">ベースアップ<span class="annotation-card-en">base pay</span></div>
+        <div class="annotation-card-body">Small firms lag; fewer than half of unions hit 5% in 2026.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #206 · DECEMBER 22, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
