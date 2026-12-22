@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #207 · Wednesday, December 23, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #207 · December 23, 2026</div>
+    <div class="masthead-sub">METI Targets Cloud Compute Exports · Kawasaki Joins Foxconn Robot JV · Firms and Households Diverge</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · EXPORT CONTROL</div>
+      <div class="card-num">2027<span class="card-num-unit">Diet bill</span></div>
+      <div class="card-label">FEFTA amendment to license cloud compute for foreign users</div>
+      <div class="card-delta delta-amber">No compute threshold set yet</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-robotics">ROBOTICS · PHYSICAL AI</div>
+      <div class="card-num">49%<span class="card-num-unit">Kawasaki</span></div>
+      <div class="card-label">Stake in a Foxconn-controlled robot venture in Taiwan</div>
+      <div class="card-delta delta-green">Factories and hospitals first</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · ECONOMY</div>
+      <div class="card-num">¥161.5<span class="card-num-unit">per $</span></div>
+      <div class="card-label">Yen close Dec 22 as Tokyo flags a firm-household split</div>
+      <div class="card-delta delta-red">Consumption still stalled</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">METI Moves to Put Cloud Compute Rented to Foreign Users Under Export Control, Four Days After a METI-Backed GPU Cloud Landed on the US Entity List</div>
+    <div class="story-insight"><p>On December 22 a subcommittee of the 産業構造審議会 (Sangyō Kōzō Shingikai, Industrial Structure Council), METI's advisory body, published an interim report on export-control reform, and METI said it will draft amendments to the Foreign Exchange and Foreign Trade Act for submission to the Diet in 2027. The main change brings the 情報処理能力の提供 (jōhō shori nōryoku no teikyō, provision of information-processing capacity) under licensing. Japan already controls exports of some advanced computers and quantum computers, but a foreign customer who rents the same GPUs over the cloud from a data center in Japan falls outside the law because no goods cross the border. A METI official told reporters the rule would not be a blanket ban, would not name countries and would not touch routine commercial use such as e-commerce. It is aimed at overseas customers training AI that could be diverted to military use.</p>
+        <br>
+<p>The report also tightens rules on the chips themselves. Advanced semiconductors routed through Japan by 積み替え (tsumikae, transshipment) or sold through 仲介貿易 (chūkai bōeki, brokering between two foreign countries) would need a licence. Brokering controls today mainly cover weapons and weapons of mass destruction. METI is also weighing heavier penalties for unlicensed exports. Nikkei reports a separate track: a 事前届出制 (jizen todokede-sei, prior notification system) for transferring critical technologies abroad, under which METI could ask a company to halt a deal that would seriously damage the domestic economy. No compute threshold, start date or list of affected companies has been published.</p>
+        <br>
+<p>Washington moved first. In November the US Commerce Department published a rule requiring licences for advanced chips sent to data centers that supply large amounts of compute to companies headquartered in China and other D:5 countries, with 90 days of grace for existing arrangements. On December 18 it put Ubitus KK, a Tokyo GPU cloud that METI picked in December 2025 for a grant behind a ¥17 billion Blackwell build-out, on the Entity List for diverting chips (Issue #205). Without its own rule, Japan would leave US regulators to decide which foreign customers Japanese data centers may serve. The price is compliance work: GPU cloud operators such as Sakura Internet, KDDI and SoftBank, and foreign operators with Japan regions, will have to screen overseas customers and check what they train. On December 21 the government adopted a power strategy that plans 15 GW of supply for data centers by fiscal 2031 and 30 GW by fiscal 2035, and part of that capacity was expected to be rented to foreign customers.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> METI will license rentals of advanced compute to foreign customers from Japanese data centers and require licences for brokering and transshipping advanced chips, with a bill planned for 2027. A Japanese rule lowers the chance that Washington sets its own terms for Japanese GPU clouds after the Ubitus listing. It adds customer-screening costs for Sakura Internet, KDDI, SoftBank and foreign cloud regions, and the size of that cost depends on a compute threshold METI has not yet set.</div>
+    <div class="chart-box">
+      <div class="chart-title">From the US remote-access rule to a Japanese bill</div>
+<svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">COMPUTE EXPORT CONTROLS, TIMELINE</text>
+<line x1="50" y1="110" x2="830" y2="110" stroke="#c7cbe0" stroke-width="2"/>
+<circle cx="80" cy="110" r="5" fill="#5a6a8a"/>
+<text x="80" y="56" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Nov 2026</text>
+<text x="80" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">US rule: licences for</text>
+<text x="80" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">chips serving D:5 firms</text>
+<circle cx="260" cy="110" r="5" fill="#b91c1c"/>
+<text x="260" y="146" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">Dec 18</text>
+<text x="260" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Ubitus KK on</text>
+<text x="260" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle">US Entity List</text>
+<circle cx="440" cy="110" r="5" fill="#5a6a8a"/>
+<text x="440" y="56" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Dec 21</text>
+<text x="440" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Power strategy: 15 GW</text>
+<text x="440" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">FY2031, 30 GW FY2035</text>
+<circle cx="620" cy="110" r="7" fill="#3730a3"/>
+<text x="620" y="146" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 22</text>
+<text x="620" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">METI report: license</text>
+<text x="620" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle">cloud compute, brokering</text>
+<circle cx="790" cy="110" r="5" fill="#5a6a8a"/>
+<text x="790" y="56" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">2027</text>
+<text x="790" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">FEFTA amendment</text>
+<text x="790" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">to the Diet</text>
+<text x="20" y="214" font-size="10.5" fill="#5a6a8a">Not a blanket ban and not country-specific, per METI. Threshold, start date and affected firms not yet published.</text></svg>
+      <div class="chart-note">Source: METI interim report (Dec 22, 2026); Reuters; Nikkei; BIS Entity List rule (Dec 18); Power GX Strategy (Dec 21).</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">情報処理能力の提供<span class="annotation-card-en">cloud compute</span></div>
+        <div class="annotation-card-body">Japan will treat GPU rentals to foreign users like an export.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">仲介貿易<span class="annotation-card-en">brokering</span></div>
+        <div class="annotation-card-body">The compute threshold and start date METI sets in the 2027 bill.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">エンティティリスト<span class="annotation-card-en">Entity List</span></div>
+        <div class="annotation-card-body">More Japanese GPU clouds named by the US before Tokyo's rule exists.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · ROBOTICS</div>
+    <div class="story-headline">Kawasaki Heavy Signs for 49% of a Foxconn-Controlled Robotics Venture in Taiwan That Will Sell and Lease Semi-Humanoids to Factories and Hospitals</div>
+    <div class="story-insight"><p>川崎重工業 (Kawasaki Jūkōgyō, Kawasaki Heavy Industries, TSE: 7012) signed a memorandum of understanding on December 22 with Foxconn and its electronics-parts subsidiary 広宇科技 (Kōu Kagi, Pan-International, TWSE: 2328) to set up an AI robotics joint venture in Taiwan. Foxconn's venture fund and Pan-International will own 51% and Kawasaki 49%. The venture starts with セミヒューマノイド (semi hyūmanoido, semi-humanoid) robots, which pair a humanlike upper body with a wheeled base, built on Kawasaki's industrial and humanoid robot technology, and it will sell them to factories and hospitals. Revenue is planned from robot sales and leases, turnkey automation systems, maintenance and AI agent subscriptions, and later from using operating data as AI training material. Data centers and chip plants are named as later markets. Capital, launch date and management were not disclosed.</p>
+        <br>
+<p>The two companies already work together. In 2025 Foxconn built Nurabot, a nurse-assist robot based on Kawasaki's Nyokkey service robot, and it has been on trial in Taiwanese hospitals. Kawasaki brings more than 50 years of 動作制御 (dōsa seigyo, motion control) and robot arms, and it is one of the hardware partners in the physical AI platform Nvidia and Fujitsu launched in Tokyo in August. Pan-International makes wire harnesses for robot arms, has acquired an axial-flux motor business for humanoid joints and works with Chinese robot and component makers, according to Taiwanese reporting. Its parent 鴻海精密工業 (Honhai Seimitsu Kōgyō, Foxconn) runs the factories that would be the first customers and already builds robots on Nvidia's software.</p>
+        <br>
+<p>China's licence requirement for heavy or fast legged robots and high-torque joints takes effect on December 29, which raises the value of a joint and actuator supply chain outside China for buyers in the US and Japan. Tokyo's growth plan targets 30% of the global physical AI robot market by 2030 (Issue #193), and in this deal one of Japan's three large robot makers puts its humanoid technology into a company where a Taiwanese group holds the majority vote. Kawasaki gets a large first customer in Foxconn's own plants and a route to Foxconn's contract-manufacturing clients. It gives up control over pricing and over which markets the technology enters next. Kawasaki is valued mainly on aerospace, defense and energy, so robotics now has a partner that can buy in volume, but the MOU carries no capital commitment yet.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Kawasaki will hold 49% of a Foxconn-controlled venture in Taiwan that sells and leases semi-humanoid robots to factories and hospitals. The deal gives Kawasaki Foxconn's plants as early customers just as China starts licensing exports of high-torque robot joints on December 29. Kawasaki loses majority control over where its humanoid technology is deployed, and the MOU has no capital figure or start date.</div>
+    <div class="chart-box">
+      <div class="chart-title">Joint venture ownership and the road to the MOU</div>
+<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">PLANNED OWNERSHIP OF THE TAIWAN AI ROBOTICS JV</text>
+<rect x="40" y="34" width="397" height="34" fill="#0e7490" rx="3"/>
+<rect x="437" y="34" width="383" height="34" fill="#67c5d6" rx="3"/>
+<text x="238" y="56" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Foxconn venture fund + Pan-International 51%</text>
+<text x="628" y="56" font-size="12" font-weight="700" fill="#1a1a2e" text-anchor="middle">Kawasaki Heavy 49%</text>
+<line x1="50" y1="150" x2="830" y2="150" stroke="#c7cbe0" stroke-width="2"/>
+<circle cx="90" cy="150" r="5" fill="#5a6a8a"/>
+<text x="90" y="104" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">2025</text>
+<text x="90" y="120" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Nurabot trials in</text>
+<text x="90" y="134" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Taiwan hospitals</text>
+<circle cx="270" cy="150" r="5" fill="#5a6a8a"/>
+<text x="270" y="186" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Aug 13, 2026</text>
+<text x="270" y="202" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Nvidia-Fujitsu physical</text>
+<text x="270" y="216" font-size="10.5" fill="#1a1a2e" text-anchor="middle">AI platform launch</text>
+<circle cx="450" cy="150" r="5" fill="#b91c1c"/>
+<text x="450" y="104" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">Nov 30</text>
+<text x="450" y="120" font-size="10.5" fill="#1a1a2e" text-anchor="middle">China announces robot</text>
+<text x="450" y="134" font-size="10.5" fill="#1a1a2e" text-anchor="middle">and joint export licences</text>
+<circle cx="630" cy="150" r="7" fill="#0e7490"/>
+<text x="630" y="186" font-size="10.5" font-weight="700" fill="#0e7490" text-anchor="middle">Dec 22</text>
+<text x="630" y="202" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Kawasaki-Foxconn</text>
+<text x="630" y="216" font-size="10.5" fill="#1a1a2e" text-anchor="middle">JV MOU signed</text>
+<circle cx="800" cy="150" r="5" fill="#b91c1c"/>
+<text x="800" y="104" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">Dec 29</text>
+<text x="800" y="120" font-size="10.5" fill="#1a1a2e" text-anchor="middle">China controls</text>
+<text x="800" y="134" font-size="10.5" fill="#1a1a2e" text-anchor="middle">take effect</text>
+<text x="20" y="242" font-size="10.5" fill="#5a6a8a">Capital, launch date and management of the JV were not disclosed. First markets: factories and hospitals.</text></svg>
+      <div class="chart-note">Source: Kawasaki Heavy Industries / Pan-International release (Dec 22, 2026); Nikkei; Yahoo Taiwan; MOFCOM/GAC Announcement No. 63 (Nov 30).</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">セミヒューマノイド<span class="annotation-card-en">semi-humanoid</span></div>
+        <div class="annotation-card-body">Leases and subscriptions planned, beyond one-off robot sales.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">動作制御<span class="annotation-card-en">motion control</span></div>
+        <div class="annotation-card-body">Capital, launch date and whether outside tech partners join.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">広宇科技<span class="annotation-card-en">Pan-International</span></div>
+        <div class="annotation-card-body">Kawasaki holds 49% and does not control where the technology goes.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Tokyo Upgrades Its View of Business Conditions but Leaves Consumption Stalled, and the Cabinet Office Says the Recovery Is Splitting Between Firms and Households</div>
+    <div class="story-insight"><p>The government's December 月例経済報告 (Getsurei Keizai Hōkoku, Monthly Economic Report), approved at a ministers' meeting chaired by Prime Minister Sanae Takaichi on December 21, kept its 基調判断 (kichō handan, overall assessment) unchanged for a second month: the economy is recovering moderately on the whole, and the effects of the Middle East situation need watching. Inside that verdict it raised its view of corporate business conditions for the first time in two months, dropping the qualifier 'on the whole' to say they show improvement. It cited the December Tankan, where large manufacturers' sentiment reached its highest since 1991 on AI and chip demand. Private consumption stayed at 足踏み (ashibumi, a pause in the pickup), and domestic corporate goods prices moved from 'flat' to 'rising moderately'.</p>
+        <br>
+<p>The Cabinet Office said a 乖離 (kairi, divergence) has opened in the pace of recovery between companies, which are riding AI and semiconductor demand, and households, which are cutting back as prices rise. Real private consumption fell 0.2% in July-September while capital spending grew, and the unemployment rate was 2.4% in October. The office said a durable consumption recovery needs better consumer sentiment and conditions for continued wage increases, and the outlook section warns about swings in financial and capital markets. The yen closed at ¥161.52-54 per dollar in Tokyo on December 22, a level at which the authorities intervened twice this year, and November producer prices were up 7.7% with yen-based import prices up 28%.</p>
+        <br>
+<p>The split matters to the Bank of Japan, which raised its policy rate to 1.5% on December 18 and kept January open. Strong corporate profits support another round of raises near 5%, but weak spending suggests the yen and energy costs are driving part of current inflation, which is the case the two December dissenters made for waiting. A government that calls consumption stalled also has a reason to keep fiscal support coming: the cabinet is due to approve a record FY2027 budget above ¥140 trillion as early as December 25 (Issue #204), and the consumption tax on food drops to 1% in April. The report supports earnings at exporters and AI-linked manufacturers and gives domestic retail and services names little to work with until real wages turn up.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The government raised its view of business conditions, left consumption stalled and now describes a divergence between firms and households. That favors exporters and AI-linked manufacturers over domestic demand names until real wages recover. For the BOJ, weak spending gives the doves an argument against a January hike, while a yen near ¥161.5 argues for one.</div>
+    <div class="chart-box">
+      <div class="chart-title">December Monthly Economic Report: what moved and what did not</div>
+<svg viewBox="0 0 860 236" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">ITEM JUDGMENTS VS NOVEMBER</text>
+<text x="250" y="47" font-size="11" fill="#1a1a2e" text-anchor="end">Overall assessment</text><rect x="262" y="32" width="190" height="22" fill="#94a3b8" rx="3"/><text x="357" y="47" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">UNCHANGED</text><text x="466" y="47" font-size="10.5" fill="#3a4a6a">Moderate recovery; watch Middle East</text>
+<text x="250" y="81" font-size="11" fill="#1a1a2e" text-anchor="end">Business conditions</text><rect x="262" y="66" width="190" height="22" fill="#166534" rx="3"/><text x="357" y="81" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">UPGRADED</text><text x="466" y="81" font-size="10.5" fill="#3a4a6a">'On the whole' dropped; Tankan best since 1991</text>
+<text x="250" y="115" font-size="11" fill="#1a1a2e" text-anchor="end">Corporate goods prices</text><rect x="262" y="100" width="190" height="22" fill="#b45309" rx="3"/><text x="357" y="115" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">WORDING UP</text><text x="466" y="115" font-size="10.5" fill="#3a4a6a">'Flat' to 'rising moderately'; Nov CGPI +7.7% y/y</text>
+<text x="250" y="149" font-size="11" fill="#1a1a2e" text-anchor="end">Capital spending</text><rect x="262" y="134" width="190" height="22" fill="#94a3b8" rx="3"/><text x="357" y="149" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">UNCHANGED</text><text x="466" y="149" font-size="10.5" fill="#3a4a6a">Picking up</text>
+<text x="250" y="183" font-size="11" fill="#1a1a2e" text-anchor="end">Private consumption</text><rect x="262" y="168" width="190" height="22" fill="#b91c1c" rx="3"/><text x="357" y="183" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">STALLED</text><text x="466" y="183" font-size="10.5" fill="#3a4a6a">Pause in pickup; Jul-Sep real -0.2% q/q</text>
+<text x="20" y="222" font-size="10.5" fill="#5a6a8a">Cabinet Office: recovery pace diverging between firms and households. Yen ¥161.52-54 at 5pm Tokyo, Dec 22.</text></svg>
+      <div class="chart-note">Source: Cabinet Office Monthly Economic Report (Dec 21, 2026); Jiji Press; NHK; yen close per NHK (Dec 22).</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">業況判断<span class="annotation-card-en">business conditions</span></div>
+        <div class="annotation-card-body">Upgraded on the Tankan and AI and chip demand.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">乖離<span class="annotation-card-en">divergence</span></div>
+        <div class="annotation-card-body">January BOJ meeting and the first 2027 wage numbers.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">足踏み<span class="annotation-card-en">stalling</span></div>
+        <div class="annotation-card-body">Consumption stays weak while the yen holds near ¥161.5.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #207 · DECEMBER 23, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
