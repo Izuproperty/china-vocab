@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #218 · December 23, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .grid-4 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .grid-4, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #218 · December 23, 2026</div>
+    <div class="masthead-sub">Intel Wins Up to $22B of Chinese Chip Commitments · Moonshot's Kimi K3.2 Flash on Domestic Chips · State Paper Floats a Funded, Disclosed "National Team"</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · CHIPS</div>
+      <div class="card-num">2M+<span class="card-num-unit">chips</span></div>
+      <div class="card-label">Intel Crescent Island units ByteDance, Alibaba and Tencent have committed to buy, valued at $16-22 billion</div>
+      <div class="card-delta delta-amber">No firm orders, per one source</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · MODELS</div>
+      <div class="card-num">$1.20<span class="card-num-unit">/ M output tokens</span></div>
+      <div class="card-label">Kimi K3.2 Flash output price, 88% below K3.1 Pro by Caixin's count; runs on Ascend 950DT and Zhenwu M890</div>
+      <div class="card-delta delta-red">3.5x median tokens per task</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE &amp; MACRO · MARKETS</div>
+      <div class="card-num">-21<span class="card-num-unit">%</span></div>
+      <div class="card-label">CSI 300 near 3,990 against its June 22 high of 5,031, despite five support steps since Nov 2</div>
+      <div class="card-delta delta-amber">Stamp-duty funding floated, not adopted</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 01 · AI &amp; TECH · CHIPS / SUPPLY</div>
+    <div class="story-headline">ByteDance, Alibaba and Tencent Commit to More Than 2 Million Intel Crescent Island Chips Worth Up to $22 Billion, but the Bill on Trump's Desk Decides Whether They Ship</div>
+    <div class="story-insight">
+      <p>Reuters reports that Intel (英特尔) has purchase commitments (采购承诺) for more than 2 million Crescent Island chips from Chinese cloud firms, priced at $8,000 to $11,000 each, below Nvidia's (英伟达) roughly $11,400 RTX Pro 5500, whose China shipments Nvidia paused last week.</p>
+      <br>
+      <p>Intel can make more than 500,000 a year now, targets 1 million, and starts mass production in Q2 2027. Its D270 card lists 1.5 TB/s of memory bandwidth (显存带宽), above the 1,400 GB/s licensing test in S.6088.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Commitments of up to $22 billion equal two to four years of Intel's planned output, but they turn into revenue only if a China version clears the bandwidth test in the bill awaiting Trump's signature and Beijing does not discourage the purchases.</div>
+    <div class="chart-box">
+      <div class="chart-title">Intel's China Commitments Dwarf Its Quarterly AI Revenue but Trail Nvidia's Stalled Orders</div>
+      <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">VALUE, US$ BILLION</text>
+<rect x="250" y="38" width="400" height="26" fill="#9a8a7a"/><text x="240" y="56" font-size="11.5" fill="#1a1a2e" text-anchor="end">Nvidia RTX Pro 5500 orders (paused)</text><text x="658" y="56" font-size="12" font-weight="700" fill="#9a8a7a">35+ (3M+ units)</text>
+<rect x="250" y="70" width="183" height="26" fill="#c0392b"/><rect x="433" y="70" width="68" height="26" fill="#c0392b" fill-opacity="0.45"/><text x="240" y="88" font-size="11.5" fill="#1a1a2e" text-anchor="end">Intel Crescent Island commitments</text><text x="509" y="88" font-size="12" font-weight="700" fill="#c0392b">16-22 (2M+ units)</text>
+<rect x="250" y="102" width="83" height="26" fill="#166534"/><text x="240" y="120" font-size="11.5" fill="#1a1a2e" text-anchor="end">Intel data centre &amp; AI, Q3 revenue</text><text x="341" y="120" font-size="12" font-weight="700" fill="#166534">7.3</text>
+<line x1="250" y1="32" x2="250" y2="134" stroke="#1a1a2e"/>
+<text x="250" y="152" font-size="10" fill="#5a6a8a">Light red: upper end of the $16-22B range</text>
+<text x="30" y="186" font-size="11" font-weight="700" fill="#5a6a8a">PRICE, SUPPLY AND THE EXPORT TEST</text>
+<rect x="30" y="198" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="224" font-size="16" font-weight="700" fill="#1a1a2e">$8K-11K</text><text x="44" y="242" font-size="10" fill="#5a6a8a">Intel price vs Nvidia ~$11.4K</text>
+<rect x="222" y="198" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="236" y="224" font-size="16" font-weight="700" fill="#b45309">500K / yr</text><text x="236" y="242" font-size="10" fill="#5a6a8a">supply now; target 1M</text>
+<rect x="414" y="198" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="428" y="224" font-size="16" font-weight="700" fill="#b45309">Q2 2027</text><text x="428" y="242" font-size="10" fill="#5a6a8a">mass production</text>
+<rect x="606" y="198" width="180" height="56" rx="4" fill="#fff" stroke="#c0392b"/><text x="620" y="224" font-size="16" font-weight="700" fill="#c0392b">1.5 vs 1.4 TB/s</text><text x="620" y="242" font-size="10" fill="#5a6a8a">D270 vs S.6088 licence line</text>
+<text x="30" y="284" font-size="10.5" fill="#3a4a6a">S.6088 would also cap China and Macau shipments at half of US-use volume · China version specs undisclosed · US owns 9.9% of Intel</text>
+<text x="30" y="332" font-size="10" fill="#9a8a7a">Source: Reuters (Dec 22, 2026); Tom's Hardware, StockAnalysis (Dec 22); Reuters on Nvidia orders (Oct 20). Commitments are not firm orders.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · DEMAND</div>
+        <div class="annotation-card-zh">采购承诺<span class="annotation-card-en">cǎigòu chéngnuò · purchase commitment</span></div>
+        <div class="annotation-card-body">Buyers diversify after Nvidia's pause.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · SPECS</div>
+        <div class="annotation-card-zh">显存带宽<span class="annotation-card-en">xiǎncún dàikuān · memory bandwidth</span></div>
+        <div class="annotation-card-body">China version must fall below 1,400 GB/s.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · POLICY</div>
+        <div class="annotation-card-zh">出口管制<span class="annotation-card-en">chūkǒu guǎnzhì · export controls</span></div>
+        <div class="annotation-card-body">Signature or Beijing guidance can void orders.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 02 · AI &amp; TECH · FOUNDATION MODELS / DOMESTIC CHIPS</div>
+    <div class="story-headline">Moonshot's First Small Model, Kimi K3.2 Flash, Cuts Input Prices About 85% and Runs on Huawei and Alibaba Chips, but Uses 3.5 Times the Median Tokens per Task</div>
+    <div class="story-insight">
+      <p>Moonshot AI (月之暗面) launched its first lightweight model (轻量化模型) on Dec 22, with a 1M-token context window (上下文窗口), at $0.30 in and $1.20 out per million tokens. It is tuned for Huawei Ascend (昇腾) 950DT and T-Head's (平头哥) Zhenwu (真武) M890.</p>
+      <br>
+      <p>Moonshot admits the model tends to overthink (过度思考): Artificial Analysis counted 277,000 output tokens per task against a 79,700 median. Tencent Hunyuan (腾讯混元) opened its Hy4.1 Flash beta on Dec 21.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> A cheap model tuned to Ascend and Zhenwu lets Moonshot sell tokens on chips it can buy, but heavy token use narrows the real saving to the level of a $4.20-per-million model, and the Flash tier may draw revenue from K3.1 Pro before the Hong Kong IPO.</div>
+    <div class="chart-box">
+      <div class="chart-title">Close on Benchmarks, Far Heavier on Tokens</div>
+      <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">MMMU-PRO SCORE (MOONSHOT'S COMPARISON)</text>
+<rect x="250" y="38" width="400" height="24" fill="#9a8a7a"/><text x="240" y="55" font-size="11.5" fill="#1a1a2e" text-anchor="end">Claude Opus 5.5</text><text x="658" y="55" font-size="12" font-weight="700" fill="#9a8a7a">87.7</text>
+<rect x="250" y="68" width="400" height="24" fill="#9a8a7a"/><text x="240" y="85" font-size="11.5" fill="#1a1a2e" text-anchor="end">GPT-6.2 Sol</text><text x="658" y="85" font-size="12" font-weight="700" fill="#9a8a7a">87.6</text>
+<rect x="250" y="98" width="383" height="24" fill="#166534"/><text x="240" y="115" font-size="11.5" fill="#1a1a2e" text-anchor="end">Kimi K3.2 Flash</text><text x="641" y="115" font-size="12" font-weight="700" fill="#166534">83.9</text>
+<line x1="250" y1="32" x2="250" y2="128" stroke="#1a1a2e"/>
+<text x="30" y="156" font-size="11" font-weight="700" fill="#5a6a8a">OUTPUT TOKENS PER TASK (ARTIFICIAL ANALYSIS)</text>
+<rect x="250" y="166" width="400" height="24" fill="#c0392b"/><text x="240" y="183" font-size="11.5" fill="#1a1a2e" text-anchor="end">Kimi K3.2 Flash</text><text x="658" y="183" font-size="12" font-weight="700" fill="#c0392b">277,000</text>
+<rect x="250" y="196" width="115" height="24" fill="#b45309"/><text x="240" y="213" font-size="11.5" fill="#1a1a2e" text-anchor="end">Median model</text><text x="373" y="213" font-size="12" font-weight="700" fill="#b45309">79,700</text>
+<line x1="250" y1="160" x2="250" y2="226" stroke="#1a1a2e"/>
+<rect x="30" y="240" width="180" height="50" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="263" font-size="15" font-weight="700" fill="#166534">$0.30</text><text x="44" y="280" font-size="10" fill="#5a6a8a">per M input (~85% below Pro)</text>
+<rect x="222" y="240" width="180" height="50" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="236" y="263" font-size="15" font-weight="700" fill="#166534">$1.20</text><text x="236" y="280" font-size="10" fill="#5a6a8a">per M output (88% below Pro)</text>
+<rect x="414" y="240" width="180" height="50" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="428" y="263" font-size="15" font-weight="700" fill="#b45309">~$0.33</text><text x="428" y="280" font-size="10" fill="#5a6a8a">output cost per task</text>
+<rect x="606" y="240" width="180" height="50" rx="4" fill="#fff" stroke="#c0392b"/><text x="620" y="263" font-size="15" font-weight="700" fill="#c0392b">~$4.20</text><text x="620" y="280" font-size="10" fill="#5a6a8a">equivalent price at median tokens</text>
+<text x="30" y="332" font-size="10" fill="#9a8a7a">Source: Bloomberg, Euronews, Caixin, Artificial Analysis via Newzino (Dec 22, 2026). Benchmarks self-reported by Moonshot. Cost per task is our arithmetic.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · CHIPS</div>
+        <div class="annotation-card-zh">昇腾<span class="annotation-card-en">Shēngténg · Huawei Ascend</span></div>
+        <div class="annotation-card-body">Tuned for chips Moonshot can buy.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · WEIGHTS</div>
+        <div class="annotation-card-zh">轻量化模型<span class="annotation-card-en">qīngliànghuà móxíng · lightweight model</span></div>
+        <div class="annotation-card-body">API and open weights "in coming weeks".</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · COST</div>
+        <div class="annotation-card-zh">过度思考<span class="annotation-card-en">guòdù sīkǎo · overthinking</span></div>
+        <div class="annotation-card-body">3.5x tokens erode the price cut.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 03 · FINANCE &amp; MACRO · CAPITAL MARKETS / STATE SUPPORT</div>
+    <div class="story-headline">State Paper Floats Quarterly Disclosure and Stamp-Duty Funding for China's "National Team" as the CSRC Pledges Support With the CSI 300 21% Below Its June High</div>
+    <div class="story-insight">
+      <p>A Securities Times (证券时报) front-page editorial on Dec 21 defended the national team (国家队) and floated quarterly disclosure (信息披露), three- to five-year performance reviews and a share of stock stamp duty (印花税) as funding. It said the team supplies liquidity in panics and does not target index levels.</p>
+      <br>
+      <p>The CSRC (证监会) pledged to carry out stabilising measures. The State Council asked Central Huijin (中央汇金) for a bigger role on Nov 27; on Dec 14 the CSRC backed it acting as a stabilisation fund (平准基金).</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> A stamp-duty funding line and quarterly disclosure would make the backstop funded and visible, but the paper rules out defending index levels, so the CSI 300's 21% drawdown is unlikely to meet a hard floor, and none of the proposals is policy yet.</div>
+    <div class="chart-box">
+      <div class="chart-title">Five Support Steps Have Not Lifted the CSI 300 Off Its Lows</div>
+      <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">CSI 300 INDEX LEVEL</text>
+<rect x="250" y="38" width="400" height="26" fill="#166534"/><text x="240" y="56" font-size="11.5" fill="#1a1a2e" text-anchor="end">June 22 high</text><text x="658" y="56" font-size="12" font-weight="700" fill="#166534">5,031</text>
+<rect x="250" y="70" width="321" height="26" fill="#b45309"/><text x="240" y="88" font-size="11.5" fill="#1a1a2e" text-anchor="end">Oct 22 close (bear market)</text><text x="579" y="88" font-size="12" font-weight="700" fill="#b45309">4,036</text>
+<rect x="250" y="102" width="317" height="26" fill="#c0392b"/><text x="240" y="120" font-size="11.5" fill="#1a1a2e" text-anchor="end">Now (approx.)</text><text x="575" y="120" font-size="12" font-weight="700" fill="#c0392b">~3,990 (-21%)</text>
+<line x1="250" y1="32" x2="250" y2="134" stroke="#1a1a2e"/>
+<text x="30" y="166" font-size="11" font-weight="700" fill="#5a6a8a">THE SUPPORT SEQUENCE</text>
+<rect x="30" y="178" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="204" font-size="16" font-weight="700" fill="#1a1a2e">Nov 2</text><text x="44" y="222" font-size="10" fill="#5a6a8a">first of five support steps</text>
+<rect x="222" y="178" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="236" y="204" font-size="16" font-weight="700" fill="#166534">Nov 27 +4.2%</text><text x="236" y="222" font-size="10" fill="#5a6a8a">State Council backs Huijin role</text>
+<rect x="414" y="178" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="428" y="204" font-size="16" font-weight="700" fill="#b45309">Dec 14</text><text x="428" y="222" font-size="10" fill="#5a6a8a">CSRC: stabilisation-fund role</text>
+<rect x="606" y="178" width="180" height="56" rx="4" fill="#fff" stroke="#c0392b"/><text x="620" y="204" font-size="16" font-weight="700" fill="#c0392b">Dec 21</text><text x="620" y="222" font-size="10" fill="#5a6a8a">editorial: disclosure, stamp duty</text>
+<text x="30" y="264" font-size="10.5" fill="#3a4a6a">Record single-day state ETF buying in November: about ¥90 billion ($13.4 billion)</text>
+<text x="30" y="284" font-size="10.5" fill="#3a4a6a">Team sold into rallies in Jan-Feb 2026, per analysts tracking ETF flows</text>
+<text x="30" y="332" font-size="10" fill="#9a8a7a">Source: SCMP, Securities Times via investingLive and Bifu (Dec 21, 2026); Reuters. Index levels rounded. USD at ¥6.71/$ (onshore spot, Dec 21, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · FUNDING</div>
+        <div class="annotation-card-zh">印花税<span class="annotation-card-en">yìnhuāshuì · stamp duty</span></div>
+        <div class="annotation-card-body">A dedicated revenue line for the backstop.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · JANUARY</div>
+        <div class="annotation-card-zh">信息披露<span class="annotation-card-en">xìnxī pīlù · disclosure</span></div>
+        <div class="annotation-card-body">Q4 ETF holder reports show Huijin's buying.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · NO FLOOR</div>
+        <div class="annotation-card-zh">国家队<span class="annotation-card-en">guójiā duì · national team</span></div>
+        <div class="annotation-card-body">Liquidity in panics, not index targets.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #218 · DECEMBER 23, 2026 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.71/$ (ONSHORE SPOT CLOSE, DEC 21, 2026: 6.7101)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
