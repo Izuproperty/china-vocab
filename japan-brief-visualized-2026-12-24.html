@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #208 · Thursday, December 24, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #208 · December 24, 2026</div>
+    <div class="masthead-sub">Hands-Free AI Driving From FY2027 · Ibiden Booked to 2035 · Debt Service Hits ¥34.7tn</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · AUTOMOTIVE</div>
+      <div class="card-num">FY2027<span class="card-num-unit">launch</span></div>
+      <div class="card-label">Hands-free Level 2++ driving on city streets from Nissan and Honda</div>
+      <div class="card-delta delta-amber">Toyota's own AI follows in 2028</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMICONDUCTORS · SUBSTRATES</div>
+      <div class="card-num">2035<span class="card-num-unit">booked</span></div>
+      <div class="card-label">Ibiden capacity sold to Nvidia, AMD, Intel and Cisco</div>
+      <div class="card-delta delta-red">Shares -5.3% on Dec 22</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · FISCAL</div>
+      <div class="card-num">¥34.7<span class="card-num-unit">tn</span></div>
+      <div class="card-label">Record debt service in the ¥151.7tn FY2027 budget</div>
+      <div class="card-delta delta-red">22.9% of spending</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Japan's Carmakers Will Sell Hands-Free AI Driving on City Streets From FY2027, With Nissan and Honda Buying the Software and Toyota Writing Its Own</div>
+    <div class="story-insight"><p>Major Japanese automakers will start selling models in fiscal 2027 with 先進運転支援システム (senshin unten shien shisutemu, advanced driver-assistance systems) that allow 手放し運転 (tebanashi unten, hands-free driving) on ordinary city streets as well as highways, Jiji Press reported on December 23. The systems are rated Level 2++: the driver stays legally responsible and must be ready to take over at any moment. They use an エンドツーエンド (endo tsū endo, end-to-end) design, in which a single AI model takes images from six cameras, predicts how nearby cars and pedestrians will move, and steers and brakes directly. Current systems chain hand-written rules together instead. In a mid-November test in Tokyo's Chiyoda Ward, a car running AI Driver software from British startup Wayve changed lanes, slowed for parked cars and pedestrians and moved its stopping point by one to two metres on a road-work flagger's hand signal. The driver did not intervene during the 30-minute run.</p>
+        <br>
+<p>日産自動車 (Nissan Jidōsha, Nissan Motor, TSE: 7201) plans to fit the system to its Elgrand luxury minivan as early as fiscal 2027, combining Wayve's software with its own lidar-based Ground Truth Perception under agreements the two companies signed in December 2025. Honda will use another company's system in a new Vezel SUV. Jiji did not name the supplier; Honda has invested in US startup Helm.ai since 2022 and signed a multiyear end-to-end development deal with it in July 2025. Toyota will put its own AI into mass-production cars from 2028. Level 4 robotaxis, which need no driver, already carry paying passengers in the US and China. Yuta Ishiko of PwC Consulting told Jiji that foreign IT companies lead because they run everything from the software to the ride-hailing service, and few Japanese companies cover the whole business.</p>
+        <br>
+<p>Nissan and Honda are licensing the driving model from outside developers, so part of the value of each car moves to software suppliers who own the training data and the model updates. Toyota keeps that layer in-house and arrives a year later. Liability is shifting at the same time: Tokyo plans a bill in the January Diet session that would make self-driving software developers carry recall duties (Issue #185), which would bring Wayve and other suppliers inside Japan's recall system. End-to-end models also need more onboard compute than rule-based systems, which raises chip content per vehicle for suppliers such as Renesas and Denso.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Nissan and Honda will sell hands-free urban driving from fiscal 2027 on software from Wayve and an outside supplier, and Toyota follows with its own AI in 2028. Licensing the model cuts development cost but hands part of the margin and the data to foreign developers, so Toyota's in-house route is the one that keeps that value in Japan. The recall-duty bill due in January will set how much liability the software suppliers carry.</div>
+    <div class="chart-box">
+      <div class="chart-title">Hands-free AI driving: from Tokyo demos to showroom models</div>
+<svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">LEVEL 2++ HANDS-FREE DRIVING, TIMELINE</text>
+<line x1="50" y1="110" x2="830" y2="110" stroke="#c7cbe0" stroke-width="2"/>
+<circle cx="90" cy="110" r="5" fill="#5a6a8a"/><text x="90" y="56" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Dec 2025</text><text x="90" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Nissan, Wayve sign</text><text x="90" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">definitive agreements</text>
+<circle cx="260" cy="110" r="5" fill="#5a6a8a"/><text x="260" y="146" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Nov 2026</text><text x="260" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Wayve car: 30 min in</text><text x="260" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Chiyoda, no takeover</text>
+<circle cx="430" cy="110" r="5" fill="#b91c1c"/><text x="430" y="56" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">Jan 2027</text><text x="430" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Diet bill: recall duty</text><text x="430" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">for software makers</text>
+<circle cx="610" cy="110" r="7" fill="#3730a3"/><text x="610" y="146" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">FY2027</text><text x="610" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Nissan Elgrand (Wayve),</text><text x="610" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Honda Vezel (outside AI)</text>
+<circle cx="790" cy="110" r="5" fill="#3730a3"/><text x="790" y="56" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">2028</text><text x="790" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Toyota's own AI in</text><text x="790" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">mass-production cars</text>
+<text x="20" y="214" font-size="10.5" fill="#5a6a8a">Level 2++: hands-free on highways and city streets; driver stays responsible. Level 4 robotaxis already run in the US and China.</text></svg>
+      <div class="chart-note">Source: Jiji Press (Dec 23, 2026); Nissan releases (Sep 2025, Dec 2025); Issue #185.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">エンドツーエンド<span class="annotation-card-en">end-to-end</span></div>
+        <div class="annotation-card-body">One camera-fed model replaces rule chains in FY2027 cars.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">リコール<span class="annotation-card-en">recall</span></div>
+        <div class="annotation-card-body">The January bill that puts software developers under recall duties.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">外部調達<span class="annotation-card-en">outside sourcing</span></div>
+        <div class="annotation-card-body">Nissan and Honda pay foreign developers for the core driving model.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">Ibiden Says Its AI Substrate Capacity Is Sold Through 2035, Including Four Plants It Has Not Built, and the Shares Fall 5%</div>
+    <div class="story-insight"><p>イビデン (Ibiden, TSE: 4062), which makes the 基板 (kiban, package substrates) that connect AI processors to server boards, has almost no capacity left to sell before 2035, president Koji Kawashima told Bloomberg Television on December 22. The bookings cover current lines and four new factories that will cost about ¥2 trillion ($12.4 billion) and add output from 2030, and he expects nearly a decade of production to be sold by the end of this year. Nvidia, AMD, Intel and Cisco hold most of it, and Kawashima said a new customer offering four times the price would not displace an existing contract. Ibiden aims to double its 生産能力 (seisan nōryoku, production capacity) by 2030, while he puts market demand then at 3.5 times today's level. The company's own October forecast has AI-server substrate wiring volume at 5.4 times this year's. Construction lead times and a shortage of engineers limit how fast it can add more.</p>
+        <br>
+<p>Ibiden holds an estimated 70% to 80% of the AI-server substrate market. Its board has approved only part of the four-plant build so far, including ¥171.5 billion for GPU substrates at the Ono plant in Gifu from fiscal 2030 (Issue #187). About ¥500 billion of current spending is funded by 前払い金 (maebaraikin, advance payments) and other money from Nvidia and Intel, according to reporting on the interview. The shares closed down 5.28% on December 22 and fell again on December 23, when Advantest lost 6% and Tokyo Electron 2.5% after a US chip-stock sell-off and Congress's passage of the MATCH Act. The stock is still up more than 70% this year.</p>
+        <br>
+<p>A booked decade gives Ibiden revenue visibility that few Japanese hardware makers have, and customer prepayments cut the balance-sheet risk of a ¥2 trillion build. The shares fell because the bookings come from an interview, not a filing, and Ibiden has disclosed no prices or cancellation terms. Customers are also arranging other suppliers. Nvidia is moving some substrate purchases for its Rubin platform to Taiwan, where Unimicron's Nvidia-funded lines start in the second quarter of 2027, and Shinko Electric begins substrate output at its new Mobara plant in fiscal 2028 (Issue #126). With Ibiden's capacity doubling and demand rising 3.5 times, buyers have to fund rivals to cover the difference.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Ibiden says Nvidia, AMD, Intel and Cisco have booked its existing and planned capacity through 2035, with customer prepayments covering part of a ¥2 trillion build. That supports pricing and lowers the financing risk of the expansion. Ibiden plans to double capacity while it expects demand to grow 3.5 times, so its market share is likely to fall as customers pay Unimicron and Shinko to fill the gap, even as its own volumes rise.</div>
+    <div class="chart-box">
+      <div class="chart-title">AI substrate supply versus demand by 2030 (today = 1.0)</div>
+<svg viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">INDEX, 2030 VS TODAY</text>
+<text x="250" y="52" font-size="11" fill="#1a1a2e" text-anchor="end">Today</text><rect x="262" y="36" width="90" height="24" fill="#94a3b8" rx="3"/><text x="360" y="52" font-size="11" font-weight="700" fill="#1a1a2e">1.0x</text>
+<text x="250" y="88" font-size="11" fill="#1a1a2e" text-anchor="end">Ibiden capacity target</text><rect x="262" y="72" width="180" height="24" fill="#be185d" rx="3"/><text x="450" y="88" font-size="11" font-weight="700" fill="#1a1a2e">2.0x</text>
+<text x="250" y="124" font-size="11" fill="#1a1a2e" text-anchor="end">Market demand (CEO)</text><rect x="262" y="108" width="315" height="24" fill="#3730a3" rx="3"/><text x="585" y="124" font-size="11" font-weight="700" fill="#1a1a2e">3.5x</text>
+<text x="250" y="160" font-size="11" fill="#1a1a2e" text-anchor="end">AI-server wiring volume (Ibiden)</text><rect x="262" y="144" width="486" height="24" fill="#1a1a2e" rx="3"/><text x="756" y="160" font-size="11" font-weight="700" fill="#1a1a2e">5.4x</text>
+<text x="20" y="204" font-size="10.5" fill="#5a6a8a">Four new plants (~¥2tn) add capacity from 2030. Board-approved so far includes ¥171.5bn at Ono Cell 8.</text></svg>
+      <div class="chart-note">Source: Koji Kawashima, Bloomberg TV (Dec 22, 2026); Ibiden results materials (Oct 30, 2026). Indexes are company estimates.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">完売<span class="annotation-card-en">sold out</span></div>
+        <div class="annotation-card-body">Existing and planned capacity booked through 2035.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">前払い金<span class="annotation-card-en">advance payments</span></div>
+        <div class="annotation-card-body">Whether filings confirm customer funding of the ¥2tn build.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">分散調達<span class="annotation-card-en">multi-sourcing</span></div>
+        <div class="annotation-card-body">Nvidia shifting some Rubin substrate orders to Taiwan.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Takaichi's Record ¥151.7 Trillion Budget Spends a Record ¥34.7 Trillion on Debt Service, More Than Twice Defense, as New Bonds Rise to ¥39.5 Trillion</div>
+    <div class="story-insight"><p>Prime Minister Sanae Takaichi said on December 23 that the FY2027 一般会計 (ippan kaikei, general account) budget will total ¥151.7 trillion, up about 24% from ¥122.3 trillion in the current year's initial budget, with cabinet approval expected on Friday, December 25. 新規国債 (shinki kokusai, new government bond issuance) will be ¥39.5 trillion, in line with her pledge of about ¥40 trillion and up from under ¥30 trillion in the FY2026 initial budget. She put tax revenue at close to ¥100 trillion. Part of the jump comes from moving spending that used to run through supplementary budgets into the initial budget, and the government says it will compile no supplementary budget next year. Finance Minister Satsuki Katayama said a spending review should recover a record ¥3.5 trillion of idle funds.</p>
+        <br>
+<p>国債費 (kokusai-hi, debt-servicing costs) rise 10.9% to a record ¥34.7 trillion from ¥31.3 trillion, according to a government document seen by Reuters. That is 22.9% of spending, second only to 社会保障費 (shakai hoshō-hi, social security) at ¥40.9 trillion and more than 2.5 times the ¥13.4 trillion for defense. It is below the ¥36.6 trillion the Finance Ministry requested in August (Issue #204). For the current year, a ¥14.1 trillion supplementary budget, including ¥1.7 trillion for fuel subsidies and a ¥2 trillion reserve for the Middle East, will be paid for from higher-than-expected tax revenue without new bonds. On the issuance plan, sources said on December 23 that the ministry will hold long-term and super-long issuance at current levels, and a senior official told primary dealers in November that any extra supply would more likely come at the short end.</p>
+        <br>
+<p>Each BOJ hike raises the yield on new and refinanced JGBs, so the policy rate now feeds straight into the budget, and debt service is growing faster than any other large spending line. Holding super-long issuance flat protects the part of the curve that sold off hardest this year. The roughly ¥10 trillion of additional new bonds then falls on shorter maturities, where yields respond most to BOJ hikes. Minutes of the October BOJ meeting, released on December 23, showed the board agreed to keep raising rates, with some members urging faster moves toward neutral. A rising interest bill gives the government a fiscal reason to prefer a slow pace, while banks holding short JGBs earn more with each step.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The FY2027 budget holds new borrowing to ¥39.5 trillion by counting on nearly ¥100 trillion of inflation-lifted tax revenue, while debt service climbs to a record ¥34.7 trillion. Flat super-long supply supports 20- to 40-year JGBs and pushes extra issuance into shorter maturities that already carry BOJ hike risk. If tax revenue disappoints or rates rise faster than budgeted, the ¥40 trillion cap on new bonds is the number most likely to break.</div>
+    <div class="chart-box">
+      <div class="chart-title">FY2027 budget: the big lines (¥ trillion)</div>
+<svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">FY2027 INITIAL BUDGET, SELECTED LINES</text>
+<text x="250" y="50" font-size="11" fill="#1a1a2e" text-anchor="end">Tax revenue (approx.)</text><rect x="262" y="34" width="480" height="24" fill="#166534" rx="3"/><text x="750" y="50" font-size="11" font-weight="700" fill="#1a1a2e">~100</text>
+<text x="250" y="86" font-size="11" fill="#1a1a2e" text-anchor="end">Social security</text><rect x="262" y="70" width="196" height="24" fill="#5a6a8a" rx="3"/><text x="466" y="86" font-size="11" font-weight="700" fill="#1a1a2e">40.9</text>
+<text x="250" y="122" font-size="11" fill="#1a1a2e" text-anchor="end">New JGB issuance</text><rect x="262" y="106" width="190" height="24" fill="#b45309" rx="3"/><text x="460" y="122" font-size="11" font-weight="700" fill="#1a1a2e">39.5 (FY26 initial: under 30)</text>
+<text x="250" y="158" font-size="11" fill="#1a1a2e" text-anchor="end">Debt service</text><rect x="262" y="142" width="167" height="24" fill="#b91c1c" rx="3"/><text x="437" y="158" font-size="11" font-weight="700" fill="#1a1a2e">34.7 (FY26: 31.3, +10.9%)</text>
+<text x="250" y="194" font-size="11" fill="#1a1a2e" text-anchor="end">Defense</text><rect x="262" y="178" width="64" height="24" fill="#94a3b8" rx="3"/><text x="334" y="194" font-size="11" font-weight="700" fill="#1a1a2e">13.4</text>
+<text x="20" y="244" font-size="10.5" fill="#5a6a8a">Total general account ¥151.7tn vs ¥122.3tn in FY2026. Cabinet approval expected Dec 25. No FY2027 supplementary planned.</text></svg>
+      <div class="chart-note">Source: Takaichi remarks (Dec 23, 2026); Reuters; Nikkei; Kyodo. Tax revenue 'nearly ¥100tn' shown as 100.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">国債費<span class="annotation-card-en">debt service</span></div>
+        <div class="annotation-card-body">Record ¥34.7tn, 22.9% of spending.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">国債発行計画<span class="annotation-card-en">issuance plan</span></div>
+        <div class="annotation-card-body">Maturity split in the plan the cabinet approves Friday.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">税収<span class="annotation-card-en">tax revenue</span></div>
+        <div class="annotation-card-body">A shortfall from ¥100tn breaks the ¥40tn bond cap.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #208 · DECEMBER 24, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
