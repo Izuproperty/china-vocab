@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #219 · December 24, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .grid-4 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .grid-4, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #219 · December 24, 2026</div>
+    <div class="masthead-sub">Tencent's Hy World 3 Builds Editable 3D Worlds · Xpeng Opens YOYO Robotaxi to the Public · Beijing Weighs a Rare Earth Ban Over the US Chip Bill</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · WORLD MODELS</div>
+      <div class="card-num">3.07<span class="card-num-unit">/ 5</span></div>
+      <div class="card-label">Hy World 3 rating in Tencent's commissioned study, vs 2.67 for World Labs' Marble 1.1-Plus</div>
+      <div class="card-delta delta-amber">Self-commissioned; weights unscheduled</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · ROBOTAXI</div>
+      <div class="card-num">10,000+<span class="card-num-unit">trial orders</span></div>
+      <div class="card-label">Completed before XPENG YOYO opened to the public in Guangzhou on Dec 22, on 3,000 TOPS of in-house chips</div>
+      <div class="card-delta delta-red">Fleet size and fares undisclosed</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE &amp; MACRO · TRADE</div>
+      <div class="card-num">91<span class="card-num-unit">%</span></div>
+      <div class="card-label">China's share of refined rare earths used in magnets (IEA, 2024); Beijing weighs a ban if the chip bill becomes law</div>
+      <div class="card-delta delta-amber">Truce and suspension expire Jan 10</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 01 · AI &amp; TECH · WORLD MODELS</div>
+    <div class="story-headline">Tencent's Hy World 3 Turns Text and Photos Into 8K 3D Worlds That Coding Agents Can Edit in Blender, but Tencent Has Not Said When the Weights Ship and Geometry Is Its Weakest Score</div>
+    <div class="story-insight">
+      <p>Tencent Hunyuan (腾讯混元) released Hy World 3, a world model (世界模型) that turns text, images or a panorama (全景图) into an 8K scene, reconstructs it with 3D Gaussian splatting (三维高斯泼溅) and exports an editable Blender file.</p>
+      <br>
+      <p>In a study the authors commissioned, it scored 3.07 of 5 against 2.67 for World Labs' Marble 1.1-Plus. Geometry was its weakest dimension at 2.66. Code is promised; the weight licence is not.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Hy World 3's editable Blender output gives Tencent a product game studios could pay for, but the lead over World Labs' Marble rests on a study Tencent commissioned, and no price, API or weight licence exists yet.</div>
+    <div class="chart-box">
+      <div class="chart-title">Hy World 3 Leads Tencent's Own Rating Study, With Geometry the Weak Spot</div>
+      <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">OVERALL HUMAN RATING, 5-POINT SCALE (AUTHOR-COMMISSIONED STUDY)</text>
+<rect x="250" y="38" width="307" height="26" fill="#c0392b"/><text x="240" y="56" font-size="11.5" fill="#1a1a2e" text-anchor="end">Hy World 3 (Tencent)</text><text x="565" y="56" font-size="12" font-weight="700" fill="#c0392b">3.07</text>
+<rect x="250" y="70" width="271" height="26" fill="#b45309"/><text x="240" y="88" font-size="11.5" fill="#1a1a2e" text-anchor="end">Hy-World 2.1 (Tencent)</text><text x="529" y="88" font-size="12" font-weight="700" fill="#b45309">2.71</text>
+<rect x="250" y="102" width="267" height="26" fill="#9a8a7a"/><text x="240" y="120" font-size="11.5" fill="#1a1a2e" text-anchor="end">Marble 1.1-Plus (World Labs)</text><text x="525" y="120" font-size="12" font-weight="700" fill="#9a8a7a">2.67</text>
+<rect x="250" y="134" width="150" height="26" fill="#9a8a7a"/><text x="240" y="152" font-size="11.5" fill="#1a1a2e" text-anchor="end">Lyra 2.0</text><text x="408" y="152" font-size="12" font-weight="700" fill="#9a8a7a">1.50</text>
+<line x1="250" y1="32" x2="250" y2="166" stroke="#1a1a2e"/>
+<text x="30" y="196" font-size="11" font-weight="700" fill="#5a6a8a">WHAT IT GENERATES, AND WHERE IT FALLS SHORT</text>
+<rect x="30" y="208" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="234" font-size="16" font-weight="700" fill="#1a1a2e">8K</text><text x="44" y="252" font-size="10" fill="#5a6a8a">panorama, then 3D</text>
+<rect x="222" y="208" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="236" y="234" font-size="16" font-weight="700" fill="#166534">1,200+</text><text x="236" y="252" font-size="10" fill="#5a6a8a">frames in internal sequences</text>
+<rect x="414" y="208" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="428" y="234" font-size="16" font-weight="700" fill="#166534">+0.59</text><text x="428" y="252" font-size="10" fill="#5a6a8a">input adherence lead vs Marble</text>
+<rect x="606" y="208" width="180" height="56" rx="4" fill="#fff" stroke="#c0392b"/><text x="620" y="234" font-size="16" font-weight="700" fill="#c0392b">2.66 / 5</text><text x="620" y="252" font-size="10" fill="#5a6a8a">geometry, its lowest score</text>
+<text x="30" y="294" font-size="10.5" fill="#3a4a6a">Pipeline: generator (panoramas, new views) → reconstructor (3D Gaussian splatting, one pass) → composer (Hy3D meshes, Blender export)</text>
+<text x="30" y="332" font-size="10" fill="#9a8a7a">Source: Hy World 3 technical report (arXiv, Dec 21, 2026) via wpnews, Pandaily, IT Home. Ratings self-reported; rater pool and prompts unpublished.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · EDITABLE</div>
+        <div class="annotation-card-zh">世界模型<span class="annotation-card-en">shìjiè móxíng · world model</span></div>
+        <div class="annotation-card-body">Blender export fits studio workflows.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · WEIGHTS</div>
+        <div class="annotation-card-zh">开源<span class="annotation-card-en">kāiyuán · open source</span></div>
+        <div class="annotation-card-body">Code promised; weight licence unstated.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · GEOMETRY</div>
+        <div class="annotation-card-zh">三维高斯泼溅<span class="annotation-card-en">sānwéi Gāosī pōjiàn · 3D Gaussian splatting</span></div>
+        <div class="annotation-card-body">Geometry scored lowest, 2.66 of 5.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 02 · AI &amp; TECH · AUTONOMOUS DRIVING</div>
+    <div class="story-headline">Xpeng Opens Its YOYO Robotaxi to the Public in Guangzhou on Four In-House Turing Chips and No Lidar, but Gives No Fleet Size or Fares</div>
+    <div class="story-insight">
+      <p>Xpeng (小鹏汽车) opened XPENG YOYO (小鹏悠游) to the public in Guangzhou's Tianhe and Huangpu districts on Dec 22, using GX SUVs with four Turing chips (图灵芯片) at 3,000 TOPS, no lidar and no HD maps.</p>
+      <br>
+      <p>More than 5,000 internal users and 10,000+ trial orders preceded the launch. Fleet size, fares and safety-officer status are undisclosed, while Apollo Go (萝卜快跑) runs in 30 cities.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Opening YOYO to the public puts Xpeng's camera-only, in-house-chip robotaxi into a real market test, but without a fleet size, fares or safety-officer status there is no way yet to judge its cost advantage against Apollo Go and Pony.ai.</div>
+    <div class="chart-box">
+      <div class="chart-title">Thirteen Months From Announcement to Public Rides</div>
+      <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">XPENG YOYO MILESTONES</text>
+<line x1="60" y1="80" x2="770" y2="80" stroke="#1a1a2e" stroke-width="2"/>
+<circle cx="60" cy="80" r="6" fill="#1a1a2e"/><text x="60" y="58" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">Nov 2025</text><text x="60" y="44" font-size="10" fill="#5a6a8a" text-anchor="middle">announced</text>
+<circle cx="178" cy="80" r="6" fill="#1a1a2e"/><text x="178" y="104" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">Jan 2026</text><text x="178" y="118" font-size="10" fill="#5a6a8a" text-anchor="middle">road tests</text>
+<circle cx="296" cy="80" r="6" fill="#1a1a2e"/><text x="296" y="58" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">May</text><text x="296" y="44" font-size="10" fill="#5a6a8a" text-anchor="middle">1st mass-built car</text>
+<circle cx="414" cy="80" r="6" fill="#1a1a2e"/><text x="414" y="104" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">Aug</text><text x="414" y="118" font-size="10" fill="#5a6a8a" text-anchor="middle">remote-test licence</text>
+<circle cx="532" cy="80" r="6" fill="#1a1a2e"/><text x="532" y="58" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">Oct</text><text x="532" y="44" font-size="10" fill="#5a6a8a" text-anchor="middle">L4 trial approval</text>
+<circle cx="650" cy="80" r="6" fill="#1a1a2e"/><text x="650" y="104" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">Oct 8</text><text x="650" y="118" font-size="10" fill="#5a6a8a" text-anchor="middle">invite-only rides</text>
+<circle cx="768" cy="80" r="6" fill="#c0392b"/><text x="768" y="58" font-size="11" font-weight="700" fill="#c0392b" text-anchor="middle">Dec 22</text><text x="768" y="44" font-size="10" fill="#5a6a8a" text-anchor="middle">public launch</text>
+<text x="30" y="156" font-size="11" font-weight="700" fill="#5a6a8a">WHAT XPENG DISCLOSED, AND WHAT IT DID NOT</text>
+<rect x="30" y="168" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="194" font-size="16" font-weight="700" fill="#166534">3,000 TOPS</text><text x="44" y="212" font-size="10" fill="#5a6a8a">4 Turing chips, no lidar</text>
+<rect x="222" y="168" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="236" y="194" font-size="16" font-weight="700" fill="#1a1a2e">5,000+</text><text x="236" y="212" font-size="10" fill="#5a6a8a">internal users before launch</text>
+<rect x="414" y="168" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="428" y="194" font-size="16" font-weight="700" fill="#b45309">10,000+</text><text x="428" y="212" font-size="10" fill="#5a6a8a">trial orders since July</text>
+<rect x="606" y="168" width="180" height="56" rx="4" fill="#fff" stroke="#c0392b"/><text x="620" y="194" font-size="16" font-weight="700" fill="#c0392b">Not disclosed</text><text x="620" y="212" font-size="10" fill="#5a6a8a">fleet size, fares, safety officer</text>
+<text x="30" y="258" font-size="11" font-weight="700" fill="#5a6a8a">RIVAL SCALE</text>
+<text x="30" y="280" font-size="10.5" fill="#3a4a6a">Baidu Apollo Go: 30 cities, 390M+ km cumulative (Oct 2026) · Pony.ai: 2,768 robotaxis (Sep 2026), Berlin tests with Verne and Uber from early 2027</text>
+<text x="30" y="300" font-size="10.5" fill="#3a4a6a">Xpeng targets: rides without safety drivers in 2027; vehicle-level break-even in Guangzhou in 2H 2027 (excludes R&amp;D and overhead)</text>
+<text x="30" y="332" font-size="10" fill="#9a8a7a">Source: CarNewsChina, Global Times (Dec 22, 2026); Reuters (Dec 23); Xpeng (Oct 8). Fleet figures are company-reported.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · PUBLIC</div>
+        <div class="annotation-card-zh">自动驾驶出租车<span class="annotation-card-en">zìdòng jiàshǐ chūzūchē · robotaxi</span></div>
+        <div class="annotation-card-body">Open to riders beyond employees.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · SCALE</div>
+        <div class="annotation-card-zh">车队规模<span class="annotation-card-en">chēduì guīmó · fleet size</span></div>
+        <div class="annotation-card-body">Fleet and fares undisclosed.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · RIVALS</div>
+        <div class="annotation-card-zh">萝卜快跑<span class="annotation-card-en">Luóbo Kuàipǎo · Apollo Go</span></div>
+        <div class="annotation-card-body">Baidu covers 30 cities already.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 03 · FINANCE &amp; MACRO · TRADE</div>
+    <div class="story-headline">Beijing Weighs Wider Rare Earth Curbs, Up to an Outright Ban and Controls on Foreign Chip Tools, if Trump Signs the Chip Bill, With the Trade Truce Expiring January 10</div>
+    <div class="story-insight">
+      <p>Reuters (Dec 23) says Beijing is weighing rare earth (稀土) curbs up to a full ban, plus controls on foreign chip tools containing Chinese rare earths, if the US chip bill becomes law. MOFCOM (商务部) promised resolute countermeasures (反制措施) on Dec 22.</p>
+      <br>
+      <p>Current export controls (出口管制) cover 7 of 17 elements; the October 2025 package is suspended until the Jan 10 truce expiry. China refines 91% of magnet rare earths and makes 94% of sintered permanent magnets (永磁体).</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> A rare earth ban or controls on foreign chip tools would turn the US bill into a two-sided squeeze on Dutch and Japanese equipment makers, and the January 10 truce expiry makes the next three weeks the window for escalation or extension.</div>
+    <div class="chart-box">
+      <div class="chart-title">China's Rare Earth Grip, and How Markets Reacted on Dec 23</div>
+      <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">CHINA'S SHARE OF GLOBAL SUPPLY, 2024 (IEA)</text>
+<rect x="250" y="38" width="364" height="26" fill="#c0392b"/><text x="240" y="56" font-size="11.5" fill="#1a1a2e" text-anchor="end">Refined rare earths for magnets</text><text x="622" y="56" font-size="12" font-weight="700" fill="#c0392b">91%</text>
+<rect x="250" y="70" width="376" height="26" fill="#c0392b"/><text x="240" y="88" font-size="11.5" fill="#1a1a2e" text-anchor="end">Sintered permanent magnets</text><text x="634" y="88" font-size="12" font-weight="700" fill="#c0392b">94%</text>
+<line x1="250" y1="32" x2="250" y2="102" stroke="#1a1a2e"/>
+<text x="30" y="128" font-size="11" font-weight="700" fill="#5a6a8a">SHARE MOVES ON THE REUTERS REPORT, DEC 23 (%)</text>
+<rect x="250" y="140" width="348" height="26" fill="#166534"/><text x="240" y="158" font-size="11.5" fill="#1a1a2e" text-anchor="end">MP Materials</text><text x="606" y="158" font-size="12" font-weight="700" fill="#166534">+13.95</text>
+<rect x="250" y="170" width="182" height="26" fill="#166534"/><text x="240" y="188" font-size="11.5" fill="#1a1a2e" text-anchor="end">USA Rare Earth</text><text x="440" y="188" font-size="12" font-weight="700" fill="#166534">+7.31</text>
+<rect x="250" y="200" width="142" height="26" fill="#166534"/><text x="240" y="218" font-size="11.5" fill="#1a1a2e" text-anchor="end">Lynas</text><text x="400" y="218" font-size="12" font-weight="700" fill="#166534">+5.70</text>
+<rect x="250" y="230" width="36" height="26" fill="#166534"/><text x="240" y="248" font-size="11.5" fill="#1a1a2e" text-anchor="end">REMX rare earth ETF</text><text x="294" y="248" font-size="12" font-weight="700" fill="#166534">+1.44</text>
+<line x1="250" y1="134" x2="250" y2="258" stroke="#1a1a2e"/>
+<rect x="30" y="268" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="294" font-size="16" font-weight="700" fill="#1a1a2e">7 of 17</text><text x="44" y="312" font-size="10" fill="#5a6a8a">elements licensed (Apr 2025)</text>
+<rect x="222" y="268" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="236" y="294" font-size="16" font-weight="700" fill="#b45309">~-50%</text><text x="236" y="312" font-size="10" fill="#5a6a8a">Y, Dy, Tb exports after curbs</text>
+<rect x="414" y="268" width="180" height="56" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="428" y="294" font-size="16" font-weight="700" fill="#b45309">0.1%</text><text x="428" y="312" font-size="10" fill="#5a6a8a">Oct 2025 rule, suspended</text>
+<rect x="606" y="268" width="180" height="56" rx="4" fill="#fff" stroke="#c0392b"/><text x="620" y="294" font-size="16" font-weight="700" fill="#c0392b">Jan 10</text><text x="620" y="312" font-size="10" fill="#5a6a8a">truce and suspension expire</text>
+<text x="30" y="342" font-size="10" fill="#9a8a7a">Source: Reuters (Dec 23, 2026) via CP24, Bloomberg; IEA; Investing.com share moves (Dec 23). Options under consideration, no decision announced.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · LEVERAGE</div>
+        <div class="annotation-card-zh">稀土<span class="annotation-card-en">xītǔ · rare earths</span></div>
+        <div class="annotation-card-body">91% of refined magnet supply.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · JAN 10</div>
+        <div class="annotation-card-zh">休战<span class="annotation-card-en">xiūzhàn · truce</span></div>
+        <div class="annotation-card-body">Suspension of 2025 rules lapses.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · ESCALATION</div>
+        <div class="annotation-card-zh">反制措施<span class="annotation-card-en">fǎnzhì cuòshī · countermeasures</span></div>
+        <div class="annotation-card-body">Tool controls would hit chipmakers.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #219 · DECEMBER 24, 2026 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.71/$ (PBOC CENTRAL PARITY FIXING, DEC 21, 2026: 6.7083)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
