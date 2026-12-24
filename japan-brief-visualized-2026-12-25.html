@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #209 · Friday, December 25, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #209 · December 25, 2026</div>
+    <div class="masthead-sub">JCB and Google Test Agent Payments · Renesas Chips for Atom Humanoids · Ueda Puts AI on the BOJ Checklist</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · PAYMENTS</div>
+      <div class="card-num">FY2027<span class="card-num-unit">trial</span></div>
+      <div class="card-label">JCB and Google Cloud test card payments made by AI agents</div>
+      <div class="card-delta delta-amber">Shared platform for other issuers</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMICONDUCTORS · ROBOTICS</div>
+      <div class="card-num">200<span class="card-num-unit">units</span></div>
+      <div class="card-label">Atom humanoids planned for FY2027, with Renesas chips under study</div>
+      <div class="card-delta delta-green">10,000 by FY2030</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · BOJ</div>
+      <div class="card-num">1.5<span class="card-num-unit">%</span></div>
+      <div class="card-label">Policy rate as Ueda adds AI to the hiking checklist</div>
+      <div class="card-delta delta-red">Memory-chip and copper costs up</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">JCB Signs With Google Cloud to Test AI Agents That Shop and Pay for Cardholders, Aiming at a Shared Platform for Japan's Card Issuers</div>
+    <div class="story-insight"><p>ジェーシービー (Jē Shī Bī, JCB), the only international card brand based in Japan, signed a 基本合意書 (kihon gōisho, memorandum of understanding) with Google Cloud Japan on December 22 to study 決済 (kessai, payments) that AI agents make on behalf of cardholders. The Nikkei reported the plan a day earlier, saying the two companies aim to start a proof of concept as early as fiscal 2027 and to commercialize a common platform that other Japanese card companies can also use. JCB's example is travel: an agent picks trains and hotels that fit an itinerary, then pays with whichever card gives the user the best terms.</p>
+        <br>
+<p>JCB will use Google Cloud's AI in its member app to give each cardholder tailored guidance, and will widen use of its cards in Google Wallet. The core of the deal is a test, run on Google Cloud, of a way to confirm and record that a transaction an agent starts matches what the user actually asked for, so that 加盟店 (kameiten, merchants) can check it and a dispute over an unwanted purchase can be settled from the record. That layer partly uses the Agent Payments Protocol (AP2), the open standard Google published in September 2025, which JCB said in October 2025 it would help build. Neither company disclosed investment, fees or a launch date.</p>
+        <br>
+<p>Visa and Mastercard are building their own agent-payment programs, and an AI agent will route each purchase to whatever network its user's settings and the merchant accept. JCB is offering the record-keeping layer to rival issuers so that Japanese agent checkout runs through its network, which keeps transaction fees from moving to the US brands. The instruction record also decides liability. Japan's card rules, which METI sets under the 割賦販売法 (kappu hanbai hō, Installment Sales Act), were written for purchases a cardholder makes directly, and when an agent books the wrong hotel, the party holding the log of what the user asked for is best placed to say who absorbs the refund. Google gains a domestic payments partner for Gemini-based shopping agents in a market where cards still compete with QR-code wallets such as PayPay.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> JCB is building the confirmation and dispute record for agent-initiated card payments with Google Cloud and wants other Japanese issuers on the same platform, with a trial as early as fiscal 2027. If issuers sign up, JCB sets the standard for Japanese agent checkout and keeps fees from leaking to Visa and Mastercard's agent programs. Nothing is priced or contracted yet, so the test is whether a second issuer joins before the trial starts.</div>
+    <div class="chart-box">
+      <div class="chart-title">From Google's AP2 standard to a JCB agent-payment trial</div>
+<svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">AGENT PAYMENTS IN JAPAN, TIMELINE</text>
+<line x1="50" y1="110" x2="830" y2="110" stroke="#c7cbe0" stroke-width="2"/>
+<circle cx="90" cy="110" r="5" fill="#5a6a8a"/><text x="90" y="56" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Sep 2025</text><text x="90" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Google publishes</text><text x="90" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">AP2 standard</text>
+<circle cx="260" cy="110" r="5" fill="#5a6a8a"/><text x="260" y="146" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Oct 2025</text><text x="260" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">JCB joins</text><text x="260" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle">the AP2 build</text>
+<circle cx="430" cy="110" r="5" fill="#5a6a8a"/><text x="430" y="56" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Dec 21, 2026</text><text x="430" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Nikkei reports</text><text x="430" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">shared-platform plan</text>
+<circle cx="610" cy="110" r="7" fill="#3730a3"/><text x="610" y="146" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 22, 2026</text><text x="610" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">JCB and Google Cloud</text><text x="610" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle">sign the MOU</text>
+<circle cx="790" cy="110" r="5" fill="#3730a3"/><text x="790" y="56" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">FY2027</text><text x="790" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Agent-payment trial</text><text x="790" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">(as early as)</text>
+<text x="20" y="214" font-size="10.5" fill="#5a6a8a">MOU scope: intent confirmation and records for agent purchases, AI in the JCB member app, wider JCB use in Google Wallet.</text></svg>
+      <div class="chart-note">Source: JCB release (Dec 22, 2026); JCB release (Oct 2025); Nikkei (Dec 21, 2026). FY2027 runs April 2027 to March 2028.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">基本合意書<span class="annotation-card-en">MOU</span></div>
+        <div class="annotation-card-body">JCB and Google Cloud will test agent payments on Google Cloud.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">共通基盤<span class="annotation-card-en">shared platform</span></div>
+        <div class="annotation-card-body">Whether another Japanese card issuer joins before the FY2027 trial.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">責任分担<span class="annotation-card-en">liability split</span></div>
+        <div class="annotation-card-body">Who refunds an agent's mistake is unsettled under Japan's card rules.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">Renesas Signs to Co-Develop Humanoid Robot Chips With Startup Atom and Will Trial Atom's Robots Inside Its Own Fabs</div>
+    <div class="story-insight"><p>ルネサスエレクトロニクス (Runesasu Erekutoronikusu, Renesas Electronics, TSE: 6723) and Tokyo humanoid startup アトム (Atomu, Atom) signed a memorandum of understanding on December 24 to develop chips for humanoid robots. Renesas president Hidetoshi Shibata and Atom CEO Shunsuke Aoki announced it at Atom's headquarters. The study covers chips for AI-inference body control, モーター制御 (mōtā seigyo, motor control), sensor-signal processing, communications and 電源管理 (dengen kanri, power management), and includes adapting existing Renesas parts. Atom will act as an early user, mounting Renesas chips in its two-armed bipedal robot and reporting back on control latency, power draw, heat, safety and continuous running.</p>
+        <br>
+<p>Renesas will also study putting Atom's humanoids to work in its own 半導体工場 (handōtai kōjō, chip plants), moving materials and inspecting equipment, with any rollout phased according to test results. No deal value, chip model or production date was disclosed. Aoki was co-founder and CTO of autonomous-driving startup Turing before setting up Atom in November 2025. Atom plans to build 200 humanoids in fiscal 2027, 10,000 in fiscal 2030 and one million in fiscal 2040, and in August it signed a separate deal with bearing maker NSK to test NSK actuators and collect robot training data in NSK plants.</p>
+        <br>
+<p>Two hundred robots next year mean almost nothing against Renesas's quarterly revenue of ¥435 billion (Issue #153). Renesas is buying a design position. Every humanoid joint needs its own motor driver, current sensing and power stage, which is the microcontroller and analog business Renesas already runs for cars and factory machines, and a startup that designs around Renesas parts at prototype stage tends to keep them at volume. Nvidia and Qualcomm are selling the main robot processor, so Renesas is going after the motor, sensor and power chips around it. The fab trial gives Renesas a reference site it can show to industrial customers. Tokyo's growth plan targets 30% of the global physical-AI robot market by 2030 (Issue #193), and Japanese suppliers such as NSK and NITTOKU (Issue #202) are already lining up behind domestic humanoid makers.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Renesas will co-develop motor-control, sensor and power chips with Atom and test Atom's humanoids in its own plants. The revenue is negligible for years; the payoff is an early design-in at a Japanese humanoid maker that plans to go from 200 units in fiscal 2027 to 10,000 in fiscal 2030. The MOU commits neither side to a purchase, so a named chip and a dated fab trial are the next proof points.</div>
+    <div class="chart-box">
+      <div class="chart-title">Atom's humanoid production targets (units, log scale)</div>
+<svg viewBox="0 0 860 200" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">HUMANOIDS PER YEAR, LOG SCALE</text>
+<text x="250" y="52" font-size="11" fill="#1a1a2e" text-anchor="end">FY2027 target</text><rect x="262" y="36" width="195" height="24" fill="#94a3b8" rx="3"/><text x="466" y="52" font-size="11" font-weight="700" fill="#1a1a2e">200</text>
+<text x="250" y="92" font-size="11" fill="#1a1a2e" text-anchor="end">FY2030 target</text><rect x="262" y="76" width="340" height="24" fill="#be185d" rx="3"/><text x="610" y="92" font-size="11" font-weight="700" fill="#1a1a2e">10,000</text>
+<text x="250" y="132" font-size="11" fill="#1a1a2e" text-anchor="end">FY2040 target</text><rect x="262" y="116" width="510" height="24" fill="#3730a3" rx="3"/><text x="780" y="132" font-size="11" font-weight="700" fill="#1a1a2e">1,000,000</text>
+<text x="20" y="184" font-size="10.5" fill="#5a6a8a">Renesas chips under study: AI body control, motor control, sensor processing, communications, power management.</text></svg>
+      <div class="chart-note">Source: Atom and Renesas announcement (Dec 24, 2026); Jiji Press. Targets are company plans, not orders.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">モーター制御<span class="annotation-card-en">motor control</span></div>
+        <div class="annotation-card-body">Renesas aims its MCU and power parts at humanoid joints.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">工場実証<span class="annotation-card-en">fab trial</span></div>
+        <div class="annotation-card-body">A dated trial of Atom robots in a named Renesas plant.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">量産目標<span class="annotation-card-en">production target</span></div>
+        <div class="annotation-card-body">One million robots by FY2040 is a plan with no orders shown.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Ueda Puts AI on the BOJ's List for Timing Rate Hikes, Citing Memory-Chip and Copper Costs and Warning About How the Boom Is Financed</div>
+    <div class="story-insight"><p>日本銀行 (Nihon Ginkō, Bank of Japan) Governor 植田和男 (Ueda Kazuo, Kazuo Ueda) told a meeting of councillors of 経団連 (Keidanren, Japan Business Federation) on December 24 that the bank "regards developments surrounding AI as one of the important factors to monitor" when it decides the timing and pace of further rate hikes. The speech, titled "AI and Japan's Economy," came six days after the BOJ raised its policy rate to 1.5% in a 7-2 vote (Issue #203). Ueda gave no date or size for the next move.</p>
+        <br>
+<p>Ueda said global AI demand, led by US hyperscalers' capital spending, has lifted Japanese exports of chip-production and power-grid equipment, and that the gains have reached smaller manufacturers, whose Tankan sentiment improved in the September and December surveys. International prices of memory chips and 銅 (dō, copper) rose substantially over the past year, and together with the weak yen they have pushed up 企業物価 (kigyō bukka, business-to-business prices) and the retail prices of PCs and tablets. November's corporate goods price index rose 7.7% (Issue #195). He also warned about the financing. AI investment is growing faster than earlier investment booms, chipmakers and cloud providers invest in each other while also buying from each other, and outside funding through corporate bonds has surged, so revenue that falls short could strain lenders and force portfolio adjustments.</p>
+        <br>
+<p>Over the longer run Ueda described AI as a 汎用技術 (hanyō gijutsu, general-purpose technology) whose productivity gains could lower inflation and shift the neutral rate. He cited estimates that AI adds 0.1 to 0.7 percentage points a year to 全要素生産性 (zen yōso seisansei, total factor productivity), and said adoption is running about twice as fast as the internet's did. Japan has seen little job disruption so far because adoption is slower than elsewhere and the labor force is shrinking.</p>
+        <br>
+<p>The speech ties the BOJ's hiking path to the AI capex cycle in both directions. Strong hyperscaler orders keep Japanese equipment exports and imported chip and metal costs high, which supports further hikes. A pullback in AI spending would hit the same exporters and, through the bond and equity channels Ueda described, give the bank a reason to wait. Order books at equipment makers such as Tokyo Electron and Advantest now feed the rate outlook as well as earnings. Economists polled ahead of Tokyo's December CPI, released on December 25, expected core inflation of 3.2%, up from 2.9% in November, with the dollar near ¥162.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Ueda named AI as a factor in the timing and pace of hikes because memory-chip and copper costs, magnified by the weak yen, are feeding Japanese prices while AI exports support growth. That links the BOJ path to US hyperscaler spending: continued capex supports a move to 1.75% in the spring, and a capex pullback would hurt exporters and weaken the case. The speech set no date, so the January outlook report is the next marker.</div>
+    <div class="chart-box">
+      <div class="chart-title">BOJ policy rate, 2026, and the consensus next step (%)</div>
+<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">SHORT-TERM POLICY RATE TARGET</text>
+<line x1="80" y1="173" x2="820" y2="173" stroke="#e8eaf2"/><text x="70" y="177" font-size="10" fill="#5a6a8a" text-anchor="end">0.75</text><line x1="80" y1="147" x2="820" y2="147" stroke="#e8eaf2"/><text x="70" y="151" font-size="10" fill="#5a6a8a" text-anchor="end">1.00</text><line x1="80" y1="120" x2="820" y2="120" stroke="#e8eaf2"/><text x="70" y="124" font-size="10" fill="#5a6a8a" text-anchor="end">1.25</text><line x1="80" y1="93" x2="820" y2="93" stroke="#e8eaf2"/><text x="70" y="97" font-size="10" fill="#5a6a8a" text-anchor="end">1.50</text><line x1="80" y1="67" x2="820" y2="67" stroke="#e8eaf2"/><text x="70" y="71" font-size="10" fill="#5a6a8a" text-anchor="end">1.75</text><text x="80" y="222" font-size="10" fill="#5a6a8a" text-anchor="middle">Jan 26</text><text x="286" y="222" font-size="10" fill="#5a6a8a" text-anchor="middle">Jun</text><text x="409" y="222" font-size="10" fill="#5a6a8a" text-anchor="middle">Sep</text><text x="532" y="222" font-size="10" fill="#5a6a8a" text-anchor="middle">Dec</text><text x="696" y="222" font-size="10" fill="#5a6a8a" text-anchor="middle">Apr 27</text><path d="M80,173 H286 V147 H409 V120 H556 V93 H600" fill="none" stroke="#b45309" stroke-width="3"/><path d="M600,93 H697 V67 H800" fill="none" stroke="#3730a3" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="556" cy="93" r="5" fill="#b45309"/><text x="556" y="81" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">Dec 18: 1.5%, 7-2 vote</text><text x="600" y="115" font-size="10.5" fill="#1a1a2e">Dec 24: Ueda adds AI to the checklist</text><text x="745" y="57" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">Consensus 1.75%</text><text x="20" y="242" font-size="10.5" fill="#5a6a8a">Hikes in June (1.0%), September (1.25%) and December (1.5%), the highest since 1995.</text></svg>
+      <div class="chart-note">Source: BOJ decisions (Jun, Sep, Dec 2026); consensus from Issue #203 (next hike to 1.75% in March or April). Dashed line is market consensus, not BOJ guidance.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">利上げ<span class="annotation-card-en">rate hike</span></div>
+        <div class="annotation-card-body">AI now sits on the BOJ's list for timing and pace.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">設備投資<span class="annotation-card-en">capex</span></div>
+        <div class="annotation-card-body">US hyperscaler 2027 budgets feed Japanese prices and exports.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">資金調達<span class="annotation-card-en">financing</span></div>
+        <div class="annotation-card-body">Cross-investment and bond-funded AI spending could strain lenders.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #209 · DECEMBER 25, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
