@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #221 · December 26, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .grid-4 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .grid-4, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #221 · December 26, 2026</div>
+    <div class="masthead-sub">Tencent Opens Hy4.1 Flash Under a $50 Million Reseller Line · Baidu Counts 7,000 Agent Customers but No Revenue · PBOC Drops Its Counter-Cyclical Pledge and Warns Bond Traders</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · OPEN WEIGHTS</div>
+      <div class="card-num">12<span class="card-num-unit">B active</span></div>
+      <div class="card-label">Hy4.1 flash: 220B total parameters, 64B of them an Engram lookup table; ¥0.5 ($0.07) per million input tokens</div>
+      <div class="card-delta delta-amber">Resellers over $50M need permission</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · ENTERPRISE AGENTS</div>
+      <div class="card-num">30<span class="card-num-unit">× calls</span></div>
+      <div class="card-label">Growth in external model calls on Baidu's Qianfan platform over the past year; agents serve 7,000+ companies</div>
+      <div class="card-delta delta-red">No revenue or pricing disclosed</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE &amp; MACRO · MONETARY POLICY</div>
+      <div class="card-num">1.49<span class="card-num-unit">% 10Y</span></div>
+      <div class="card-label">10-year CGB close on Dec 15, first below 1.5%; PBOC now watches "irrational trading" by major investors</div>
+      <div class="card-delta delta-amber">"Counter-cyclical" dropped</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 01 · AI &amp; TECH · FOUNDATION MODELS</div>
+    <div class="story-headline">Tencent Open-Sources Hy4.1 Flash at $0.07 per Million Input Tokens, but Its Licence Requires Written Permission From Any Reseller Earning Over $50 Million</div>
+    <div class="story-insight">
+      <p>Tencent Hunyuan (腾讯混元) released Hy4.1 flash weights on Dec 24: a mixture-of-experts (混合专家) model with 220 billion parameters, 12 billion active, of which 64 billion is an n-gram lookup table. It reaches 74.9% on OSWorld 2.1 computer use (计算机操作), 6.8 points above Hy4 flash, at an unchanged ¥0.5 ($0.07) per million input tokens.</p>
+      <br>
+      <p>Outside checks are mixed: seventh among open models on Agent Arena, a SimpleQA score of 37.5 against Hy4's 57.2, and a median cost per task that doubled to $0.06 because the model uses more tokens. Resellers above $50 million in revenue or 100 million monthly users need Tencent's written licence.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Tencent's $50 million reseller line is a twentieth of Z.ai's $1 billion, so the open weights help Tencent's own apps and developers while keeping most commercial hosts from reselling the model without its consent.</div>
+    <div class="chart-box">
+      <div class="chart-title">Cheap Tokens, Higher Cost per Task, a Low Reseller Line</div>
+      <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">API PRICE PER MILLION OUTPUT TOKENS (US$)</text>
+<rect x="250" y="38" width="26" height="24" fill="#c0392b"/><text x="240" y="55" font-size="11.5" fill="#1a1a2e" text-anchor="end">Hy4.1 flash</text><text x="284" y="55" font-size="12" font-weight="700" fill="#c0392b">0.281</text>
+<rect x="250" y="66" width="245" height="24" fill="#b45309"/><text x="240" y="83" font-size="11.5" fill="#1a1a2e" text-anchor="end">Hy4 (¥18)</text><text x="503" y="83" font-size="12" font-weight="700" fill="#b45309">2.70</text>
+<rect x="250" y="94" width="400" height="24" fill="#9a8a7a"/><text x="240" y="111" font-size="11.5" fill="#1a1a2e" text-anchor="end">Z.ai GLM-5.4</text><text x="658" y="111" font-size="12" font-weight="700" fill="#9a8a7a">4.40</text>
+<line x1="250" y1="32" x2="250" y2="124" stroke="#1a1a2e"/>
+<text x="30" y="152" font-size="11" font-weight="700" fill="#5a6a8a">HY4.1 FLASH VS HY4 FLASH AND HY4</text>
+<text x="40" y="178" font-size="11.5" fill="#1a1a2e">OSWorld 2.1 (computer use, Tencent-reported)</text>
+<rect x="400" y="166" width="341" height="18" fill="#166534"/><text x="749" y="180" font-size="12" font-weight="700" fill="#166534">74.9%</text>
+<rect x="400" y="188" width="310" height="10" fill="#9a8a7a"/><text x="718" y="197" font-size="10" fill="#9a8a7a">68.1% Hy4 flash</text>
+<text x="40" y="224" font-size="11.5" fill="#1a1a2e">SimpleQA (factual recall)</text>
+<rect x="400" y="212" width="171" height="18" fill="#c0392b"/><text x="579" y="226" font-size="12" font-weight="700" fill="#c0392b">37.5</text>
+<rect x="400" y="234" width="260" height="10" fill="#9a8a7a"/><text x="668" y="243" font-size="10" fill="#9a8a7a">57.2 Hy4</text>
+<text x="40" y="270" font-size="11.5" fill="#1a1a2e">Median cost per task (Agent Arena)</text>
+<rect x="400" y="258" width="240" height="18" fill="#c0392b"/><text x="648" y="272" font-size="12" font-weight="700" fill="#c0392b">$0.06</text>
+<rect x="400" y="280" width="120" height="10" fill="#9a8a7a"/><text x="528" y="289" font-size="10" fill="#9a8a7a">$0.03 Hy4 flash</text>
+<text x="30" y="314" font-size="10.5" fill="#3a4a6a">Reseller permission line: Tencent $50M revenue or 100M MAU · Z.ai $1B revenue · Weights 440.5 GB (BF16), 215.4 GB (INT4) · 1M context</text>
+<text x="30" y="336" font-size="10" fill="#9a8a7a">Source: Tencent Hy4.1 flash model card (Dec 24, 2026); Agent Arena via Fello AI; Z.ai licence (Dec 23). USD at ¥6.70/$ (PBOC fixing, Dec 24, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · AGENT SKILL</div>
+        <div class="annotation-card-zh">计算机操作<span class="annotation-card-en">jìsuànjī cāozuò · computer use</span></div>
+        <div class="annotation-card-body">OSWorld up 6.8 points at the same price.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · LICENCE</div>
+        <div class="annotation-card-zh">开源<span class="annotation-card-en">kāiyuán · open source</span></div>
+        <div class="annotation-card-body">Written permission above $50M or 100M users.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · EFFICIENCY</div>
+        <div class="annotation-card-zh">混合专家<span class="annotation-card-en">hùnhé zhuānjiā · mixture of experts</span></div>
+        <div class="annotation-card-body">Cost per task doubled; recall weaker.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 02 · AI &amp; TECH · ENTERPRISE AGENTS</div>
+    <div class="story-headline">Baidu Says 7,000 Companies Use Its Agents and Launches Xiaoda, an Assistant That Works Without Prompts, but Gives No Revenue for the Business</div>
+    <div class="story-insight">
+      <p>Baidu AI Cloud (百度智能云) launched Xiaoda on Dec 23 in Shanghai, an always-on assistant with graph memory that runs parallel tasks without fresh prompts, plus a Dazi-Miaoda edition that turns repeated tasks into apps staffed by digital employees (数字员工). Agents serve 7,000+ companies across 70+ use cases.</p>
+      <br>
+      <p>External model calls on Qianfan (千帆) rose 30-fold in a year and sandbox use more than 130-fold. Customer gains are specific and modest: a 6.44% faster laser-cutting cell, 20% to 30% lower quotation costs at Meida Information, and a 90% time-saving target at Everbright Securities (光大证券).</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> The 30-fold rise in external Qianfan calls shows Baidu's cloud gaining AI workload, but with no revenue, pricing or paying-customer count, and 10,000 deployment engineers planned, these agents sell through costly hands-on integration.</div>
+    <div class="chart-box">
+      <div class="chart-title">Usage Multiples Are Large, Customer Gains Are Measured in Percent</div>
+      <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">GROWTH OVER THE PAST YEAR (MULTIPLE, BAIDU-REPORTED)</text>
+<rect x="250" y="38" width="115" height="26" fill="#b45309"/><text x="240" y="56" font-size="11.5" fill="#1a1a2e" text-anchor="end">Qianfan external model calls</text><text x="373" y="56" font-size="12" font-weight="700" fill="#b45309">30×</text>
+<rect x="250" y="70" width="500" height="26" fill="#c0392b"/><text x="240" y="88" font-size="11.5" fill="#1a1a2e" text-anchor="end">Cloud sandbox use</text><text x="740" y="88" font-size="12" font-weight="700" fill="#fff" text-anchor="end">130×+</text>
+<line x1="250" y1="32" x2="250" y2="102" stroke="#1a1a2e"/>
+<text x="30" y="130" font-size="11" font-weight="700" fill="#5a6a8a">FRONTLINE DEPLOYMENT ENGINEER TRAINING (PERSON-TIMES)</text>
+<rect x="250" y="142" width="100" height="24" fill="#166534"/><text x="240" y="159" font-size="11.5" fill="#1a1a2e" text-anchor="end">Completed</text><text x="358" y="159" font-size="12" font-weight="700" fill="#166534">2,000+</text>
+<rect x="250" y="170" width="500" height="24" fill="#9a8a7a"/><text x="240" y="187" font-size="11.5" fill="#1a1a2e" text-anchor="end">Target by 2027</text><text x="740" y="187" font-size="12" font-weight="700" fill="#fff" text-anchor="end">10,000+</text>
+<line x1="250" y1="136" x2="250" y2="200" stroke="#1a1a2e"/>
+<text x="30" y="226" font-size="11" font-weight="700" fill="#5a6a8a">CUSTOMER CASES</text>
+<rect x="30" y="238" width="246" height="58" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="262" font-size="16" font-weight="700" fill="#1a1a2e">−6.44%</text><text x="44" y="282" font-size="10" fill="#5a6a8a">Haigao Laser cycle time, 78.9s → 73.8s</text>
+<rect x="288" y="238" width="246" height="58" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="302" y="262" font-size="16" font-weight="700" fill="#166534">20 → 1,000 seats</text><text x="302" y="282" font-size="10" fill="#5a6a8a">Meida Info; quotation cost −20% to −30%</text>
+<rect x="546" y="238" width="244" height="58" rx="4" fill="#fff" stroke="#b45309"/><text x="560" y="262" font-size="16" font-weight="700" fill="#b45309">−90% target</text><text x="560" y="282" font-size="10" fill="#5a6a8a">Everbright research pilot, not yet reported</text>
+<text x="30" y="336" font-size="10" fill="#9a8a7a">Source: Baidu AI Cloud Super Agent Conference, Shanghai (Dec 23, 2026) via AIBase, TechNode, AI Chat Daily. All figures company-reported.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · WORKLOAD</div>
+        <div class="annotation-card-zh">千帆<span class="annotation-card-en">Qiānfān · Baidu Qianfan platform</span></div>
+        <div class="annotation-card-body">External model calls up 30-fold.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · PRICING</div>
+        <div class="annotation-card-zh">智能体<span class="annotation-card-en">zhìnéngtǐ · AI agent</span></div>
+        <div class="annotation-card-body">Xiaoda price unknown until beta ends.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · MARGIN</div>
+        <div class="annotation-card-zh">数字员工<span class="annotation-card-en">shùzì yuángōng · digital employee</span></div>
+        <div class="annotation-card-body">Sales rely on 10,000 integration engineers.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 03 · FINANCE &amp; MACRO · MONETARY POLICY</div>
+    <div class="story-headline">PBOC Drops Its Counter-Cyclical Pledge, Swaps Its Watch on Long-Term Yields for a Warning on "Irrational" Bond Trading, and Names the Reserve Ratio Again</div>
+    <div class="story-insight">
+      <p>The PBOC's Monetary Policy Committee (货币政策委员会) readout on Dec 25 kept the moderately loose (适度宽松) stance and named the reserve requirement ratio as a tool for the first time since early 2025. It dropped counter-cyclical adjustment (逆周期调节) and the line on long-term yields, and added macroprudential (宏观审慎) scrutiny of irrational trading (非理性交易) by major investors.</p>
+      <br>
+      <p>The 10-year yield closed at a record 1.4918% on Dec 15 after record liquidity injections in October, while the CSI 300 sits near an 18-month low. The PBOC drained a net ¥40.5 billion ($6.0 billion) on Christmas Day.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> The readout keeps a reserve-ratio cut available while warning large bond holders, so the PBOC is likely to resist yields falling much further below 1.5% through supervision and liquidity, with credit growth at a record low limiting what easing can achieve.</div>
+    <div class="chart-box">
+      <div class="chart-title">Yields Fell Below 1.5% and the Wording Moved From Easing to Policing</div>
+      <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">10-YEAR CHINA GOVERNMENT BOND YIELD (%)</text>
+<line x1="70" y1="44" x2="70" y2="164" stroke="#1a1a2e"/>
+<line x1="70" y1="164" x2="420" y2="164" stroke="#1a1a2e"/>
+<text x="62" y="48" font-size="10" fill="#5a6a8a" text-anchor="end">1.65</text>
+<text x="62" y="104" font-size="10" fill="#5a6a8a" text-anchor="end">1.55</text>
+<text x="62" y="160" font-size="10" fill="#5a6a8a" text-anchor="end">1.45</text>
+<line x1="70" y1="134" x2="420" y2="134" stroke="#c0392b" stroke-dasharray="4 3"/><text x="416" y="129" font-size="9.5" fill="#c0392b" text-anchor="end">1.50%</text>
+<polyline points="100,50 150,65 230,86 380,139" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<circle cx="100" cy="50" r="4" fill="#9a8a7a"/><circle cx="150" cy="65" r="4" fill="#9a8a7a"/><circle cx="230" cy="86" r="4" fill="#b45309"/><circle cx="380" cy="139" r="5" fill="#c0392b"/>
+<text x="100" y="42" font-size="10" fill="#1a1a2e" text-anchor="middle">~1.64</text><text x="160" y="82" font-size="10" fill="#1a1a2e" text-anchor="middle">1.615</text><text x="238" y="102" font-size="10" fill="#1a1a2e" text-anchor="middle">1.58</text><text x="380" y="156" font-size="10.5" font-weight="700" fill="#c0392b" text-anchor="middle">1.4918</text>
+<text x="100" y="180" font-size="9.5" fill="#5a6a8a" text-anchor="middle">Late Oct</text><text x="150" y="192" font-size="9.5" fill="#5a6a8a" text-anchor="middle">Oct 28</text><text x="230" y="180" font-size="9.5" fill="#5a6a8a" text-anchor="middle">Nov 6 (intraday)</text><text x="380" y="180" font-size="9.5" fill="#5a6a8a" text-anchor="middle">Dec 15 close</text>
+<text x="460" y="26" font-size="11" font-weight="700" fill="#5a6a8a">MPC READOUT, SEPTEMBER → DECEMBER</text>
+<rect x="460" y="38" width="330" height="52" rx="4" fill="#fee2e2" stroke="#c0392b"/><text x="472" y="56" font-size="10" font-weight="700" fill="#c0392b">DROPPED</text><text x="472" y="72" font-size="10.5" fill="#1a1a2e">"Counter-cyclical" (used twice in Sept)</text><text x="472" y="85" font-size="10.5" fill="#1a1a2e">Watching long-term yields · FX herd-effect line</text>
+<rect x="460" y="98" width="330" height="52" rx="4" fill="#fef3e2" stroke="#b45309"/><text x="472" y="116" font-size="10" font-weight="700" fill="#b45309">ADDED</text><text x="472" y="132" font-size="10.5" fill="#1a1a2e">Irrational trading by major investors (macroprudential)</text><text x="472" y="145" font-size="10.5" fill="#1a1a2e">Capital-market stabilisation mechanism · RRR named</text>
+<rect x="460" y="158" width="330" height="40" rx="4" fill="#dcfce7" stroke="#166534"/><text x="472" y="176" font-size="10" font-weight="700" fill="#166534">KEPT</text><text x="472" y="190" font-size="10.5" fill="#1a1a2e">Moderately loose stance · yuan basically stable</text>
+<rect x="30" y="226" width="246" height="58" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="250" font-size="16" font-weight="700" fill="#1a1a2e">¥1.01T ($151B)</text><text x="44" y="270" font-size="10" fill="#5a6a8a">Record one-day net injection, Oct 27</text>
+<rect x="288" y="226" width="246" height="58" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="302" y="250" font-size="16" font-weight="700" fill="#c0392b">−¥40.5B (−$6.0B)</text><text x="302" y="270" font-size="10" fill="#5a6a8a">Net OMO drain, Dec 25</text>
+<rect x="546" y="226" width="244" height="58" rx="4" fill="#fff" stroke="#b45309"/><text x="560" y="250" font-size="16" font-weight="700" fill="#b45309">4.6%</text><text x="560" y="270" font-size="10" fill="#5a6a8a">Loan growth, November (record low)</text>
+<text x="30" y="310" font-size="10.5" fill="#3a4a6a">Overnight reverse repo at 1.25% · LPR 3.00% / 3.50% · CSI 300 near an 18-month low · Truce extended to July 10, 2027</text>
+<text x="30" y="336" font-size="10" fill="#9a8a7a">Source: PBOC MPC Q4 readout (Dec 25, 2026) via Caixin, Bloomberg, Jin10; yields via Bloomberg and Newzino. USD at ¥6.70/$ (PBOC fixing, Dec 24, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · EASING KEPT</div>
+        <div class="annotation-card-zh">存款准备金率<span class="annotation-card-en">cúnkuǎn zhǔnbèijīnlǜ · reserve requirement ratio</span></div>
+        <div class="annotation-card-body">Named as a tool for the first time since early 2025.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · BONDS</div>
+        <div class="annotation-card-zh">非理性交易<span class="annotation-card-en">fēi lǐxìng jiāoyì · irrational trading</span></div>
+        <div class="annotation-card-body">Large holders put on notice below 1.5%.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · CREDIT</div>
+        <div class="annotation-card-zh">逆周期调节<span class="annotation-card-en">nì zhōuqī tiáojié · counter-cyclical adjustment</span></div>
+        <div class="annotation-card-body">Pledge dropped as loan growth hits a low.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #221 · DECEMBER 26, 2026 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.70/$ (PBOC FIXING, DEC 24, 2026)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
