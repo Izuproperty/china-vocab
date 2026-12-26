@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #211 · Sunday, December 27, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #211 · December 27, 2026</div>
+    <div class="masthead-sub">First Injunction Suit Against a Data Center Developer · Toshiba Below 10% of Kioxia · Week Ahead: BOJ Summary of Opinions</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · DATA CENTERS</div>
+      <div class="card-num">3.63<span class="card-num-unit">bn kWh</span></div>
+      <div class="card-label">GLP's estimate of the eight data centers' yearly power use</div>
+      <div class="card-delta delta-red">About 6x Akishima's total</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMICONDUCTORS · KIOXIA</div>
+      <div class="card-num">9.40<span class="card-num-unit">%</span></div>
+      <div class="card-label">Toshiba's Kioxia stake on December 18</div>
+      <div class="card-delta delta-amber">¥1.37tn of shares still held</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · BOJ</div>
+      <div class="card-num">3.1<span class="card-num-unit">%</span></div>
+      <div class="card-label">Tokyo core CPI in December, year on year</div>
+      <div class="card-delta delta-amber">Summary of Opinions Mon 8:50</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Akishima Residents File Japan's First Suit Against a Data Center Developer, Asking a Court to Stop GLP's Eight-Building Campus Before It Has Permits</div>
+    <div class="story-insight"><p>Eight residents of 昭島市 (Akishima-shi, Akishima) in western Tokyo sued 日本GLP (Nihon Jī-Eru-Pī, GLP Japan) and four special-purpose companies on December 25 at the 東京地方裁判所立川支部 (Tōkyō Chihō Saibansho Tachikawa Shibu, Tokyo District Court Tachikawa branch). They want an 差し止め (sashitome, injunction) against eight data center buildings and three logistics warehouses on 58.8 hectares around a former golf course north of Akishima station, an area equal to about 3.4% of the city. Their lawyers say it is the first suit in Japan brought directly against a data center developer. Work has started on the warehouses, but the data centers have not received 建築確認 (kenchiku kakunin, building confirmation) and are not under construction. A mediation run by the Tokyo Metropolitan Government ended in August without agreement. GLP Japan, owned by US manager Ares Management and renamed AMJ Inc. from January 1, declined to comment.</p>
+        <br>
+<p>The complaint relies on 人格権 (jinkakuken, personal rights) to life, health and a quiet life, and builds its case on GLP's own environmental assessment. That assessment puts the eight buildings' power use at about 3.63 billion kWh a year at full load, roughly six times Akishima's total, with carbon dioxide emissions of about 1.78 million tonnes, about four times the city's. Akishima draws all of its tap water from 地下水 (chikasui, groundwater), and the plaintiffs argue that a fire in the battery rooms or in the heavy-oil stores for backup generators, together with the water used to put it out, could contaminate that supply. Plaintiff Shunichi Teranishi, 75, said the group would coordinate with residents opposing similar projects elsewhere. In Inzai, Chiba, residents have already sued the private inspector that approved Colt's 32 MW Inzai 5 building, arguing that data centers should be classed as factories under zoning rules.</p>
+        <br>
+<p>The suit comes a week after the government adopted its data center action plan, which applies noise and emissions law to server halls and promises guidelines on coexistence with local communities, plus clearer treatment under building law, by mid-2027 (Issue #204). Until those rules exist, a developer with an approved environmental assessment has no national standard to cite when residents go to court. Japanese courts seldom halt construction on personal-rights grounds, so the direct threat to GLP's schedule, which targets completion around 2031, is limited. The suit adds friction at the permit stage instead: the data center buildings still need building confirmation, and a pending case gives the city and the inspector reason to take their time. JLL expects the Tokyo area's share of national data center capacity to fall to 62% from 73% by 2030 as builders spread to other regions (Issue #199), and cases like Akishima and Inzai push in the same direction.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The Akishima suit is unlikely to stop construction outright, because Japanese courts rarely enjoin projects on personal-rights grounds. It adds schedule risk for Tokyo-area data center developers and their tenants while national siting rules are still about 18 months away, and it gives other local groups a way to argue from a developer's own power and emissions figures.</div>
+    <div class="chart-box">
+      <div class="chart-title">GLP Akishima's eight data centers versus the whole city (multiple of Akishima's yearly total)</div>
+<svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">ELECTRICITY AND CO2, AKISHIMA CITY = 1.0</text>
+<text x="250" y="51" font-size="11" fill="#1a1a2e" text-anchor="end">Akishima city, electricity</text><rect x="262" y="36" width="80" height="22" fill="#94a3b8" rx="3"/><text x="350" y="51" font-size="11" font-weight="700" fill="#1a1a2e">1.0x</text>
+<text x="250" y="85" font-size="11" fill="#1a1a2e" text-anchor="end">GLP data centers, electricity</text><rect x="262" y="70" width="480" height="22" fill="#3730a3" rx="3"/><text x="750" y="85" font-size="11" font-weight="700" fill="#1a1a2e">~6x · 3.63bn kWh</text>
+<text x="250" y="133" font-size="11" fill="#1a1a2e" text-anchor="end">Akishima city, CO2</text><rect x="262" y="118" width="80" height="22" fill="#94a3b8" rx="3"/><text x="350" y="133" font-size="11" font-weight="700" fill="#1a1a2e">1.0x</text>
+<text x="250" y="167" font-size="11" fill="#1a1a2e" text-anchor="end">GLP data centers, CO2</text><rect x="262" y="152" width="320" height="22" fill="#b91c1c" rx="3"/><text x="590" y="167" font-size="11" font-weight="700" fill="#1a1a2e">~4x · 1.78m t</text>
+<text x="20" y="214" font-size="10.5" fill="#5a6a8a">Eight data centers plus three warehouses on 58.8 ha; data centers have no building confirmation yet.</text></svg>
+      <div class="chart-note">Source: GLP Japan environmental assessment as cited in the complaint, via Reuters and Alterna (Dec 25, 2026). Power at full load, all year.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">差し止め<span class="annotation-card-en">injunction</span></div>
+        <div class="annotation-card-body">First suit in Japan aimed directly at a data center developer.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">建築確認<span class="annotation-card-en">building confirmation</span></div>
+        <div class="annotation-card-body">The eight data center buildings still need it.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">指針<span class="annotation-card-en">guidelines</span></div>
+        <div class="annotation-card-body">National coexistence rules are not due until mid-2027.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">Toshiba Cuts Its Kioxia Stake Below 10% in the Last Days Before Kioxia's ¥2.2 Trillion Buyback Opened, and Still Holds ¥1.37 Trillion of Shares</div>
+    <div class="story-insight"><p>東芝 (Tōshiba, Toshiba) filed a 変更報告書 (henkō hōkokusho, change report) on December 25 showing that its stake in キオクシアホールディングス (Kiokushia Hōrudingusu, Kioxia Holdings, TSE: 285A) fell to 9.40% on December 18 from 10.46% on October 27. It sold about 10 million shares in the market on four days, December 4, 7, 17 and 18, and kept 154,799,880 shares, worth about ¥1.37 trillion at Friday's close of ¥8,847. Toshiba, Kioxia's former parent, held more than 17% at the end of March and 15.10% in July, and has filed a new report each time the stake fell by another percentage point. It says it will keep selling in the market.</p>
+        <br>
+<p>The dates matter because Kioxia's 自社株買い (jishakabu-gai, share buyback) opened on December 21: up to 400 million shares, about a quarter of the issued stock, or ¥2.2 trillion, bought on the TSE through March 31, 2027, funded by a ¥2.2 trillion dividend from its operating company (Issue #189). Every sale in this filing came before the window opened, so investors cannot yet tell whether Toshiba is selling into Kioxia's own bids. The buyback has not lifted the price so far. Kioxia closed higher in one of its first five sessions and fell 8.06% in the week to December 25, as chip shares dropped after President Trump said he would sign legislation tightening US export controls on advanced chips and chipmaking equipment. Nikkei's year-end review still counts Kioxia as up about 2.5 times in 2026.</p>
+        <br>
+<p>Toshiba's remaining block equals about 62% of the buyback's yen limit and 39% of its share limit, so Toshiba alone could fill a large part of it. If it does, the program funds the former parent's exit and retires shares without shrinking the free float much. If Toshiba holds, cancelling a quarter of the shares lifts every remaining holder's percentage by about a third. That would move the 筆頭株主 (hittō kabunushi, largest shareholder), the SK hynix-linked Bain vehicle at just over 14% (Issue #176), toward 19% without a share bought, a point METI will watch because it has subsidized Kioxia's Yokkaichi and Kitakami fabs as strategic memory capacity. Toshiba's next report under the 大量保有報告 (tairyō hoyū hōkoku, large-shareholding report) rules will show which path it took.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Toshiba still holds about ¥1.37 trillion of Kioxia and has said it will keep selling, which is close to two-thirds of the buyback's yen limit. Until the next change report shows whether Toshiba is selling to the company, the buyback works as an exit route for the former parent as much as a return of capital, and the 8% fall in its first week suggests investors are pricing it that way.</div>
+    <div class="chart-box">
+      <div class="chart-title">Toshiba's stake in Kioxia by filing date (%)</div>
+<svg viewBox="0 0 860 310" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">TOSHIBA HOLDING OF KIOXIA HOLDINGS</text>
+<text x="250" y="47" font-size="11" fill="#1a1a2e" text-anchor="end">Mar 31, 2026</text><rect x="262" y="32" width="340" height="22" fill="#94a3b8" rx="3"/><text x="610" y="47" font-size="11" font-weight="700" fill="#1a1a2e">>17%</text>
+<text x="250" y="78" font-size="11" fill="#1a1a2e" text-anchor="end">May 2026</text><rect x="262" y="63" width="322" height="22" fill="#94a3b8" rx="3"/><text x="592" y="78" font-size="11" font-weight="700" fill="#1a1a2e">16.10%</text>
+<text x="250" y="109" font-size="11" fill="#1a1a2e" text-anchor="end">Jul 2026</text><rect x="262" y="94" width="302" height="22" fill="#94a3b8" rx="3"/><text x="572" y="109" font-size="11" font-weight="700" fill="#1a1a2e">15.10%</text>
+<text x="250" y="140" font-size="11" fill="#1a1a2e" text-anchor="end">Aug 2026</text><rect x="262" y="125" width="281" height="22" fill="#94a3b8" rx="3"/><text x="551" y="140" font-size="11" font-weight="700" fill="#1a1a2e">14.06%</text>
+<text x="250" y="171" font-size="11" fill="#1a1a2e" text-anchor="end">Sep 7, 2026</text><rect x="262" y="156" width="257" height="22" fill="#94a3b8" rx="3"/><text x="527" y="171" font-size="11" font-weight="700" fill="#1a1a2e">12.84%</text>
+<text x="250" y="202" font-size="11" fill="#1a1a2e" text-anchor="end">Oct 1, 2026</text><rect x="262" y="187" width="236" height="22" fill="#94a3b8" rx="3"/><text x="506" y="202" font-size="11" font-weight="700" fill="#1a1a2e">11.80%</text>
+<text x="250" y="233" font-size="11" fill="#1a1a2e" text-anchor="end">Oct 27, 2026</text><rect x="262" y="218" width="209" height="22" fill="#94a3b8" rx="3"/><text x="479" y="233" font-size="11" font-weight="700" fill="#1a1a2e">10.46%</text>
+<text x="250" y="264" font-size="11" fill="#1a1a2e" text-anchor="end">Dec 18, 2026</text><rect x="262" y="249" width="188" height="22" fill="#be185d" rx="3"/><text x="458" y="264" font-size="11" font-weight="700" fill="#1a1a2e">9.40%</text>
+<line x1="462" y1="28" x2="462" y2="282" stroke="#3730a3" stroke-width="1.5" stroke-dasharray="4 4"/><text x="468" y="292" font-size="10" fill="#3730a3">10% line</text><text x="20" y="300" font-size="10.5" fill="#5a6a8a">Kioxia buyback: up to 400m shares or ¥2.2tn, Dec 21, 2026 to Mar 31, 2027.</text></svg>
+      <div class="chart-note">Source: Toshiba large-shareholding filings (2026), via Reuters, Nikkei and MA Online. March figure is 'more than 17%'.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">9.40%<span class="annotation-card-en">stake on Dec 18</span></div>
+        <div class="annotation-card-body">Down from 15.10% in July; sales continue.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">次回報告<span class="annotation-card-en">next filing</span></div>
+        <div class="annotation-card-body">Shows whether Toshiba sells into the buyback.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">需給<span class="annotation-card-en">supply overhang</span></div>
+        <div class="annotation-card-body">¥1.37tn of Toshiba shares against a ¥2.2tn buyback.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO &amp; FINANCE</div>
+    <div class="story-headline">Week Ahead: The BOJ's Summary of Opinions Lands Monday With Tokyo Core Inflation at 3.1%, Alongside November Output and Three Sessions Before Tokyo Closes for the Year</div>
+    <div class="story-insight"><p>The 日本銀行 (Nippon Ginkō, Bank of Japan) publishes the 主な意見 (omo na iken, Summary of Opinions) from its December 17-18 meeting at 8:50 a.m. on Monday, December 28. That meeting raised the policy rate to 1.5%, the highest since 1995, in a 7-2 vote, with Toichiro Asada and Ayano Sato voting to hold so the board could study the effects of earlier hikes (Issue #203). The summary does not name speakers. It will show how many of the seven in the majority argued for continuing at the same pace, and whether members tied the next move to the yen, which has stayed in the 161s per dollar since the hike.</p>
+        <br>
+<p>Data released since the meeting supports the majority. Tokyo's December core CPI, out on Christmas morning, rose 3.1% from a year earlier, up from 2.9% and the fastest pace since June 2025, though just under the 3.2% forecast. The measure that also excludes energy rose to 2.6% from 2.5%. Food and fuel drove the increase, while government utility subsidies offset part of it. A day earlier Ueda told Keidanren that memory-chip and copper costs and the weak yen are pushing up business and electronics prices (Issue #209). METI's November 鉱工業生産 (kōkōgyō seisan, industrial production) comes out in the same 8:50 slot, with economists surveyed by Mace News expecting a 1.6% rise from October, when output fell 1.6%, and about 6.3% growth from a year earlier. November retail sales are also due, with consensus at 2.7% growth after 3.6%.</p>
+        <br>
+<p>The Tokyo Stock Exchange holds its 大納会 (dai-nōkai, last trading session of the year) on Wednesday, December 30, and reopens on January 4. The Nikkei 225 closed Friday at 60,245, about 17% below its June record of 72,366 and still up about 20% for 2026, with most of the gain from the chip and AI names the US export bill has hit this week. Three thin sessions, with the yen within about two yen of the 163.99 level that drew 為替介入 (kawase kainyū, currency intervention) in July, leave room for larger moves than the news flow alone would produce. A summary in which the majority stresses upside inflation risk would pull expectations for the next hike to 1.75% forward from the March-April consensus.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Monday's Summary of Opinions and output data are the last BOJ inputs before a three-session year-end. A summary showing the majority wants to keep hiking at the current pace, read alongside 3.1% Tokyo core inflation, supports positioning for 1.75% by spring or earlier. If the dissenters' concern about lagged effects features heavily, the yen is likely to weaken in thin trading and bring the July intervention level back into view.</div>
+    <div class="chart-box">
+      <div class="chart-title">The BOJ's year-end calendar, December 18 to January 27</div>
+<svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">FROM THE HIKE TO THE MINUTES</text>
+<line x1="40" y1="110" x2="840" y2="110" stroke="#c7cbe0" stroke-width="2"/>
+<circle cx="80" cy="110" r="5" fill="#5a6a8a"/><text x="80" y="56" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Dec 18</text><text x="80" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Hike to 1.5%</text><text x="80" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">7-2 vote</text>
+<circle cx="195" cy="110" r="5" fill="#5a6a8a"/><text x="195" y="146" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Dec 24</text><text x="195" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Ueda: AI in</text><text x="195" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle">hike timing</text>
+<circle cx="310" cy="110" r="5" fill="#b45309"/><text x="310" y="56" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">Dec 25</text><text x="310" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Tokyo core CPI</text><text x="310" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">3.1%</text>
+<circle cx="440" cy="110" r="7" fill="#3730a3"/><text x="440" y="146" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 28, 8:50</text><text x="440" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Summary of Opinions</text><text x="440" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle">+ Nov output</text>
+<circle cx="570" cy="110" r="5" fill="#5a6a8a"/><text x="570" y="56" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Dec 30</text><text x="570" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">TSE dai-nokai</text><text x="570" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">last session</text>
+<circle cx="690" cy="110" r="5" fill="#5a6a8a"/><text x="690" y="146" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Jan 4</text><text x="690" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">TSE reopens</text><text x="690" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle"></text>
+<circle cx="800" cy="110" r="5" fill="#5a6a8a"/><text x="800" y="56" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Jan 27</text><text x="800" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">December</text><text x="800" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">minutes</text>
+<text x="20" y="214" font-size="10.5" fill="#5a6a8a">USD/JPY in the 161s since the hike; Finance Ministry intervened in July near 163.99.</text></svg>
+      <div class="chart-note">Source: Bank of Japan statement and release schedule (Dec 18 and Dec 25, 2026); Statistics Bureau; Mace News; TSE calendar.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">3.1%<span class="annotation-card-en">Tokyo core CPI</span></div>
+        <div class="annotation-card-body">Fastest since June 2025; core ex-energy 2.6%.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">主な意見<span class="annotation-card-en">Summary of Opinions</span></div>
+        <div class="annotation-card-body">Monday 8:50 JST, same slot as November output.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">為替介入<span class="annotation-card-en">intervention</span></div>
+        <div class="annotation-card-body">USD/JPY in the 161s; July action came at 163.99.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #211 · DECEMBER 27, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
