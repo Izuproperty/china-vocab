@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #212 · Monday, December 28, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #212 · December 28, 2026</div>
+    <div class="masthead-sub">AI Act Amendment Gets a Deadline · TEL and KEK Study a Free-Electron Laser · FY2027 JGB Plan Tilts to Bills and Households</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · AI ACT</div>
+      <div class="card-num">30.1<span class="card-num-unit">¥bn</span></div>
+      <div class="card-label">Draft FY2027 budget for NICT's AI evaluation platform</div>
+      <div class="card-delta delta-amber">Comments close Jan 17</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMICONDUCTORS · TEL</div>
+      <div class="card-num">13.5<span class="card-num-unit">nm</span></div>
+      <div class="card-label">Fixed wavelength of every production EUV scanner; an FEL can be tuned</div>
+      <div class="card-delta delta-amber">MOU signed Dec 24, no budget</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · JGB PLAN</div>
+      <div class="card-num">15.5<span class="card-num-unit">¥tn</span></div>
+      <div class="card-label">Planned FY2027 retail JGB sales</div>
+      <div class="card-delta delta-green">+¥9.6tn vs FY2026 plan</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Takaichi Orders Ministers to Speed Up an AI Act Amendment That Would Make High-Performance AI Providers Report Serious Incidents, With Penalties for Ignoring Orders</div>
+    <div class="story-insight"><p>Prime Minister 高市早苗 (Takaichi Sanae) sent ministers a written instruction on December 25 to speed up an amendment to the 人工知能法 (Jinkō Chinō Hō, AI Act) and submit it to the next 通常国会 (tsūjō kokkai, ordinary Diet session), which normally convenes in January. The instruction names misuse in cyberattacks and unexpected AI behaviour as risks that have already appeared. The cabinet's growth strategy action plan, adopted the same day, also lists the bill. The current law passed in May 2025 and took full effect that September; it relies on voluntary cooperation and carries no penalties.</p>
+        <br>
+<p>The draft report behind the bill has been open for 意見公募 (iken kōbo, public comment) since December 18, with online submissions closing on January 17. It would cover services that use high-performance AI, judged by criteria such as training compute, and that reach a certain level of actual use in Japan; no numeric threshold has been published. Covered providers would have to assess the risk of serious harm to life, health, property and rights and act to prevent it, and file a report once they learn of a 重大インシデント (jūdai inshidento, serious incident) or a concrete risk of one. The government could demand reports, inspect on site under narrow conditions, issue recommendations and then orders. Penalties would attach only to breaches of the reporting duty or of an order, at a level still to be set. The draft suggests requiring foreign providers to appoint a representative in Japan and calls for equal treatment of domestic and foreign firms. Separately, the draft FY2027 budget includes ¥30.1 billion for an AI evaluation platform at 情報通信研究機構 (Jōhō Tsūshin Kenkyū Kikō, NICT), which aims to evaluate 8 models in FY2028 and at least 15 in FY2030.</p>
+        <br>
+<p>A working group set the direction on November 27 (Issue #183). The December 25 instruction adds a deadline: a bill in the January session could pass before the session ends around June 2027. A test built on training compute and Japanese usage would almost certainly catch the US frontier labs that serve Japanese users, and whether it reaches domestic models such as Noetra's 226-billion-parameter release (Issue #203) depends on where the compute line falls. Compliance cost looks low next to the EU AI Act, because penalties apply to failing to report or ignoring an order and the draft rules out penalties for research, development or use. Japanese banks, insurers and manufacturers that deploy these models gain a channel: serious incidents involving their vendors would reach a regulator with power to order fixes, and a local representative gives that regulator a counterpart in Tokyo. The NICT budget gives the state its own testing capacity, which it has lacked so far.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Japan's AI law is moving from promotion only to reporting duties enforced by orders, on a timetable that points to passage in the first half of 2027. Penalties attach to non-reporting and ignored orders, so the direct cost to providers is small. Foreign labs serving Japanese users should plan for a Japan representative and for model evaluations at NICT from FY2028.</div>
+    <div class="chart-box">
+      <div class="chart-title">From promotion law to reporting duties: the AI Act timeline</div>
+<svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">AI ACT: FROM PROMOTION TO DUTIES</text>
+<line x1="40" y1="110" x2="840" y2="110" stroke="#c7cbe0" stroke-width="2"/>
+<circle cx="75" cy="110" r="5" fill="#5a6a8a"/><text x="75" y="56" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">May 2025</text><text x="75" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">AI Act passed</text><text x="75" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">no penalties</text>
+<circle cx="185" cy="110" r="5" fill="#5a6a8a"/><text x="185" y="146" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Sep 2025</text><text x="185" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Fully in force</text><text x="185" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle"></text>
+<circle cx="300" cy="110" r="5" fill="#5a6a8a"/><text x="300" y="56" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Nov 27, 2026</text><text x="300" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Working group</text><text x="300" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">draft outline</text>
+<circle cx="410" cy="110" r="5" fill="#5a6a8a"/><text x="410" y="146" font-size="10.5" font-weight="700" fill="#5a6a8a" text-anchor="middle">Dec 18</text><text x="410" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Public comment</text><text x="410" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle">opens</text>
+<circle cx="520" cy="110" r="7" fill="#3730a3"/><text x="520" y="56" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">Dec 25</text><text x="520" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">PM instruction</text><text x="520" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">+ growth plan</text>
+<circle cx="630" cy="110" r="5" fill="#b45309"/><text x="630" y="146" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">Jan 17, 2027</text><text x="630" y="162" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Comments close</text><text x="630" y="176" font-size="10.5" fill="#1a1a2e" text-anchor="middle"></text>
+<circle cx="760" cy="110" r="5" fill="#3730a3"/><text x="760" y="56" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">Jan-Jun 2027</text><text x="760" y="72" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Ordinary Diet</text><text x="760" y="86" font-size="10.5" fill="#1a1a2e" text-anchor="middle">bill target</text>
+<text x="20" y="214" font-size="10.5" fill="#5a6a8a">Draft FY2027 budget: ¥30.1bn for NICT evaluation platform; 8 models in FY2028, at least 15 in FY2030.</text></svg>
+      <div class="chart-note">Source: CASRAI from the Prime Minister's instruction (Dec 25, 2026); AI Strategy Headquarters working group (Nov 27, 2026). Diet session timing is the usual pattern, not a fixed date.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">首相指示<span class="annotation-card-en">PM instruction</span></div>
+        <div class="annotation-card-body">Written order on Dec 25 sets the January Diet as the target.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">閾値<span class="annotation-card-en">threshold</span></div>
+        <div class="annotation-card-body">Compute and usage cut-offs not yet published.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">国内代理人<span class="annotation-card-en">Japan representative</span></div>
+        <div class="annotation-card-body">Draft would ask foreign providers to appoint one.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">Tokyo Electron Signs With KEK to Study Building a Free-Electron Laser Light Source at the National Accelerator Lab for Chip Materials and Process Research</div>
+    <div class="story-insight"><p>東京エレクトロン (Tōkyō Erekutoron, Tokyo Electron, TSE: 8035) and the 高エネルギー加速器研究機構 (Kō-enerugī Kasokuki Kenkyū Kikō, KEK) signed a 覚書 (oboegaki, memorandum of understanding) on December 24 covering three areas. The first is a preliminary feasibility study on installing a 自由電子レーザー (jiyū denshi rēzā, free-electron laser, FEL) light source and testing facilities on KEK's premises. The second is joint research on materials, processes and measurement methods using FEL light, and the third is researcher exchange and training. The two will look for more partners among companies, universities and labs in Japan and abroad. Neither side disclosed a budget, wavelength, power output or schedule, and the agreement is not a construction decision or a supply contract.</p>
+        <br>
+<p>Every 極端紫外線 (kyokutan shigaisen, extreme ultraviolet, EUV) scanner in production today, ASML's NXE and EXE lines, makes 13.5 nm light inside the tool by firing a laser at tin droplets. An FEL produces light by sending an accelerated electron beam through a row of alternating magnets, so its wavelength can be tuned, but it needs an accelerator-scale building. KEK already runs a separate EUV-FEL project under the government's K Program for economic-security technologies, pairing an energy-recovery linac with superconducting cavities, and its researchers have argued for years that the design could reach kilowatt-class EUV power. The TEL announcement does not mention EUV and makes no claim to replace scanner light sources. TEL does not build scanners. It sells the coater/developers that coat and develop resist on wafers before and after exposure, along with etch, deposition and cleaning tools.</p>
+        <br>
+<p>TEL gains process data first. A bright, tunable source lets its engineers test how resists, films and etch chemistries respond at doses and wavelengths that no commercial tool provides, which feeds its coater/developer and etch roadmaps for High-NA EUV and the generation after it. A facility on a national lab site would also give METI a shared piece of R&D infrastructure it can fund, at a time when the Cabinet's growth plan has put ¥39.4 trillion against chips over five years (Issue #210). The MOU arrived in the same week TEL shares fell after President Trump said he would sign the export bill that contains the MATCH Act, which could extend US curbs to Japanese tool servicing in China after 150 days (Issue #206). China supplied 36.4% of TEL's July-September sales, and nothing in the KEK agreement offsets that exposure.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The KEK agreement is a feasibility study without a budget or a timetable, so it has no effect on TEL's earnings for several years. It does place TEL at the center of any national FEL facility, which would give it materials and process data that no competitor can get from commercial tools. For the shares, the MATCH Act clock on China servicing will matter far more in 2027.</div>
+    <div class="chart-box">
+      <div class="chart-title">Two ways to make lithography-grade light</div>
+<svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">PRODUCTION EUV SOURCE VS FREE-ELECTRON LASER</text>
+<rect x="20" y="34" width="390" height="160" rx="6" fill="#ffffff" stroke="#5a6a8a" stroke-width="1.5"/><text x="36" y="58" font-size="12" font-weight="700" fill="#5a6a8a">Laser-produced plasma (today)</text><text x="36" y="84" font-size="10.5" fill="#5a6a8a">How</text><text x="150" y="84" font-size="10.5" fill="#1a1a2e">Laser hits tin droplets</text><text x="36" y="110" font-size="10.5" fill="#5a6a8a">Wavelength</text><text x="150" y="110" font-size="10.5" fill="#1a1a2e">Fixed 13.5 nm</text><text x="36" y="136" font-size="10.5" fill="#5a6a8a">Where</text><text x="150" y="136" font-size="10.5" fill="#1a1a2e">Inside each scanner</text><text x="36" y="162" font-size="10.5" fill="#5a6a8a">Maturity</text><text x="150" y="162" font-size="10.5" fill="#1a1a2e">Mass production</text>
+<rect x="450" y="34" width="390" height="160" rx="6" fill="#ffffff" stroke="#be185d" stroke-width="1.5"/><text x="466" y="58" font-size="12" font-weight="700" fill="#be185d">Free-electron laser (TEL-KEK study)</text><text x="466" y="84" font-size="10.5" fill="#5a6a8a">How</text><text x="580" y="84" font-size="10.5" fill="#1a1a2e">Electron beam + undulator</text><text x="466" y="110" font-size="10.5" fill="#5a6a8a">Wavelength</text><text x="580" y="110" font-size="10.5" fill="#1a1a2e">Tunable</text><text x="466" y="136" font-size="10.5" fill="#5a6a8a">Where</text><text x="580" y="136" font-size="10.5" fill="#1a1a2e">Accelerator-scale facility</text><text x="466" y="162" font-size="10.5" fill="#5a6a8a">Maturity</text><text x="580" y="162" font-size="10.5" fill="#1a1a2e">Research and evaluation</text>
+<text x="20" y="218" font-size="10.5" fill="#5a6a8a">MOU covers feasibility, joint materials and process research, and staff exchange. No budget, output or timetable disclosed.</text></svg>
+      <div class="chart-note">Source: Tokyo Electron and KEK (Dec 24, 2026); VLSI.kr comparison; ASML product descriptions. The TEL-KEK MOU itself does not mention EUV.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">覚書<span class="annotation-card-en">MOU</span></div>
+        <div class="annotation-card-body">Feasibility study for an FEL facility on KEK land.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">提携先<span class="annotation-card-en">partners</span></div>
+        <div class="annotation-card-body">TEL and KEK plan to recruit more firms and labs.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">対中輸出<span class="annotation-card-en">China exposure</span></div>
+        <div class="annotation-card-body">36.4% of TEL's Jul-Sep sales; MATCH Act pending.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO &amp; FINANCE</div>
+    <div class="story-headline">The Finance Ministry's FY2027 Bond Plan Holds Super-Long Auctions Flat, Moves ¥2.4 Trillion From Two-Year Notes to Bills and Plans ¥15.5 Trillion of Retail JGB Sales</div>
+    <div class="story-insight"><p>The 財務省 (Zaimushō, Ministry of Finance) released its FY2027 国債発行計画 (kokusai hakkō keikaku, JGB issuance plan) on December 25, the day the cabinet approved the budget. Total issuance rises ¥8.34 trillion to ¥189.03 trillion. New bonds are ¥39.5 trillion, 借換債 (karikae-sai, refunding bonds) slip ¥0.3 trillion to ¥135.5 trillion, and FILP bonds fall ¥3.0 trillion to ¥10.0 trillion. Market issuance through regular auctions stays at ¥168.5 trillion, and every maturity from five to 40 years is unchanged: ¥30.0 trillion of 5-year, ¥31.2 trillion of 10-year, ¥8.4 trillion of 20-year, ¥7.2 trillion of 30-year and ¥1.8 trillion of 40-year bonds. Two-year issuance falls ¥2.4 trillion, or ¥200 billion a month from the January auction, and 国庫短期証券 (kokko tanki shōken, Treasury bills) rise by the same ¥2.4 trillion to ¥58.7 trillion.</p>
+        <br>
+<p>The extra ¥8.3 trillion of total issuance is aimed at savers. Sales of 個人向け国債 (kojin-muke kokusai, retail JGBs) are planned at ¥15.5 trillion, up ¥9.6 trillion from this year's initial ¥5.9 trillion target, which households have already beaten by about 58% with ¥9.31 trillion bought from April to December. Non-profits can buy from the January issue, and from October 2027 the ministry adds longer maturities, compound interest and lower minimum purchases. The weighted average maturity of new market issuance falls to 6 years 8 months from 6 years 10 months, and outstanding JGBs reach ¥1,267.9 trillion by March 2028. A mid-year review with dealers around June can still change the mix.</p>
+        <br>
+<p>Holding super-long supply flat means the ministry decided against another cut. It told dealers in November that demand for super-longs had improved, and the December 8 30-year auction drew 4.43 times cover (Issue #194). From here, any further decline in 20- to 40-year yields has to come from buyers such as life insurers, because the ministry has stopped shrinking supply. The move toward bills and retail bonds also shortens the government's funding. Debt service already takes a record ¥34.7 trillion of the FY2027 budget (Issue #208). Bills reprice within months of each BOJ hike, and the floating-rate 10-year retail bond resets every six months, so each policy move reaches the budget faster than it did a year ago. The BOJ publishes the Summary of Opinions from its December hike to 1.5% at 8:50 this morning, and the board next meets on January 21-22.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The FY2027 plan supports the long end by keeping super-long supply where it is, and it funds the increase through bills and households. That shortens average maturity and ties more of the interest bill to the BOJ policy rate. Super-long JGB holders lose the prospect of further supply cuts, and the fiscal cost of each 25 bp hike rises, which will figure in the BOJ's January deliberations.</div>
+    <div class="chart-box">
+      <div class="chart-title">FY2027 JGB plan: change from the FY2026 initial plan by instrument (¥ trillion)</div>
+<svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">CHANGE VS FY2026 INITIAL PLAN, ¥ TRILLION</text>
+<line x1="430" y1="28" x2="430" y2="236" stroke="#c7cbe0" stroke-width="1.5"/>
+<text x="20" y="46" font-size="11" fill="#1a1a2e">Retail JGBs (to ¥15.5tn)</text><rect x="430" y="32" width="250" height="20" fill="#15803d" rx="3"/><text x="688" y="46" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="start">+9.6</text>
+<text x="20" y="75" font-size="11" fill="#1a1a2e">Treasury bills (to ¥58.7tn)</text><rect x="430" y="61" width="62" height="20" fill="#b45309" rx="3"/><text x="500" y="75" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="start">+2.4</text>
+<text x="20" y="104" font-size="11" fill="#1a1a2e">5- to 40-year auctions</text><rect x="430" y="90" width="2" height="20" fill="#94a3b8" rx="3"/><text x="438" y="104" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="start">0.0</text>
+<text x="20" y="133" font-size="11" fill="#1a1a2e">Refunding bonds</text><rect x="422" y="119" width="8" height="20" fill="#94a3b8" rx="3"/><text x="414" y="133" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="end">-0.3</text>
+<text x="20" y="162" font-size="11" fill="#1a1a2e">Liquidity enhancement (to ¥11.7tn)</text><rect x="383" y="148" width="47" height="20" fill="#94a3b8" rx="3"/><text x="375" y="162" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="end">-1.8</text>
+<text x="20" y="191" font-size="11" fill="#1a1a2e">2-year notes (to ¥31.2tn)</text><rect x="368" y="177" width="62" height="20" fill="#b91c1c" rx="3"/><text x="360" y="191" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="end">-2.4</text>
+<text x="20" y="220" font-size="11" fill="#1a1a2e">FILP bonds (to ¥10.0tn)</text><rect x="352" y="206" width="78" height="20" fill="#94a3b8" rx="3"/><text x="344" y="220" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="end">-3.0</text>
+<text x="20" y="252" font-size="10.5" fill="#5a6a8a">Total ¥189.03tn (+¥8.34tn); market issuance flat at ¥168.5tn; new bonds ¥39.5tn.</text></svg>
+      <div class="chart-note">Source: Ministry of Finance FY2027 JGB issuance plan (Dec 25, 2026), via Japan FinTech Observer and Jiji Press. 5- to 40-year auctions unchanged.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">個人向け国債<span class="annotation-card-en">retail JGBs</span></div>
+        <div class="annotation-card-body">¥15.5tn planned, up ¥9.6tn.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">主な意見<span class="annotation-card-en">Summary of Opinions</span></div>
+        <div class="annotation-card-body">BOJ releases it at 8:50 today.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">平均償還年限<span class="annotation-card-en">average maturity</span></div>
+        <div class="annotation-card-body">New issuance shortens to 6 years 8 months.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #212 · DECEMBER 28, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
