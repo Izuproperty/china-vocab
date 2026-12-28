@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #213 · Tuesday, December 29, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #213 · December 29, 2026</div>
+    <div class="masthead-sub">LLM-jp-4.2 8B Leads in Japanese · Restar and Toshiba Form a Sales JV · BOJ Watches the Yen as Output Misses</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · NII</div>
+      <div class="card-num">67.1<span class="card-num-unit">/100</span></div>
+      <div class="card-label">LLM-jp-4.2 8B overall score, level with Qwen3.5-9B (67.0)</div>
+      <div class="card-delta delta-green">+11.6 vs LLM-jp-4.1 8B</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMICONDUCTORS · TOSHIBA</div>
+      <div class="card-num">51<span class="card-num-unit">%</span></div>
+      <div class="card-label">Restar's stake in Toshiba Device from June 1, 2027</div>
+      <div class="card-delta delta-amber">Revenue ¥36.45bn, margin ~1.6%</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · OUTPUT</div>
+      <div class="card-num">0.2<span class="card-num-unit">%</span></div>
+      <div class="card-label">November industrial production, month on month</div>
+      <div class="card-delta delta-red">Forecast 1.2%; plan was 3.9%</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">NII Releases LLM-jp-4.2 8B, an Open Reasoning Model That Ranks First in Japanese Among Models Under 10 Billion Parameters, Using Post-Training Alone</div>
+    <div class="story-insight"><p>The 国立情報学研究所 (Kokuritsu Jōhōgaku Kenkyūsho, National Institute of Informatics, NII) released llm-jp-4.2-8b-thinking on December 25 through its Research and Development Center for Large Language Models (LLMC). The model has about 8.6 billion parameters, writes out its reasoning before it answers, and ships as an オープンウェイト (ōpun ueito, open-weight) model under Apache 2.0 with FP8 and GGUF versions, so companies can run it on their own hardware for free. On LLMC's evaluation it scored 67.1 out of 100 averaged over knowledge, reasoning, coding, instruction following and agent tasks, up from 55.5 for September's LLM-jp-4.1 8B. That puts it level with Alibaba's Qwen3.5-9B at 67.0 and just behind IBM's granite-4.2-8b at 68.4. On the Japanese aggregate it ranked first of eight models under 10 billion parameters at 68.5, and LLMC says it also beats the previous-generation 33B model, which has about four times as many parameters.</p>
+        <br>
+<p>None of the gain came from new 事前学習 (jizen gakushū, pretraining). LLMC kept the 4.1 base model and rebuilt the stages after it. Supervised fine-tuning data roughly tripled to about 35 billion tokens, and the team added reinforcement learning with separate specialist models for maths, competitive programming and bug fixing. It then folded those specialists into one model through parameter merging and multi-teacher on-policy 蒸留 (jōryū, distillation). The model now keeps its reasoning across a tool-use session instead of discarding it at each step, and its agent score rose from 14.6 to 34.5. On SWE-bench Verified it went from 1.8 to 38.7, ahead of Qwen3.5-9B at 28.7. The weak spots are clear in LLMC's own tables: reasoning, at 71.6, trails both rivals even on Japanese-only problems, coding trails granite, the default context window is 65,536 tokens against 262,144 for Qwen, and no scores have been published for the quantized versions.</p>
+        <br>
+<p>Japanese institutions that want a model they can host themselves now have a domestic option that matches the leading Chinese and US small models overall and beats them on Japanese 指示追従 (shiji tsuijū, instruction following), where it scored 85.4 on M-IFEval JA against 68.6 for Qwen. Industry reaction to earlier LLM-jp releases pointed to on-premise use in finance, healthcare and government, where data cannot leave the building, and KDDI's ELYZA built commercial reasoning models on the LLM-jp-4 base within days of its release. The method also changes the budget arithmetic. A 12-point gain from post-training alone shows that Japan's public labs can close much of the gap to foreign models without another pre-training run, which is where most GPU spending goes. That matters for Noetra, which shares the roughly ¥2 trillion FY2027 AI and chip allocation with Rapidus (Issue #205). NII has promised 32B-A3B and 33B versions of 4.2 but has not given a date.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> LLM-jp-4.2 8B gives Japanese institutions a free, self-hostable model that matches Qwen3.5-9B overall and leads it in Japanese, which strengthens the case for on-premise deployments in regulated sectors. It got there through post-training alone, so Japan's public model programs can improve faster per yen than their pre-training budgets imply. Reasoning and context-length gaps still leave the hardest tasks to frontier APIs.</div>
+    <div class="chart-box">
+      <div class="chart-title">LLMC overall and Japanese scores, models under 10B parameters (out of 100)</div>
+<svg viewBox="0 0 860 280" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">OVERALL (DARK) AND JAPANESE AGGREGATE (LIGHT)</text>
+<text x="20" y="53" font-size="11" fill="#1a1a2e">LLM-jp-4 8B (Apr)</text><rect x="250" y="40" width="251" height="18" fill="#94a3b8" rx="3"/><text x="509" y="53" font-size="11" font-weight="700" fill="#1a1a2e">48.2</text>
+<text x="20" y="73" font-size="11" fill="#1a1a2e"></text><rect x="250" y="60" width="276" height="18" fill="#cbd5e1" rx="3"/><text x="534" y="73" font-size="11" font-weight="700" fill="#1a1a2e">53.1</text>
+<text x="20" y="97" font-size="11" fill="#1a1a2e">LLM-jp-4.1 8B (Sep)</text><rect x="250" y="84" width="289" height="18" fill="#94a3b8" rx="3"/><text x="547" y="97" font-size="11" font-weight="700" fill="#1a1a2e">55.5</text>
+<text x="20" y="117" font-size="11" fill="#1a1a2e"></text><rect x="250" y="104" width="305" height="18" fill="#cbd5e1" rx="3"/><text x="563" y="117" font-size="11" font-weight="700" fill="#1a1a2e">58.6</text>
+<text x="20" y="141" font-size="11" fill="#1a1a2e">LLM-jp-4.2 8B (Dec 25)</text><rect x="250" y="128" width="349" height="18" fill="#3730a3" rx="3"/><text x="607" y="141" font-size="11" font-weight="700" fill="#1a1a2e">67.1</text>
+<text x="20" y="161" font-size="11" fill="#1a1a2e"></text><rect x="250" y="148" width="356" height="18" fill="#818cf8" rx="3"/><text x="614" y="161" font-size="11" font-weight="700" fill="#1a1a2e">68.5</text>
+<text x="20" y="185" font-size="11" fill="#1a1a2e">Qwen3.5-9B</text><rect x="250" y="172" width="348" height="18" fill="#94a3b8" rx="3"/><text x="606" y="185" font-size="11" font-weight="700" fill="#1a1a2e">67.0</text>
+<text x="20" y="205" font-size="11" fill="#1a1a2e"></text><rect x="250" y="192" width="342" height="18" fill="#cbd5e1" rx="3"/><text x="600" y="205" font-size="11" font-weight="700" fill="#1a1a2e">65.8</text>
+<text x="20" y="229" font-size="11" fill="#1a1a2e">granite-4.2-8b</text><rect x="250" y="216" width="356" height="18" fill="#94a3b8" rx="3"/><text x="614" y="229" font-size="11" font-weight="700" fill="#1a1a2e">68.4</text>
+<text x="20" y="249" font-size="11" fill="#1a1a2e"></text><rect x="250" y="236" width="341" height="18" fill="#cbd5e1" rx="3"/><text x="599" y="249" font-size="11" font-weight="700" fill="#1a1a2e">65.5</text>
+<text x="20" y="272" font-size="10.5" fill="#5a6a8a">Agents 14.6 to 34.5; SWE-bench Verified 1.8 to 38.7. Same pretrained base as 4.1.</text></svg>
+      <div class="chart-note">Source: NII LLMC evaluation as of Dec 25, 2026, via XenoSpectrum. Overall is the average of knowledge, reasoning, coding, instruction following and agents. Inference settings differ by model.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">日本語首位<span class="annotation-card-en">Japanese lead</span></div>
+        <div class="annotation-card-body">First of eight sub-10B models in Japanese, at 68.5.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">32B・33B版<span class="annotation-card-en">larger 4.2 models</span></div>
+        <div class="annotation-card-body">Promised, with no release date.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">推論性能<span class="annotation-card-en">reasoning</span></div>
+        <div class="annotation-card-body">71.6, behind Qwen3.5-9B and granite.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">Restar Agrees to Buy 51% of Toshiba Device, Toshiba's Domestic Chip Sales Company, Turning It Into a Joint Venture From June 2027</div>
+    <div class="story-insight"><p>レスター (Resutā, Restar, TSE: 3156), a 半導体商社 (handōtai shōsha, chip distributor), signed agreements on December 25 to buy 51% of Toshiba Device from 東芝デバイス＆ストレージ (Tōshiba Debaisu ando Sutorēji, Toshiba Electronic Devices &amp; Storage, Toshiba D&amp;S), which keeps the other 49%. Toshiba Device, founded in 1961, is Toshiba D&amp;S's domestic sales company for semiconductors and electronic components. It had 170 employees at the end of March and earned ¥583 million of operating profit on ¥36.45 billion of revenue in the year to March 2026, a margin of about 1.6%. The 株式譲渡 (kabushiki jōto, share transfer) is set for June 1, 2027, subject to 競争法 (kyōsōhō, competition law) approvals in each jurisdiction. The price was not disclosed beyond being less than 15% of Restar's net assets, and Toshiba Device will become a consolidated 特定子会社 (tokutei kogaisha, specified subsidiary) of Restar.</p>
+        <br>
+<p>Toshiba D&amp;S makes power MOSFETs, photocouplers, analog ICs and microcontrollers for car, factory and consumer customers. Restar will sell those parts alongside the image sensors, FPGAs, CPUs and memory it already carries, so it can quote for a whole board instead of single components, and it will use its channels for small and mid-sized customers to win more design-ins for Toshiba parts. Both companies say customer and market feedback will flow back to Toshiba's engineers to shape product roadmaps, and Restar's sales systems will replace some of Toshiba Device's own. Some customer and supplier contracts may change as a result, and the companies will notify those parties individually.</p>
+        <br>
+<p>Toshiba is handing off low-margin sales work so that more of its money and people go into designing and making chips. A 1.6% operating margin on ¥36 billion of revenue adds little to group profit, and the 49% stake keeps Toshiba close to its customers and their order data. The deal follows Toshiba's sale of most of its Kioxia stake, now below 10% (Issue #211), and arrives while its planned power-chip integration with Rohm and Mitsubishi Electric remains stalled over equity ratios and leadership. For Restar, the joint venture adds about ¥36 billion of revenue in automotive and industrial power parts, a category that grows with EVs, factory automation and power supplies for AI data centers. If the Rohm and Mitsubishi Electric talks revive, Restar would already control the domestic sales channel for Toshiba's share of the combined business.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The deal is small for Toshiba's earnings, but it confirms the direction: Toshiba is shedding sales overhead and Kioxia shares to fund chip development and production. Restar gains about ¥36 billion of revenue in automotive and industrial power parts from June 2027 at a thin margin it will need to lift through cross-selling. Competition-law approvals and any restart of Toshiba's power-chip merger talks are the next checkpoints.</div>
+    <div class="chart-box">
+      <div class="chart-title">Deal structure: Toshiba Device becomes a Restar-controlled joint venture</div>
+<svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">OWNERSHIP AFTER CLOSING (JUNE 1, 2027)</text>
+<rect x="40" y="34" width="300" height="80" rx="6" fill="#ffffff" stroke="#5a6a8a" stroke-width="1.5"/><text x="190.0" y="58" font-size="12" font-weight="700" fill="#5a6a8a" text-anchor="middle">Toshiba D&amp;S</text><text x="190.0" y="80" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Power MOSFETs, photocouplers,</text><text x="190.0" y="98" font-size="10.5" fill="#1a1a2e" text-anchor="middle">analog ICs, microcontrollers</text>
+<rect x="520" y="34" width="300" height="80" rx="6" fill="#ffffff" stroke="#be185d" stroke-width="1.5"/><text x="670.0" y="58" font-size="12" font-weight="700" fill="#be185d" text-anchor="middle">Restar (TSE: 3156)</text><text x="670.0" y="80" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Image sensors, FPGAs,</text><text x="670.0" y="98" font-size="10.5" fill="#1a1a2e" text-anchor="middle">CPUs, memory distribution</text>
+<line x1="190" y1="114" x2="380" y2="160" stroke="#5a6a8a" stroke-width="2"/><text x="250" y="148" font-size="12" font-weight="700" fill="#5a6a8a">49%</text>
+<line x1="670" y1="114" x2="480" y2="160" stroke="#be185d" stroke-width="2"/><text x="590" y="148" font-size="12" font-weight="700" fill="#be185d">51%</text>
+<rect x="280" y="160" width="300" height="80" rx="6" fill="#f5f6fa" stroke="#3730a3" stroke-width="1.5"/><text x="430.0" y="184" font-size="12" font-weight="700" fill="#3730a3" text-anchor="middle">Toshiba Device (JV)</text><text x="430.0" y="206" font-size="10.5" fill="#1a1a2e" text-anchor="middle">Founded 1961 · 170 staff</text><text x="430.0" y="224" font-size="10.5" fill="#1a1a2e" text-anchor="middle">FY3/26 revenue ¥36.45bn · OP ¥0.58bn</text>
+</svg>
+      <div class="chart-note">Source: Restar and Toshiba D&amp;S disclosures (Dec 25, 2026), via EE Times Japan. Price undisclosed; less than 15% of Restar's net assets at end-March 2026.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">合弁会社<span class="annotation-card-en">joint venture</span></div>
+        <div class="annotation-card-body">Restar 51%, Toshiba D&amp;S 49% from June 1, 2027.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">競争法<span class="annotation-card-en">competition law</span></div>
+        <div class="annotation-card-body">Closing needs regulator approvals.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">低収益<span class="annotation-card-en">thin margin</span></div>
+        <div class="annotation-card-body">¥583m operating profit on ¥36.45bn revenue.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO &amp; FINANCE</div>
+    <div class="story-headline">The BOJ's Summary of Opinions Makes the Weak Yen the Main Case for Hiking Again, as November Factory Output Rises Just 0.2% Against a 1.2% Forecast</div>
+    <div class="story-insight"><p>The 日本銀行 (Nippon Ginkō, Bank of Japan) published the Summary of Opinions from its December 17-18 meeting, where the board raised the policy rate to 1.5% in a 7-2 vote, at 8:50 on December 28. The weak yen carried most of the argument for the hike. One member said currency moves had become among the most important factors for domestic prices and that, because 為替転嫁 (kawase tenka, exchange-rate pass-through) to prices had grown, holding off carried considerable risk. Another member pointed to rising US and European interest rates. The summary sets no timetable and does not call for back-to-back hikes, and one view said each decision should be made meeting by meeting without preset timing or pace. Two comments favored holding in December: one wanted firmer evidence on wages and consumer spending, and the other cited falling share prices and the risk that US AI investment stalls. Another view said the bank should respond nimbly, including with a 利下げ (risage, rate cut), if the economy loses momentum.</p>
+        <br>
+<p>Activity data released at the same time showed why some members want to wait. Industrial production rose 0.2% in November against a 1.2% median forecast, after a 1.4% fall in October; it was up 4.8% from a year earlier, and chip-making machinery was among the gainers. A month earlier, manufacturers in METI's 製造工業生産予測調査 (seizō kōgyō seisan yosoku chōsa, production forecast survey) had planned a 3.9% rise for November. They now plan 2.4% for December and 13.6% for January, and METI kept its view that output fluctuates indecisively. Retail sales in the 商業動態統計 (shōgyō dōtai tōkei, commercial dynamics survey) rose 2.2% from a year earlier, down from a revised 3.7% in October and below forecasts. Government representatives at the meeting asked the BOJ to explain its intentions carefully, and the Cabinet Office pointed to smaller companies and households with mortgages.</p>
+        <br>
+<p>The summary ties the next hike to the yen. With the dollar near ¥162, each further slide raises import prices and strengthens the members who want to move, while a firmer yen would let the board wait for spring wage results. The factory data weakens the case for January. Manufacturers missed their own November plan by 3.7 points, and METI publishes a bias-corrected version of the survey because it tends to run high, so the 13.6% January figure overstates what will arrive. Retail sales are slowing, and the food consumption tax cut to 1% from April 2027 (Issue #200) will pull measured inflation down next year. The board meets on January 21-22 with a new outlook report, the December minutes follow on January 27, and Tokyo trading closes for the year on December 30.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The BOJ still leans toward hiking, and the yen will set the date. Output and retail data give the board no reason to hurry, so a January move needs the yen to keep weakening. Short-dated JGBs and USD/JPY above ¥162 are where January odds will show first; a steadier yen into the spring wage round points to March or April instead.</div>
+    <div class="chart-box">
+      <div class="chart-title">Industrial production, % change month on month: actual vs plans and forecast</div>
+<svg viewBox="0 0 860 240" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">INDUSTRIAL PRODUCTION, % M/M</text>
+<line x1="330" y1="28" x2="330" y2="208" stroke="#c7cbe0" stroke-width="1.5"/>
+<text x="20" y="46" font-size="11" fill="#1a1a2e">October (actual)</text><rect x="288" y="32" width="42" height="20" fill="#b91c1c" rx="3"/><text x="280" y="46" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="end">-1.4</text>
+<text x="20" y="75" font-size="11" fill="#1a1a2e">November: manufacturers' plan</text><rect x="330" y="61" width="117" height="20" fill="#94a3b8" rx="3"/><text x="455" y="75" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="start">+3.9</text>
+<text x="20" y="104" font-size="11" fill="#1a1a2e">November: market forecast</text><rect x="330" y="90" width="36" height="20" fill="#94a3b8" rx="3"/><text x="374" y="104" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="start">+1.2</text>
+<text x="20" y="133" font-size="11" fill="#1a1a2e">November (actual)</text><rect x="330" y="119" width="6" height="20" fill="#b45309" rx="3"/><text x="344" y="133" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="start">+0.2</text>
+<text x="20" y="162" font-size="11" fill="#1a1a2e">December: manufacturers' plan</text><rect x="330" y="148" width="72" height="20" fill="#cbd5e1" rx="3"/><text x="410" y="162" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="start">+2.4</text>
+<text x="20" y="191" font-size="11" fill="#1a1a2e">January: manufacturers' plan</text><rect x="330" y="177" width="408" height="20" fill="#cbd5e1" rx="3"/><text x="746" y="191" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="start">+13.6</text>
+<text x="20" y="232" font-size="10.5" fill="#5a6a8a">November output +4.8% y/y. Retail sales +2.2% y/y (October revised +3.7%). METI view unchanged.</text></svg>
+      <div class="chart-note">Source: METI industrial production and production forecast survey (Dec 28, 2026), via Reuters and Investing.com. November plan from the survey published Nov 30, 2026.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">円安<span class="annotation-card-en">weak yen</span></div>
+        <div class="annotation-card-body">Main argument for the December hike.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">1月会合<span class="annotation-card-en">January meeting</span></div>
+        <div class="annotation-card-body">Jan 21-22, with a new outlook report.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">生産計画<span class="annotation-card-en">production plans</span></div>
+        <div class="annotation-card-body">November plan 3.9%, actual 0.2%.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #213 · DECEMBER 29, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>

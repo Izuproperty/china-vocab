@@ -1,5 +1,116 @@
 [
   {
+    "issue": 213,
+    "date": "2026-12-29",
+    "title": "NII's Open 8B Reasoning Model Tops Japanese Scores, Restar Takes 51% of Toshiba's Chip Sales Arm, and the BOJ Leans on the Yen as November Output Misses",
+    "summary": "NII released LLM-jp-4.2 8B, an Apache 2.0 reasoning model that matches Qwen3.5-9B overall and ranks first among sub-10B models in Japanese, with the whole gain coming from post-training on the old base model. Restar agreed to buy 51% of Toshiba's domestic chip sales company from June 2027, and the BOJ's Summary of Opinions made the weak yen the main case for further hikes on the same morning that November factory output rose only 0.2% against a 1.2% forecast.",
+    "viz_url": "japan-brief-visualized-2026-12-29.html",
+    "sections": [
+      {
+        "icon": "🧠",
+        "title": "NII Releases LLM-jp-4.2 8B, an Open Reasoning Model That Ranks First in Japanese Among Models Under 10 Billion Parameters, Using Post-Training Alone",
+        "tag": "AI & Tech",
+        "source": "NII LLMC release and technical blog (Dec 25, 2026); XenoSpectrum benchmark review (Dec 27, 2026); GIGAZINE · AI & Tech · Dec 25, 2026",
+        "body": "The 国立情報学研究所 (Kokuritsu Jōhōgaku Kenkyūsho, National Institute of Informatics, NII) released llm-jp-4.2-8b-thinking on December 25 through its Research and Development Center for Large Language Models (LLMC). The model has about 8.6 billion parameters, writes out its reasoning before it answers, and ships as an オープンウェイト (ōpun ueito, open-weight) model under Apache 2.0 with FP8 and GGUF versions, so companies can run it on their own hardware for free. On LLMC's evaluation it scored 67.1 out of 100 averaged over knowledge, reasoning, coding, instruction following and agent tasks, up from 55.5 for September's LLM-jp-4.1 8B. That puts it level with Alibaba's Qwen3.5-9B at 67.0 and just behind IBM's granite-4.2-8b at 68.4. On the Japanese aggregate it ranked first of eight models under 10 billion parameters at 68.5, and LLMC says it also beats the previous-generation 33B model, which has about four times as many parameters.\n\nNone of the gain came from new 事前学習 (jizen gakushū, pretraining). LLMC kept the 4.1 base model and rebuilt the stages after it. Supervised fine-tuning data roughly tripled to about 35 billion tokens, and the team added reinforcement learning with separate specialist models for maths, competitive programming and bug fixing. It then folded those specialists into one model through parameter merging and multi-teacher on-policy 蒸留 (jōryū, distillation). The model now keeps its reasoning across a tool-use session instead of discarding it at each step, and its agent score rose from 14.6 to 34.5. On SWE-bench Verified it went from 1.8 to 38.7, ahead of Qwen3.5-9B at 28.7. The weak spots are clear in LLMC's own tables: reasoning, at 71.6, trails both rivals even on Japanese-only problems, coding trails granite, the default context window is 65,536 tokens against 262,144 for Qwen, and no scores have been published for the quantized versions.\n\nJapanese institutions that want a model they can host themselves now have a domestic option that matches the leading Chinese and US small models overall and beats them on Japanese 指示追従 (shiji tsuijū, instruction following), where it scored 85.4 on M-IFEval JA against 68.6 for Qwen. Industry reaction to earlier LLM-jp releases pointed to on-premise use in finance, healthcare and government, where data cannot leave the building, and KDDI's ELYZA built commercial reasoning models on the LLM-jp-4 base within days of its release. The method also changes the budget arithmetic. A 12-point gain from post-training alone shows that Japan's public labs can close much of the gap to foreign models without another pre-training run, which is where most GPU spending goes. That matters for Noetra, which shares the roughly ¥2 trillion FY2027 AI and chip allocation with Rapidus (Issue #205). NII has promised 32B-A3B and 33B versions of 4.2 but has not given a date.",
+        "takeaway": "LLM-jp-4.2 8B gives Japanese institutions a free, self-hostable model that matches Qwen3.5-9B overall and leads it in Japanese, which strengthens the case for on-premise deployments in regulated sectors. It got there through post-training alone, so Japan's public model programs can improve faster per yen than their pre-training budgets imply. Reasoning and context-length gaps still leave the hardest tasks to frontier APIs.",
+        "vocab": [
+          {
+            "ja": "オープンウェイト",
+            "py": "ōpun ueito",
+            "en": "Open-weight (model)",
+            "example": "LLM-jp-4.2 8B is an オープンウェイト model under Apache 2.0."
+          },
+          {
+            "ja": "事前学習",
+            "py": "jizen gakushū",
+            "en": "Pretraining",
+            "example": "LLMC did not redo 事前学習 for the 4.2 release."
+          },
+          {
+            "ja": "蒸留",
+            "py": "jōryū",
+            "en": "Distillation (model)",
+            "example": "Specialist models were merged through multi-teacher 蒸留."
+          },
+          {
+            "ja": "指示追従",
+            "py": "shiji tsuijū",
+            "en": "Instruction following",
+            "example": "The model scored 85.4 on Japanese 指示追従 tests."
+          }
+        ]
+      },
+      {
+        "icon": "🔌",
+        "title": "Restar Agrees to Buy 51% of Toshiba Device, Toshiba's Domestic Chip Sales Company, Turning It Into a Joint Venture From June 2027",
+        "tag": "Semiconductors",
+        "source": "Restar and Toshiba Electronic Devices & Storage disclosures (Dec 25, 2026); EE Times Japan (Dec 28, 2026); Dempa Shimbun (Dec 28, 2026) · Semiconductors · Dec 25, 2026",
+        "body": "レスター (Resutā, Restar, TSE: 3156), a 半導体商社 (handōtai shōsha, chip distributor), signed agreements on December 25 to buy 51% of Toshiba Device from 東芝デバイス＆ストレージ (Tōshiba Debaisu ando Sutorēji, Toshiba Electronic Devices & Storage, Toshiba D&S), which keeps the other 49%. Toshiba Device, founded in 1961, is Toshiba D&S's domestic sales company for semiconductors and electronic components. It had 170 employees at the end of March and earned ¥583 million of operating profit on ¥36.45 billion of revenue in the year to March 2026, a margin of about 1.6%. The 株式譲渡 (kabushiki jōto, share transfer) is set for June 1, 2027, subject to 競争法 (kyōsōhō, competition law) approvals in each jurisdiction. The price was not disclosed beyond being less than 15% of Restar's net assets, and Toshiba Device will become a consolidated 特定子会社 (tokutei kogaisha, specified subsidiary) of Restar.\n\nToshiba D&S makes power MOSFETs, photocouplers, analog ICs and microcontrollers for car, factory and consumer customers. Restar will sell those parts alongside the image sensors, FPGAs, CPUs and memory it already carries, so it can quote for a whole board instead of single components, and it will use its channels for small and mid-sized customers to win more design-ins for Toshiba parts. Both companies say customer and market feedback will flow back to Toshiba's engineers to shape product roadmaps, and Restar's sales systems will replace some of Toshiba Device's own. Some customer and supplier contracts may change as a result, and the companies will notify those parties individually.\n\nToshiba is handing off low-margin sales work so that more of its money and people go into designing and making chips. A 1.6% operating margin on ¥36 billion of revenue adds little to group profit, and the 49% stake keeps Toshiba close to its customers and their order data. The deal follows Toshiba's sale of most of its Kioxia stake, now below 10% (Issue #211), and arrives while its planned power-chip integration with Rohm and Mitsubishi Electric remains stalled over equity ratios and leadership. For Restar, the joint venture adds about ¥36 billion of revenue in automotive and industrial power parts, a category that grows with EVs, factory automation and power supplies for AI data centers. If the Rohm and Mitsubishi Electric talks revive, Restar would already control the domestic sales channel for Toshiba's share of the combined business.",
+        "takeaway": "The deal is small for Toshiba's earnings, but it confirms the direction: Toshiba is shedding sales overhead and Kioxia shares to fund chip development and production. Restar gains about ¥36 billion of revenue in automotive and industrial power parts from June 2027 at a thin margin it will need to lift through cross-selling. Competition-law approvals and any restart of Toshiba's power-chip merger talks are the next checkpoints.",
+        "vocab": [
+          {
+            "ja": "半導体商社",
+            "py": "handōtai shōsha",
+            "en": "Semiconductor distributor",
+            "example": "Restar is a 半導体商社 that also sells image sensors and FPGAs."
+          },
+          {
+            "ja": "株式譲渡",
+            "py": "kabushiki jōto",
+            "en": "Share transfer",
+            "example": "The 株式譲渡 to Restar is set for June 1, 2027."
+          },
+          {
+            "ja": "特定子会社",
+            "py": "tokutei kogaisha",
+            "en": "Specified subsidiary (disclosure term)",
+            "example": "Toshiba Device will become a 特定子会社 of Restar."
+          },
+          {
+            "ja": "競争法",
+            "py": "kyōsōhō",
+            "en": "Competition law",
+            "example": "Closing depends on 競争法 approvals in each jurisdiction."
+          }
+        ]
+      },
+      {
+        "icon": "💴",
+        "title": "The BOJ's Summary of Opinions Makes the Weak Yen the Main Case for Hiking Again, as November Factory Output Rises Just 0.2% Against a 1.2% Forecast",
+        "tag": "Macro",
+        "source": "Bank of Japan Summary of Opinions (Dec 28, 2026); METI industrial production and commercial dynamics (Dec 28, 2026); Reuters; investingLive; Investing.com · Macro & Finance · Dec 28, 2026",
+        "body": "The 日本銀行 (Nippon Ginkō, Bank of Japan) published the Summary of Opinions from its December 17-18 meeting, where the board raised the policy rate to 1.5% in a 7-2 vote, at 8:50 on December 28. The weak yen carried most of the argument for the hike. One member said currency moves had become among the most important factors for domestic prices and that, because 為替転嫁 (kawase tenka, exchange-rate pass-through) to prices had grown, holding off carried considerable risk. Another member pointed to rising US and European interest rates. The summary sets no timetable and does not call for back-to-back hikes, and one view said each decision should be made meeting by meeting without preset timing or pace. Two comments favored holding in December: one wanted firmer evidence on wages and consumer spending, and the other cited falling share prices and the risk that US AI investment stalls. Another view said the bank should respond nimbly, including with a 利下げ (risage, rate cut), if the economy loses momentum.\n\nActivity data released at the same time showed why some members want to wait. Industrial production rose 0.2% in November against a 1.2% median forecast, after a 1.4% fall in October; it was up 4.8% from a year earlier, and chip-making machinery was among the gainers. A month earlier, manufacturers in METI's 製造工業生産予測調査 (seizō kōgyō seisan yosoku chōsa, production forecast survey) had planned a 3.9% rise for November. They now plan 2.4% for December and 13.6% for January, and METI kept its view that output fluctuates indecisively. Retail sales in the 商業動態統計 (shōgyō dōtai tōkei, commercial dynamics survey) rose 2.2% from a year earlier, down from a revised 3.7% in October and below forecasts. Government representatives at the meeting asked the BOJ to explain its intentions carefully, and the Cabinet Office pointed to smaller companies and households with mortgages.\n\nThe summary ties the next hike to the yen. With the dollar near ¥162, each further slide raises import prices and strengthens the members who want to move, while a firmer yen would let the board wait for spring wage results. The factory data weakens the case for January. Manufacturers missed their own November plan by 3.7 points, and METI publishes a bias-corrected version of the survey because it tends to run high, so the 13.6% January figure overstates what will arrive. Retail sales are slowing, and the food consumption tax cut to 1% from April 2027 (Issue #200) will pull measured inflation down next year. The board meets on January 21-22 with a new outlook report, the December minutes follow on January 27, and Tokyo trading closes for the year on December 30.",
+        "takeaway": "The BOJ still leans toward hiking, and the yen will set the date. Output and retail data give the board no reason to hurry, so a January move needs the yen to keep weakening. Short-dated JGBs and USD/JPY above ¥162 are where January odds will show first; a steadier yen into the spring wage round points to March or April instead.",
+        "vocab": [
+          {
+            "ja": "為替転嫁",
+            "py": "kawase tenka",
+            "en": "Exchange-rate pass-through",
+            "example": "Members said 為替転嫁 to prices has grown stronger."
+          },
+          {
+            "ja": "利下げ",
+            "py": "risage",
+            "en": "Rate cut",
+            "example": "One view kept a 利下げ open if momentum is lost."
+          },
+          {
+            "ja": "製造工業生産予測調査",
+            "py": "seizō kōgyō seisan yosoku chōsa",
+            "en": "METI production forecast survey",
+            "example": "The 製造工業生産予測調査 shows a 13.6% planned rise for January."
+          },
+          {
+            "ja": "商業動態統計",
+            "py": "shōgyō dōtai tōkei",
+            "en": "Commercial dynamics survey (retail sales)",
+            "example": "The 商業動態統計 showed retail sales up 2.2% in November."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "issue": 212,
     "date": "2026-12-28",
     "title": "Takaichi Fast-Tracks Penalties for AI Providers That Fail to Report Incidents, Tokyo Electron Signs With KEK to Study a Free-Electron Laser, and the FY2027 Bond Plan Leans on Households and Bills",
