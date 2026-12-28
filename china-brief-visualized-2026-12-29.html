@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #224 · December 29, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .grid-4 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .grid-4, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #224 · December 29, 2026</div>
+    <div class="masthead-sub">China's Draft AI Law Gets Its First Reading · Trump Lets the Chip Export Law Through, Beijing Holds Its Probe Verdicts · Finance Law Nears a Vote, PBOC Gets a Systemic-Risk Mandate</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · AI GOVERNANCE</div>
+      <div class="card-num">81<span class="card-num-unit">articles</span></div>
+      <div class="card-label">China's draft AI Law, six chapters, first reading at the NPC Standing Committee on Dec 28</div>
+      <div class="card-delta delta-amber">"Critical AI" not yet defined</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · EXPORT CONTROLS</div>
+      <div class="card-num">331-0<span class="card-num-unit">House vote</span></div>
+      <div class="card-label">S.6088 becomes law unsigned in early January; Commerce gets 150 days for countrywide chip-tool controls</div>
+      <div class="card-delta delta-red">SK hynix −3.74% Monday</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE &amp; MACRO · LEGISLATION</div>
+      <div class="card-num">3<span class="card-num-unit">bills</span></div>
+      <div class="card-label">Finance Law and Banking Supervision Law at third reading; PBOC Law amendment adds a macroprudential objective</div>
+      <div class="card-delta delta-green">Possible votes Dec 31</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 01 · AI &amp; TECH · AI GOVERNANCE</div>
+    <div class="story-headline">China's Draft AI Law Reaches the Legislature With 81 Articles, Tiered Oversight and Special Rules for "Critical AI", but the Text Is Not Yet Public</div>
+    <div class="story-insight">
+      <p>The State Council's draft AI Law (人工智能法) had its first reading (初次审议) on Dec 28. Xinhua's summary lists a national AI coordination mechanism (人工智能协调机制), lifecycle safety controls, tiered and categorised (分级分类) oversight, and special rules for critical AI (关键人工智能).</p>
+      <br>
+      <p>The summaries leave out the definition of critical AI, the lead agency, open-source treatment and penalties. The law would sit above CAC rules issued since 2023 on generative AI, labelling and, last week, training data, and leaves room for sector rules.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> The tiered design means compliance cost turns on where the critical-AI line is drawn; frontier labs and large platforms would bear most of it, and the comment draft will show the thresholds.</div>
+    <div class="chart-box">
+      <div class="chart-title">What the 81 Articles Cover, and Where the Bill Sits in China's AI Rulebook</div>
+      <svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">DRAFT AI LAW: 6 CHAPTERS, 81 ARTICLES (XINHUA SUMMARY)</text>
+<rect x="30" y="38" width="146" height="70" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="42" y="58" font-size="10" font-weight="700" fill="#5a6a8a">GENERAL</text><text x="42" y="76" font-size="10.5" fill="#1a1a2e">Coordination</text><text x="42" y="92" font-size="10.5" fill="#1a1a2e">mechanism</text>
+<rect x="184" y="38" width="146" height="70" rx="4" fill="#dcfce7" stroke="#166534"/><text x="196" y="58" font-size="10" font-weight="700" fill="#166534">DEVELOPMENT</text><text x="196" y="76" font-size="10.5" fill="#1a1a2e">R&amp;D, adoption,</text><text x="196" y="92" font-size="10.5" fill="#1a1a2e">ecosystem</text>
+<rect x="338" y="38" width="146" height="70" rx="4" fill="#fee2e2" stroke="#c0392b"/><text x="350" y="58" font-size="10" font-weight="700" fill="#c0392b">GOVERNANCE</text><text x="350" y="76" font-size="10.5" fill="#1a1a2e">Tiers, ethics,</text><text x="350" y="92" font-size="10.5" fill="#1a1a2e">"critical AI"</text>
+<rect x="492" y="38" width="146" height="70" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="504" y="58" font-size="10" font-weight="700" fill="#5a6a8a">INTERNATIONAL</text><text x="504" y="76" font-size="10.5" fill="#1a1a2e">Global rule</text><text x="504" y="92" font-size="10.5" fill="#1a1a2e">system</text>
+<rect x="646" y="38" width="146" height="70" rx="4" fill="#fef3e2" stroke="#b45309"/><text x="658" y="58" font-size="10" font-weight="700" fill="#b45309">LIABILITY</text><text x="658" y="76" font-size="10.5" fill="#1a1a2e">Safety duties,</text><text x="658" y="92" font-size="10.5" fill="#1a1a2e">harm to AI security</text>
+<text x="30" y="128" font-size="10" fill="#9a8a7a">Sixth chapter not described in summaries (likely supplementary provisions)</text>
+<text x="30" y="162" font-size="11" font-weight="700" fill="#5a6a8a">CHINA'S AI RULEBOOK, 2023-2026</text>
+<line x1="60" y1="210" x2="790" y2="210" stroke="#1a1a2e" stroke-width="1.5"/>
+<circle cx="80" cy="210" r="7" fill="#9a8a7a"/><text x="80" y="190" font-size="10.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Aug 2023</text><text x="80" y="234" font-size="10" fill="#3a4a6a" text-anchor="middle">CAC generative</text><text x="80" y="248" font-size="10" fill="#3a4a6a" text-anchor="middle">AI measures</text>
+<circle cx="300" cy="210" r="7" fill="#9a8a7a"/><text x="300" y="190" font-size="10.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Sep 2025</text><text x="300" y="234" font-size="10" fill="#3a4a6a" text-anchor="middle">AI content</text><text x="300" y="248" font-size="10" fill="#3a4a6a" text-anchor="middle">labelling rules</text>
+<circle cx="520" cy="210" r="7" fill="#b45309"/><text x="520" y="190" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">Dec 2026</text><text x="520" y="234" font-size="10" fill="#3a4a6a" text-anchor="middle">Training-data</text><text x="520" y="248" font-size="10" fill="#3a4a6a" text-anchor="middle">rules fast-tracked</text>
+<circle cx="740" cy="210" r="9" fill="#c0392b"/><text x="740" y="190" font-size="10.5" font-weight="700" fill="#c0392b" text-anchor="middle">Dec 28, 2026</text><text x="740" y="234" font-size="10" fill="#3a4a6a" text-anchor="middle">Draft AI Law,</text><text x="740" y="248" font-size="10" fill="#3a4a6a" text-anchor="middle">first reading</text>
+<text x="30" y="284" font-size="11" font-weight="700" fill="#5a6a8a">PATH TO PASSAGE</text>
+<rect x="30" y="296" width="150" height="26" rx="3" fill="#c0392b"/><text x="105" y="313" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">1st reading ✓</text>
+<rect x="190" y="296" width="150" height="26" rx="3" fill="none" stroke="#b45309" stroke-dasharray="4 3"/><text x="265" y="313" font-size="10.5" fill="#b45309" text-anchor="middle">Public comment</text>
+<rect x="350" y="296" width="150" height="26" rx="3" fill="none" stroke="#9a8a7a" stroke-dasharray="4 3"/><text x="425" y="313" font-size="10.5" fill="#5a6a8a" text-anchor="middle">2nd reading</text>
+<rect x="510" y="296" width="150" height="26" rx="3" fill="none" stroke="#9a8a7a" stroke-dasharray="4 3"/><text x="585" y="313" font-size="10.5" fill="#5a6a8a" text-anchor="middle">3rd reading</text>
+<rect x="670" y="296" width="120" height="26" rx="3" fill="none" stroke="#9a8a7a" stroke-dasharray="4 3"/><text x="730" y="313" font-size="10.5" fill="#5a6a8a" text-anchor="middle">Vote</text>
+<text x="30" y="348" font-size="10" fill="#9a8a7a">Source: Xinhua, CCTV via Sina Finance, The Paper (Dec 28, 2026); CAC. Usual NPC procedure shown; no timetable announced. No RMB figures in this story.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · STATUTORY BASE</div>
+        <div class="annotation-card-zh">人工智能法<span class="annotation-card-en">réngōng zhìnéng fǎ · AI Law</span></div>
+        <div class="annotation-card-body">Puts CAC-era rules under a national statute.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · THRESHOLDS</div>
+        <div class="annotation-card-zh">关键人工智能<span class="annotation-card-en">guānjiàn réngōng zhìnéng · critical AI</span></div>
+        <div class="annotation-card-body">Definition in the comment draft.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · COMPLIANCE</div>
+        <div class="annotation-card-zh">分级分类<span class="annotation-card-en">fēnjí fēnlèi · tiered and categorised</span></div>
+        <div class="annotation-card-body">Heaviest duties likely fall on frontier labs.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 02 · AI &amp; TECH · EXPORT CONTROLS</div>
+    <div class="story-headline">Trump Lets the Chip Export Law Through Unsigned and Calls a China Farm Deal "Dead", While Beijing Holds the Verdicts of Two Chip Probes</div>
+    <div class="story-insight">
+      <p>Trump said on Dec 27 he would neither sign nor veto S.6088, reversing his Dec 24 pledge to sign. The law denies licences for top data-centre chips to China, sends other licences to Congress 15 days ahead, and gives Commerce 150 days for countrywide chip-tool export controls (出口管制).</p>
+      <br>
+      <p>Mao Ning (毛宁) promised countermeasures (反制措施) without naming one. MOFCOM finished two chip probes by Dec 27 and has not published findings. The truce (休战), extended to July 10, 2027, rules out an outright rare earth ban without breaking the deal.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Beijing's likely response is narrow, such as anti-dumping duties on US analog chips or indium phosphide limits, because a rare earth ban would end the truce; Texas Instruments, Analog Devices and optical suppliers are most exposed.</div>
+    <div class="chart-box">
+      <div class="chart-title">Monday's Market Reaction and the Calendar Ahead</div>
+      <svg viewBox="0 0 820 380" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">PRICE MOVES, DEC 28, 2026 (%)</text>
+<line x1="400" y1="38" x2="400" y2="222" stroke="#1a1a2e"/>
+<rect x="250" y="42" width="150" height="18" fill="#c0392b"/><text x="240" y="56" font-size="11" fill="#1a1a2e" text-anchor="end">SK hynix (Seoul)</text><text x="408" y="56" font-size="11" font-weight="700" fill="#c0392b">−3.74</text>
+<rect x="291" y="64" width="109" height="18" fill="#c0392b"/><text x="281" y="78" font-size="11" fill="#1a1a2e" text-anchor="end">Samsung Elec. (ex-div)</text><text x="408" y="78" font-size="11" font-weight="700" fill="#c0392b">−2.72</text>
+<rect x="318" y="86" width="82" height="18" fill="#b45309"/><text x="308" y="100" font-size="11" fill="#1a1a2e" text-anchor="end">KOSPI</text><text x="408" y="100" font-size="11" font-weight="700" fill="#b45309">−2.05</text>
+<rect x="329" y="108" width="71" height="18" fill="#b45309"/><text x="319" y="122" font-size="11" fill="#1a1a2e" text-anchor="end">AMD (intraday)</text><text x="408" y="122" font-size="11" font-weight="700" fill="#b45309">−1.77</text>
+<rect x="333" y="130" width="67" height="18" fill="#b45309"/><text x="323" y="144" font-size="11" fill="#1a1a2e" text-anchor="end">Nvidia (intraday)</text><text x="408" y="144" font-size="11" font-weight="700" fill="#b45309">−1.67</text>
+<rect x="336" y="152" width="64" height="18" fill="#9a8a7a"/><text x="326" y="166" font-size="11" fill="#1a1a2e" text-anchor="end">Soybeans, Jan (CBOT)</text><text x="408" y="166" font-size="11" font-weight="700" fill="#5a6a8a">−1.6</text>
+<rect x="382" y="174" width="18" height="18" fill="#9a8a7a"/><text x="372" y="188" font-size="11" fill="#1a1a2e" text-anchor="end">Tokyo Electron</text><text x="408" y="188" font-size="11" font-weight="700" fill="#5a6a8a">−0.44</text>
+<rect x="400" y="196" width="94" height="18" fill="#166534"/><text x="390" y="210" font-size="11" fill="#1a1a2e" text-anchor="end">ASML (Nasdaq, intraday)</text><text x="502" y="210" font-size="11" font-weight="700" fill="#166534">+2.35</text>
+<rect x="560" y="42" width="230" height="58" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="574" y="66" font-size="16" font-weight="700" fill="#1a1a2e">6.7017</text><text x="574" y="86" font-size="10" fill="#5a6a8a">Yuan fixing per $, 176 pips weaker</text>
+<rect x="560" y="110" width="230" height="58" rx="4" fill="#fff" stroke="#b45309"/><text x="574" y="134" font-size="16" font-weight="700" fill="#b45309">~70%</text><text x="574" y="154" font-size="10" fill="#5a6a8a">China's share of refined indium</text>
+<rect x="560" y="178" width="230" height="44" rx="4" fill="#fff" stroke="#c0392b"/><text x="574" y="198" font-size="13" font-weight="700" fill="#c0392b">+250% to ~$5,000</text><text x="574" y="214" font-size="10" fill="#5a6a8a">6-inch InP wafer since Feb 2025</text>
+<text x="30" y="254" font-size="11" font-weight="700" fill="#5a6a8a">TIMELINE</text>
+<line x1="50" y1="300" x2="790" y2="300" stroke="#1a1a2e" stroke-width="1.5"/>
+<circle cx="70" cy="300" r="6" fill="#9a8a7a"/><text x="70" y="282" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">Dec 20-21</text><text x="70" y="320" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Senate UC,</text><text x="70" y="333" font-size="9.5" fill="#3a4a6a" text-anchor="middle">House 331-0</text>
+<circle cx="190" cy="300" r="6" fill="#9a8a7a"/><text x="190" y="282" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">Dec 24</text><text x="190" y="320" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Trump says</text><text x="190" y="333" font-size="9.5" fill="#3a4a6a" text-anchor="middle">he will sign</text>
+<circle cx="310" cy="300" r="7" fill="#c0392b"/><text x="310" y="282" font-size="10" font-weight="700" fill="#c0392b" text-anchor="middle">Dec 27</text><text x="310" y="320" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Won't sign;</text><text x="310" y="333" font-size="9.5" fill="#3a4a6a" text-anchor="middle">probes complete</text>
+<circle cx="430" cy="300" r="7" fill="#b45309"/><text x="430" y="282" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Jan 1-2</text><text x="430" y="320" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Becomes law</text><text x="430" y="333" font-size="9.5" fill="#3a4a6a" text-anchor="middle">unsigned</text>
+<circle cx="600" cy="300" r="6" fill="#9a8a7a"/><text x="600" y="282" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">~Late May-Jun</text><text x="600" y="320" font-size="9.5" fill="#3a4a6a" text-anchor="middle">150-day tool controls,</text><text x="600" y="333" font-size="9.5" fill="#3a4a6a" text-anchor="middle">NL/Japan alignment</text>
+<circle cx="760" cy="300" r="6" fill="#1a1a2e"/><text x="760" y="282" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">Jul 10, 2027</text><text x="760" y="320" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Extended truce</text><text x="760" y="333" font-size="9.5" fill="#3a4a6a" text-anchor="middle">expires</text>
+<text x="30" y="368" font-size="10" fill="#9a8a7a">Source: Reuters, AP, Fortune, Asia Times, Mugglehead, FinancialMarkets.com (Dec 28, 2026). USD at ¥6.70/$ (PBOC fixing, Dec 28, 2026). No RMB figures in this story.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · TRUCE HOLDS</div>
+        <div class="annotation-card-zh">休战<span class="annotation-card-en">xiūzhàn · truce</span></div>
+        <div class="annotation-card-body">Extended to July 10, 2027, limiting retaliation options.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · MOFCOM</div>
+        <div class="annotation-card-zh">反倾销<span class="annotation-card-en">fǎn qīngxiāo · anti-dumping</span></div>
+        <div class="annotation-card-body">Withheld analog-chip verdicts.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · SUPPLY</div>
+        <div class="annotation-card-zh">磷化铟<span class="annotation-card-en">lín huà yīn · indium phosphide</span></div>
+        <div class="annotation-card-body">Curbs would hit AI optical modules.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 03 · FINANCE &amp; MACRO · LEGISLATION</div>
+    <div class="story-headline">The Finance Law Gets Its Third Reading and Nears a Vote, and a PBOC Law Amendment Writes Systemic-Risk Control Into the Central Bank's Mandate</div>
+    <div class="story-insight">
+      <p>The Finance Law (金融法) third-reading draft (三审稿) adds tiered investor protection, suitability rules and a ban on foreign firms offering financial products in China without approval. The Banking Supervision Law (银行业监督管理法) revision adds digital supervision and stronger early correction.</p>
+      <br>
+      <p>The PBOC Law revision became a narrower amendment decision. It adds a macroprudential management (宏观审慎管理) objective to prevent and resolve systemic financial risk (系统性金融风险), with powers over illegal financial activity (非法金融活动) in ratings and the interbank bond market.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> A statutory stability mandate backs last week's PBOC warning on irrational bond trading, so sharp bond rallies face firmer official resistance; the foreign-product clause matters for offshore wealth sales to mainland clients.</div>
+    <div class="chart-box">
+      <div class="chart-title">Three Financial Bills at the December 28-31 Session</div>
+      <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">READINGS COMPLETED (OF A USUAL THREE)</text>
+<text x="230" y="50" font-size="10" fill="#5a6a8a" text-anchor="middle">1st</text><text x="390" y="50" font-size="10" fill="#5a6a8a" text-anchor="middle">2nd</text><text x="550" y="50" font-size="10" fill="#5a6a8a" text-anchor="middle">3rd</text><text x="700" y="50" font-size="10" fill="#5a6a8a" text-anchor="middle">Vote</text>
+<text x="30" y="80" font-size="11.5" font-weight="700" fill="#1a1a2e">Finance Law</text>
+<rect x="160" y="64" width="150" height="24" fill="#9a8a7a"/><rect x="320" y="64" width="150" height="24" fill="#9a8a7a"/><text x="395" y="81" font-size="10" fill="#fff" text-anchor="middle">Nov 2026</text><rect x="480" y="64" width="150" height="24" fill="#c0392b"/><text x="555" y="81" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Dec 28</text><rect x="640" y="64" width="120" height="24" fill="none" stroke="#166534" stroke-dasharray="4 3"/><text x="700" y="81" font-size="10" fill="#166534" text-anchor="middle">Dec 31?</text>
+<text x="30" y="122" font-size="11.5" font-weight="700" fill="#1a1a2e">Banking Supervision</text>
+<rect x="160" y="106" width="150" height="24" fill="#9a8a7a"/><rect x="320" y="106" width="150" height="24" fill="#9a8a7a"/><rect x="480" y="106" width="150" height="24" fill="#c0392b"/><text x="555" y="123" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Dec 28</text><rect x="640" y="106" width="120" height="24" fill="none" stroke="#166534" stroke-dasharray="4 3"/><text x="700" y="123" font-size="10" fill="#166534" text-anchor="middle">Dec 31?</text>
+<text x="30" y="164" font-size="11.5" font-weight="700" fill="#1a1a2e">PBOC Law</text>
+<rect x="160" y="148" width="150" height="24" fill="#9a8a7a"/><text x="235" y="165" font-size="10" fill="#fff" text-anchor="middle">Jun 23 · 54 arts</text><rect x="320" y="148" width="150" height="24" fill="#b45309"/><text x="395" y="165" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Dec 28 · amendment</text>
+<text x="30" y="214" font-size="11" font-weight="700" fill="#5a6a8a">WHAT CHANGED IN THE DECEMBER DRAFTS</text>
+<rect x="30" y="226" width="246" height="76" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="42" y="246" font-size="10" font-weight="700" fill="#c0392b">FINANCE LAW</text><text x="42" y="264" font-size="10" fill="#1a1a2e">Tiered investor protection</text><text x="42" y="279" font-size="10" fill="#1a1a2e">Suitability; no misleading sales</text><text x="42" y="294" font-size="10" fill="#1a1a2e">Foreign products need approval</text>
+<rect x="288" y="226" width="246" height="76" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="300" y="246" font-size="10" font-weight="700" fill="#b45309">BANKING SUPERVISION</text><text x="300" y="264" font-size="10" fill="#1a1a2e">Digital and AI supervision rules</text><text x="300" y="279" font-size="10" fill="#1a1a2e">Ban on forged licences</text><text x="300" y="294" font-size="10" fill="#1a1a2e">Mandatory early correction</text>
+<rect x="546" y="226" width="244" height="76" rx="4" fill="#fff" stroke="#166534"/><text x="558" y="246" font-size="10" font-weight="700" fill="#166534">PBOC LAW</text><text x="558" y="264" font-size="10" fill="#1a1a2e">Macroprudential objective</text><text x="558" y="279" font-size="10" fill="#1a1a2e">Systemic-risk prevention</text><text x="558" y="294" font-size="10" fill="#1a1a2e">Bond-market enforcement</text>
+<text x="30" y="328" font-size="10" fill="#9a8a7a">Source: NPC Standing Committee readout via Xinhua, 81.cn (Dec 28, 2026); Securities Times; 21st Century Business Herald. 151 members attended. No RMB figures in this story.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · MANDATE</div>
+        <div class="annotation-card-zh">宏观审慎管理<span class="annotation-card-en">hóngguān shěnshèn guǎnlǐ · macroprudential management</span></div>
+        <div class="annotation-card-body">Stability goal written into PBOC law.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · VOTES</div>
+        <div class="annotation-card-zh">三审稿<span class="annotation-card-en">sān shěn gǎo · third-reading draft</span></div>
+        <div class="annotation-card-body">Finance and banking laws may pass Dec 31.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · CROSS-BORDER</div>
+        <div class="annotation-card-zh">金融法<span class="annotation-card-en">jīnróng fǎ · Finance Law</span></div>
+        <div class="annotation-card-body">Approval rule for foreign products sold in China.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #224 · DECEMBER 29, 2026 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.70/$ (PBOC FIXING, DEC 28, 2026)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
