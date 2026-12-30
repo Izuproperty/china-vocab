@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #215 · Thursday, December 31, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #215 · December 31, 2026</div>
+    <div class="masthead-sub">Fujitsu's ¥300bn Quantum Budget · Osaka Organic's Kilo Lab · Tokyo's 2026 Scorecard</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · FUJITSU</div>
+      <div class="card-num">300<span class="card-num-unit">¥bn</span></div>
+      <div class="card-label">Quantum investment over five years from FY2027</div>
+      <div class="card-delta delta-green">Target: 250 logical qubits by 2030</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMICONDUCTORS · OSAKA ORGANIC</div>
+      <div class="card-num">4<span class="card-num-unit">¥bn</span></div>
+      <div class="card-label">Kilo lab and R&amp;D building at Kanazawa</div>
+      <div class="card-delta delta-green">Construction Jul 2027 to Aug 2028</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · 2-YEAR JGB</div>
+      <div class="card-num">+74<span class="card-num-unit">bp</span></div>
+      <div class="card-label">2026 rise in the two-year yield, to ~1.91%</div>
+      <div class="card-delta delta-red">Biggest annual rise on record</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Fujitsu Will Spend ¥300 Billion on Quantum Computing Over Five Years From FY2027, Targeting 250 Logical Qubits by 2030 and a Domestic Supply Chain</div>
+    <div class="story-insight"><p>富士通 (Fujitsu, TSE: 6702) will invest ¥300 billion ($1.85 billion) in 量子コンピューター (ryōshi konpyūtā, quantum computers) over the five years starting in fiscal 2027, President 時田隆仁 (Tokita Takahito) told Nikkei in an interview published December 31. Tokita said Japan needs collective strength, including supply chains, to compete. He first put the ¥300 billion figure to Prime Minister Takaichi at a December 4 meeting. The interview fixes the start date: the spending begins in April 2027 and averages about ¥60 billion a year.</p>
+        <br>
+<p>The money funds a hardware roadmap Fujitsu has already published. It delivered a commercial 超電導 (chōdendō, superconducting) machine to the G-QuAT center at AIST in 2025, built a 256-qubit machine with RIKEN, and is now installing a 1,024-physical-qubit system at its own headquarters site. The 2030 target is more than 10,000 physical qubits and 250 論理量子ビット (ronri ryōshi bitto, logical qubits), the error-corrected units that run useful programs. Government support to date, led by NEDO, exceeds ¥10 billion, so the company's own budget is now many times what the state has put in. Fujitsu's stated quantum revenue goals are ¥50 billion in fiscal 2030 and ¥300 billion in fiscal 2035, and in October it signed a three-year deal to open a research center in New Mexico (Issue #135).</p>
+        <br>
+<p>For shareholders the spend is affordable but far from earnings. ¥60 billion a year equals roughly 14% of the ¥425 billion adjusted operating profit Fujitsu guides for this year (Issue #154), and the shares were about 5% below their end-2025 level in late December. Fujitsu is betting that a Japanese machine built from Japanese parts will win government and research orders that a foreign cloud service cannot. That bet depends on two things: error correction working at the 250-logical-qubit scale on schedule, and Japanese suppliers of cryogenic and control hardware scaling with it. Hitachi's silicon-qubit project with Intel and AIST (Issue #54) gives Tokyo a second domestic approach, so state money may not flow to Fujitsu alone.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Treat the ¥300 billion as a five-year R&D line of about ¥60 billion a year that will weigh on margins before it adds revenue. The test arrives in fiscal 2030, when the 250-logical-qubit target and the ¥50 billion revenue goal fall due together; until then, watch whether METI and NEDO procurement favours Fujitsu's superconducting design over Hitachi's silicon route.</div>
+    <div class="chart-box">
+      <div class="chart-title">Fujitsu superconducting quantum roadmap (physical qubits, log scale)</div>
+<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">PHYSICAL QUBITS PER MACHINE</text>
+<line x1="90" y1="200" x2="560" y2="200" stroke="#e8eaf2"/><text x="82" y="204" font-size="10" fill="#5a6a8a" text-anchor="end">100</text>
+<line x1="90" y1="147" x2="560" y2="147" stroke="#e8eaf2"/><text x="82" y="151" font-size="10" fill="#5a6a8a" text-anchor="end">1,000</text>
+<line x1="90" y1="93" x2="560" y2="93" stroke="#e8eaf2"/><text x="82" y="97" font-size="10" fill="#5a6a8a" text-anchor="end">10,000</text>
+<line x1="90" y1="40" x2="560" y2="40" stroke="#e8eaf2"/><text x="82" y="44" font-size="10" fill="#5a6a8a" text-anchor="end">100,000</text>
+<rect x="140" y="178" width="70" height="22" fill="#94a3b8" rx="3"/><text x="175" y="170" font-size="12" font-weight="700" fill="#1a1a2e" text-anchor="middle">256</text><text x="175" y="218" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">2025</text><text x="175" y="232" font-size="10" fill="#5a6a8a" text-anchor="middle">RIKEN machine</text>
+<rect x="290" y="146" width="70" height="54" fill="#818cf8" rx="3"/><text x="325" y="138" font-size="12" font-weight="700" fill="#1a1a2e" text-anchor="middle">1,024</text><text x="325" y="218" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">2026</text><text x="325" y="232" font-size="10" fill="#5a6a8a" text-anchor="middle">Installing at HQ</text>
+<rect x="440" y="93" width="70" height="107" fill="#3730a3" rx="3"/><text x="475" y="85" font-size="12" font-weight="700" fill="#1a1a2e" text-anchor="middle">10,000+</text><text x="475" y="218" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">2030 target</text><text x="475" y="232" font-size="10" fill="#5a6a8a" text-anchor="middle">250 logical qubits</text>
+<text x="600" y="60" font-size="10" font-weight="700" fill="#5a6a8a" letter-spacing="1.2">MONEY AND REVENUE GOALS</text><text x="600" y="84" font-size="11.5" fill="#1a1a2e">Govt support to date (NEDO-led): &gt;¥10bn</text><text x="600" y="106" font-size="11.5" fill="#1a1a2e">Fujitsu FY2027-31 budget: ¥300bn</text><text x="600" y="128" font-size="11.5" fill="#1a1a2e">Average per year: ~¥60bn</text><text x="600" y="150" font-size="11.5" fill="#1a1a2e">Quantum revenue goal FY2030: ¥50bn</text><text x="600" y="172" font-size="11.5" fill="#1a1a2e">Quantum revenue goal FY2035: ¥300bn</text>
+</svg>
+      <div class="chart-note">Source: Fujitsu remarks at the Prime Minister's Office (Dec 4, 2026); Nikkei Asia (Dec 31, 2026). 2030 figure is a target. Revenue goals from Fujitsu investor materials.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">設備投資<span class="annotation-card-en">capex</span></div>
+        <div class="annotation-card-body">¥300bn over FY2027-31, about ¥60bn a year.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">論理量子ビット<span class="annotation-card-en">logical qubits</span></div>
+        <div class="annotation-card-body">250 by 2030 is the number that decides the payoff.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">収益化<span class="annotation-card-en">monetization</span></div>
+        <div class="annotation-card-body">Quantum revenue goal is only ¥50bn in FY2030.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">Osaka Organic Chemical, a Supplier of Photoresist Monomers to JSR, Will Spend ¥4 Billion on a Kilo-Scale Lab So Chipmakers Can Test New Materials Faster</div>
+    <div class="story-insight"><p>大阪有機化学工業 (Ōsaka Yūki Kagaku Kōgyō, Osaka Organic Chemical Industry, TSE: 4187) filed on December 28 that it will spend about ¥4 billion on two buildings at its Kanazawa factory in Hakusan, Ishikawa. One is a kilo lab that will make batches of several kilograms to several tens of kilograms. The other is a three-story research building with room for more researchers and analytical equipment. Together they cover 2,322 square meters. Construction runs from July 2027 to August 2028, and the company expects little effect on results this fiscal year.</p>
+        <br>
+<p>The batch size explains the purpose. The company is the leading maker of specialty acrylate esters, and its electronic materials unit sells the 単量体 (tanryōtai, monomers) that resist makers polymerize into フォトレジスト (fotorejisuto, photoresist); JSR is its main customer, and it is developing monomers for next-generation EUV resists. A chipmaker qualifying a new resist needs enough material to run it on production tools, and may ask for a modified version a week later. A kilo lab makes 試作 (shisaku, trial production) lots of that size without tying up a tonnage line. The Kanazawa project follows about ¥10 billion of new equipment at its Sakata plant in Yamagata, announced in December 2025 for completion in 2028, which targets 精製 (seisei, purification) as much as output.</p>
+        <br>
+<p>The resist chain is being reorganized above Osaka Organic. Mitsui Chemicals and the Development Bank of Japan agreed in November to buy JSR for ¥1.84 trillion (Issue #170), and NGK is spending ¥206.5 billion on chip-tool ceramics (Issue #190). Osaka Organic was worth about ¥100 billion by market value in mid-2026 with fiscal 2025 sales of ¥36.3 billion, so ¥4 billion is a real commitment. It spends on the step where suppliers win or lose new EUV materials: how fast they can turn a sample into a lot a fab will accept.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The filing shows a mid-tier resist supplier putting its capital into faster sample turnaround and higher purity. Watch Osaka Organic's electronic materials segment and any EUV monomer wins disclosed with the November-year results in January; the risk is concentration on JSR during an ownership change that will not close until late 2027 at the earliest.</div>
+    <div class="chart-box">
+      <div class="chart-title">Osaka Organic Chemical capital projects vs annual sales (¥ billion)</div>
+<svg viewBox="0 0 860 210" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">OSAKA ORGANIC CHEMICAL (TSE: 4187)</text>
+<line x1="250" y1="30" x2="250" y2="190" stroke="#c7cbe0" stroke-width="1.5"/>
+<text x="20" y="50" font-size="11.5" fill="#1a1a2e">FY2025 sales</text><text x="20" y="63" font-size="9.5" fill="#5a6a8a">year to Nov 2025</text><rect x="250" y="38" width="508" height="24" fill="#94a3b8" rx="3"/><text x="766" y="54" font-size="11.5" font-weight="700" fill="#1a1a2e">¥36.3bn</text>
+<text x="20" y="88" font-size="11.5" fill="#1a1a2e">Sakata production (running)</text><text x="20" y="101" font-size="9.5" fill="#5a6a8a">already operating</text><rect x="250" y="76" width="112" height="24" fill="#818cf8" rx="3"/><text x="370" y="92" font-size="11.5" font-weight="700" fill="#1a1a2e">¥8.0bn</text>
+<text x="20" y="126" font-size="11.5" fill="#1a1a2e">Sakata purification</text><text x="20" y="139" font-size="9.5" fill="#5a6a8a">completion 2028</text><rect x="250" y="114" width="140" height="24" fill="#be185d" rx="3"/><text x="398" y="130" font-size="11.5" font-weight="700" fill="#1a1a2e">¥10.0bn</text>
+<text x="20" y="164" font-size="11.5" fill="#1a1a2e">Kanazawa kilo lab + R&D</text><text x="20" y="177" font-size="9.5" fill="#5a6a8a">Jul 2027 - Aug 2028</text><rect x="250" y="152" width="56" height="24" fill="#3730a3" rx="3"/><text x="314" y="168" font-size="11.5" font-weight="700" fill="#1a1a2e">¥4.0bn</text>
+<text x="20" y="204" font-size="10.5" fill="#5a6a8a">Main customer: JSR, being bought by Mitsui Chemicals and DBJ for ¥1.84tn (closing Oct 2027-Mar 2028).</text></svg>
+      <div class="chart-note">Source: company TDnet filings (Dec 22, 2025; Dec 28, 2026); FY2025 (year to Nov 2025) sales from company history data. Project amounts are approximate.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">試作<span class="annotation-card-en">trial lots</span></div>
+        <div class="annotation-card-body">Kilo lab sized for customer qualification batches.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">EUV<span class="annotation-card-en">EUV resists</span></div>
+        <div class="annotation-card-body">Next-generation EUV monomer wins in segment results.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">顧客集中<span class="annotation-card-en">customer concentration</span></div>
+        <div class="annotation-card-body">JSR is main customer during its sale to Mitsui Chemicals.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Tokyo Closes 2026 With the Nikkei at a Record Year-End 61,060, Up 21.3%, While the Two-Year JGB Yield Posts Its Biggest Annual Rise on Record</div>
+    <div class="story-insight"><p>At the 大納会 (dainōkai, the last trading session of the year) on December 30 the Nikkei 225 rose 0.50% to 61,060.46, its first year-end close above 60,000. The index gained 10,720.98 points in 2026, its largest annual rise in points, or 21.3%, its fourth straight yearly gain. TOPIX rose 0.63% to 3,981.45 for a 16.8% gain. The year's closing high of 72,366.34 on June 25 still stands well above the finish. Kioxia, up more than 150%, was the index's best performer, while in the final week money moved from AI hardware into shipping, autos and telecoms. Prime Minister Takaichi attended the exchange's closing ceremony. Tokyo is shut until the first session on January 4.</p>
+        <br>
+<p>Bonds had a much worse year. The two-year JGB 利回り (rimawari, yield) rose about 74 basis points to around 1.91%, its biggest annual rise on record and its highest year-end level since 1994. That move tracks the Bank of Japan almost exactly: three quarter-point hikes took the policy rate from 0.75% to 1.5%, the last on December 18 (Issue #203). The ten-year yield rose about 71 basis points to 2.775%, its highest year-end level since 1995, after peaking at 3.115% in the autumn. The yen lost about 3.6% against the dollar for the year and hit a 40-year low of 163.99 in July, which brought record Finance Ministry intervention.</p>
+        <br>
+<p>The two-year yield sits about 40 basis points above the 1.5% policy rate, so the market expects roughly one or two more hikes over the next two years and no more than that. Equities did well because a weak yen lifted exporters' yen profits faster than higher yields raised their funding costs. A dollar-based investor kept less of the 21.3% once the yen's drop is counted. The next tests come quickly: the BOJ meets January 21-22 with a new outlook report, and the shunto wage talks, where Rengo is asking for about 6% (Issue #206), will tell the bank whether a fourth hike is justified.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Japan's 2026 rate repricing happened at the front end and matched the BOJ step for step, so the curve does not yet price a faster tightening path. If wage data in the spring push the bank past 1.75%, the two-year has the most room to move; for equities the cushion is the weak yen, which leaves the index exposed to any sharp yen rally.</div>
+    <div class="chart-box">
+      <div class="chart-title">2026 change: BOJ policy rate and JGB yields (basis points)</div>
+<svg viewBox="0 0 860 200" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">END-2025 TO DEC 30, 2026</text>
+<line x1="300" y1="30" x2="300" y2="150" stroke="#c7cbe0" stroke-width="1.5"/>
+<text x="20" y="52" font-size="11.5" fill="#1a1a2e">BOJ policy rate (0.75% to 1.5%)</text><rect x="300" y="36" width="412" height="24" fill="#b45309" rx="3"/><text x="720" y="52" font-size="11.5" font-weight="700" fill="#1a1a2e">+75 bp</text>
+<text x="20" y="90" font-size="11.5" fill="#1a1a2e">2-year JGB (to ~1.91%)</text><rect x="300" y="74" width="407" height="24" fill="#3730a3" rx="3"/><text x="715" y="90" font-size="11.5" font-weight="700" fill="#1a1a2e">+74 bp</text>
+<text x="20" y="128" font-size="11.5" fill="#1a1a2e">10-year JGB (to 2.775%)</text><rect x="300" y="112" width="390" height="24" fill="#818cf8" rx="3"/><text x="698" y="128" font-size="11.5" font-weight="700" fill="#1a1a2e">+71 bp</text>
+<text x="20" y="172" font-size="10.5" fill="#5a6a8a">Equities: Nikkei 225 +21.3% to 61,060.46; TOPIX +16.8% to 3,981.45. Yen about -3.6% vs the dollar; July low 163.99.</text><text x="20" y="190" font-size="10.5" fill="#5a6a8a">10-year peak 3.115% (highest since 1996). Tokyo reopens Jan 4; BOJ meets Jan 21-22.</text></svg>
+      <div class="chart-note">Source: Reuters/LSEG and JBTC data as reported Dec 30, 2026; BOJ. Yield changes approximate, end-2025 to Dec 30, 2026.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">年末終値<span class="annotation-card-en">year-end close</span></div>
+        <div class="annotation-card-body">Nikkei 61,060, first year-end close above 60,000.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">日銀会合<span class="annotation-card-en">BOJ meeting</span></div>
+        <div class="annotation-card-body">Jan 21-22 outlook report and shunto wage data.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">円高<span class="annotation-card-en">yen rally</span></div>
+        <div class="annotation-card-body">A sharp yen rebound would hit exporters' profits.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #215 · DECEMBER 31, 2026 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
