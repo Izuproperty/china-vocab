@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #226 · December 31, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .grid-4 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .grid-4, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #226 · December 31, 2026</div>
+    <div class="masthead-sub">Police Tell Firms to Unplug as AI Hacks Hit Corporate Bank Links · XPeng Says Robots Will Out-Earn Cars in 3–4 Years · PBOC Fixes the Yuan Past 6.70</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · SECURITY</div>
+      <div class="card-num">50+<span class="card-num-unit">payment firms</span></div>
+      <div class="card-label">Non-bank payment institutions whose settlement accounts were breached via bank-enterprise links (Caixin)</div>
+      <div class="card-delta delta-red">Attacks spreading beyond ERP</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · ROBOTICS</div>
+      <div class="card-num">3–4<span class="card-num-unit">years</span></div>
+      <div class="card-label">He Xiaopeng's new estimate for when XPeng's humanoid profits pass its car profits, down from 3–5</div>
+      <div class="card-delta delta-amber">No orders disclosed</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE &amp; MACRO · FX</div>
+      <div class="card-num">6.6998<span class="card-num-unit">per $</span></div>
+      <div class="card-label">PBOC midpoint on Dec 30, first stronger than 6.70 since July 2022; yuan up about 5% in 2026</div>
+      <div class="card-delta delta-green">196 pips weaker than expected</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 01 · AI &amp; TECH · SECURITY</div>
+    <div class="story-headline">China's Police Tell Companies to Pull the Plug as AI-Assisted Hackers Drain Corporate Bank Links, and Qi An Xin Says the Attacks Have Spread Beyond ERP Software</div>
+    <div class="story-insight">
+      <p>The Ministry of Public Security (公安部) said on Dec 29 that hackers use AI tools to break into office and ERP systems and send forged orders through bank-enterprise direct connections (银企直连). It issued seven safeguards and told victims to disconnect networks and unplug authentication keys. Caixin counts 50+ breached payment institutions (支付机构); Shanghai police cite one firm that lost ¥18 million ($2.7 million) in 400+ transfers.</p>
+      <br>
+      <p>Qi An Xin (奇安信) told SCMP on Dec 30 that similar intrusions now reach systems beyond ERP and that two months of emergency requests exceed its first-half total. Kingdee (金蝶) told clients to pay manually until banks add a second review. No national loss figure or forensic report has been published.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> The safeguards slow automated corporate payments, so breached payment providers and their host banks absorb the first cost while security vendors take on emergency work ahead of the draft AI law's liability rules.</div>
+    <div class="chart-box">
+      <div class="chart-title">How the Attack Wave Unfolded, and the Disclosed Scale</div>
+      <svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">TIMELINE, DECEMBER 2026</text>
+<line x1="40" y1="90" x2="800" y2="90" stroke="#1a1a2e" stroke-width="1.5"/>
+<circle cx="70" cy="90" r="6" fill="#9a8a7a"/><text x="70" y="70" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">Dec 22–23</text><text x="70" y="112" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Urumqi firm:</text><text x="70" y="125" font-size="9.5" fill="#3a4a6a" text-anchor="middle">hundreds of</text><text x="70" y="138" font-size="9.5" fill="#3a4a6a" text-anchor="middle">payments in 17h</text>
+<circle cx="180" cy="90" r="6" fill="#c0392b"/><text x="180" y="70" font-size="10" font-weight="700" fill="#c0392b" text-anchor="middle">Dec 24</text><text x="180" y="112" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Latest attack</text><text x="180" y="125" font-size="9.5" fill="#3a4a6a" text-anchor="middle">wave (night)</text>
+<circle cx="290" cy="90" r="6" fill="#b45309"/><text x="290" y="70" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">Dec 25</text><text x="290" y="112" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Kingdee: stop</text><text x="290" y="125" font-size="9.5" fill="#3a4a6a" text-anchor="middle">direct payments</text>
+<circle cx="400" cy="90" r="6" fill="#9a8a7a"/><text x="400" y="70" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">Dec 26</text><text x="400" y="112" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Caixin: 50+</text><text x="400" y="125" font-size="9.5" fill="#3a4a6a" text-anchor="middle">payment firms hit</text>
+<circle cx="510" cy="90" r="6" fill="#9a8a7a"/><text x="510" y="70" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">Dec 27</text><text x="510" y="112" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Urumqi police</text><text x="510" y="125" font-size="9.5" fill="#3a4a6a" text-anchor="middle">go public</text>
+<circle cx="620" cy="90" r="8" fill="#c0392b"/><text x="620" y="70" font-size="10" font-weight="700" fill="#c0392b" text-anchor="middle">Dec 29</text><text x="620" y="112" font-size="9.5" fill="#3a4a6a" text-anchor="middle">MPS: 7 safeguards,</text><text x="620" y="125" font-size="9.5" fill="#3a4a6a" text-anchor="middle">"unplug" order</text>
+<circle cx="740" cy="90" r="6" fill="#b45309"/><text x="740" y="70" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Dec 30</text><text x="740" y="112" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Qi An Xin: spread</text><text x="740" y="125" font-size="9.5" fill="#3a4a6a" text-anchor="middle">beyond ERP</text>
+<text x="30" y="182" font-size="11" font-weight="700" fill="#5a6a8a">DISCLOSED SCALE (POLICE AND INDUSTRY SOURCES)</text>
+<rect x="30" y="196" width="180" height="70" rx="4" fill="#fff" stroke="#c0392b"/><text x="44" y="224" font-size="20" font-weight="700" fill="#c0392b">50+</text><text x="44" y="244" font-size="9.5" fill="#5a6a8a">payment institutions</text><text x="44" y="257" font-size="9.5" fill="#5a6a8a">breached (Caixin)</text>
+<rect x="225" y="196" width="180" height="70" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="239" y="224" font-size="20" font-weight="700" fill="#1a1a2e">400+</text><text x="239" y="244" font-size="9.5" fill="#5a6a8a">transfers, ¥18M ($2.7M)</text><text x="239" y="257" font-size="9.5" fill="#5a6a8a">from one firm (Shanghai)</text>
+<rect x="420" y="196" width="180" height="70" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="434" y="224" font-size="20" font-weight="700" fill="#1a1a2e">700+</text><text x="434" y="244" font-size="9.5" fill="#5a6a8a">domains hit by one AI</text><text x="434" y="257" font-size="9.5" fill="#5a6a8a">platform (360, unverified)</text>
+<rect x="615" y="196" width="175" height="70" rx="4" fill="#fff" stroke="#b45309"/><text x="629" y="224" font-size="20" font-weight="700" fill="#b45309">7</text><text x="629" y="244" font-size="9.5" fill="#5a6a8a">MPS safeguards: caps,</text><text x="629" y="257" font-size="9.5" fill="#5a6a8a">human approval, no nights</text>
+<rect x="30" y="282" width="760" height="40" rx="4" fill="#fee2e2" stroke="#c0392b"/><text x="44" y="300" font-size="10" font-weight="700" fill="#c0392b">NOT DISCLOSED</text><text x="44" y="314" font-size="10" fill="#1a1a2e">National loss total · names of victim firms · forensic evidence for the AI attribution</text>
+<text x="30" y="350" font-size="10" fill="#9a8a7a">Source: MPS Criminal Investigation Bureau (Dec 29, 2026); Caixin (Dec 26); SCMP (Dec 30); Shanghai and Urumqi police. USD at ¥6.66/$ (onshore spot, Dec 30, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · DEMAND</div>
+        <div class="annotation-card-zh">奇安信<span class="annotation-card-en">Qí'ānxìn · Qi An Xin</span></div>
+        <div class="annotation-card-body">Emergency requests above first-half total.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · RULES</div>
+        <div class="annotation-card-zh">公安部<span class="annotation-card-en">Gōng'ānbù · Ministry of Public Security</span></div>
+        <div class="annotation-card-body">Whether PBOC or NFRA make safeguards binding.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · EXPOSURE</div>
+        <div class="annotation-card-zh">银企直连<span class="annotation-card-en">yín qǐ zhí lián · bank-enterprise direct connection</span></div>
+        <div class="annotation-card-body">Automated links still widely in use.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 02 · AI &amp; TECH · ROBOTICS</div>
+    <div class="story-headline">XPeng's He Xiaopeng Pulls In His Forecast and Says Humanoid Robots Will Out-Earn Its Cars Within Three to Four Years, Before Iron Has Made a Commercial Delivery</div>
+    <div class="story-insight">
+      <p>He Xiaopeng (何小鹏) told TechCrunch that XPeng's humanoid robot (人形机器人) business should out-earn cars in three to four years, a month after telling Bloomberg three to five. Iron mass production (量产) starts in January; deliveries come in Q2 2027, priced above ¥300,000 ($45,000) at a claimed margin near 50%.</p>
+      <br>
+      <p>XPeng lost ¥870 million ($130 million) in Q3 and earns a 13.1% gross margin on cars. It has disclosed no robot orders, capacity or unit targets, and China's legged-robot export controls (出口管制) took effect on Dec 29.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Management keeps pulling the robotics timeline forward without new operating data; a named paying customer and a unit target in March's Q4 results are the evidence the forecast still lacks.</div>
+    <div class="chart-box">
+      <div class="chart-title">Claimed Iron Economics vs XPeng's Car Business, and the Timeline</div>
+      <svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">MARGIN COMPARISON (%)</text>
+<line x1="200" y1="38" x2="200" y2="112" stroke="#1a1a2e"/>
+<rect x="200" y="46" width="400" height="24" fill="#c0392b"/><text x="190" y="63" font-size="11" fill="#1a1a2e" text-anchor="end">Iron (CEO claim)</text><text x="608" y="63" font-size="11" font-weight="700" fill="#c0392b">~50% profit margin</text>
+<rect x="200" y="80" width="105" height="24" fill="#9a8a7a"/><text x="190" y="97" font-size="11" fill="#1a1a2e" text-anchor="end">Cars, Q3 2026</text><text x="313" y="97" font-size="11" font-weight="700" fill="#5a6a8a">13.1% gross margin</text>
+<text x="30" y="150" font-size="11" font-weight="700" fill="#5a6a8a">FORECAST AND ROLLOUT TIMELINE</text>
+<line x1="60" y1="196" x2="790" y2="196" stroke="#1a1a2e" stroke-width="1.5"/>
+<circle cx="90" cy="196" r="6" fill="#9a8a7a"/><text x="90" y="178" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">Late Nov 2026</text><text x="90" y="218" font-size="9.5" fill="#3a4a6a" text-anchor="middle">"3–5 years"</text><text x="90" y="231" font-size="9.5" fill="#3a4a6a" text-anchor="middle">(Bloomberg)</text>
+<circle cx="250" cy="196" r="8" fill="#c0392b"/><text x="250" y="178" font-size="10" font-weight="700" fill="#c0392b" text-anchor="middle">Dec 29, 2026</text><text x="250" y="218" font-size="9.5" fill="#3a4a6a" text-anchor="middle">"3–4 years"</text><text x="250" y="231" font-size="9.5" fill="#3a4a6a" text-anchor="middle">(TechCrunch)</text>
+<circle cx="400" cy="196" r="6" fill="#b45309"/><text x="400" y="178" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Jan 2027</text><text x="400" y="218" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Iron mass</text><text x="400" y="231" font-size="9.5" fill="#3a4a6a" text-anchor="middle">production</text>
+<circle cx="540" cy="196" r="6" fill="#b45309"/><text x="540" y="178" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Q2 2027</text><text x="540" y="218" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Commercial</text><text x="540" y="231" font-size="9.5" fill="#3a4a6a" text-anchor="middle">deliveries</text>
+<rect x="640" y="186" width="140" height="20" fill="none" stroke="#9a8a7a" stroke-dasharray="4 3"/><text x="710" y="178" font-size="10" font-weight="700" fill="#5a6a8a" text-anchor="middle">2029–2030</text><text x="710" y="218" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Claimed profit</text><text x="710" y="231" font-size="9.5" fill="#3a4a6a" text-anchor="middle">crossover</text>
+<rect x="30" y="262" width="180" height="60" rx="4" fill="#fff" stroke="#c0392b"/><text x="44" y="286" font-size="14" font-weight="700" fill="#c0392b">¥870M ($130M)</text><text x="44" y="304" font-size="9.5" fill="#5a6a8a">Q3 2026 net loss</text>
+<rect x="225" y="262" width="180" height="60" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="239" y="286" font-size="14" font-weight="700" fill="#1a1a2e">&gt;¥300K ($45K)</text><text x="239" y="304" font-size="9.5" fill="#5a6a8a">Stated Iron price</text>
+<rect x="420" y="262" width="180" height="60" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="434" y="286" font-size="14" font-weight="700" fill="#1a1a2e">~75%</text><text x="434" y="304" font-size="9.5" fill="#5a6a8a">Car tech reused in Iron</text>
+<rect x="615" y="262" width="175" height="60" rx="4" fill="#fff" stroke="#b45309"/><text x="629" y="286" font-size="14" font-weight="700" fill="#b45309">$900M+</text><text x="629" y="304" font-size="9.5" fill="#5a6a8a">Robotics raise (Aug 2026)</text>
+<text x="30" y="350" font-size="10" fill="#9a8a7a">Source: TechCrunch interview (Dec 29, 2026); The Next Web; XPeng Q3 2026 results. Crossover window derived from the 3–4 year claim. USD at ¥6.66/$ (onshore spot, Dec 30, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · ROLLOUT</div>
+        <div class="annotation-card-zh">量产<span class="annotation-card-en">liàngchǎn · mass production</span></div>
+        <div class="annotation-card-body">Iron line starts volume output in January.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · EXPORTS</div>
+        <div class="annotation-card-zh">出口管制<span class="annotation-card-en">chūkǒu guǎnzhì · export control</span></div>
+        <div class="annotation-card-body">Whether robot software rules touch Iron.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · UNPROVEN</div>
+        <div class="annotation-card-zh">人形机器人<span class="annotation-card-en">rénxíng jīqìrén · humanoid robot</span></div>
+        <div class="annotation-card-body">No orders, capacity or unit targets.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 03 · FINANCE &amp; MACRO · FX</div>
+    <div class="story-headline">The PBOC Fixes the Yuan Stronger Than 6.70 for the First Time Since 2022 but Still 196 Pips Weaker Than Expected, Pacing a 5% Gain That Is the Currency's Best Year Since 2020</div>
+    <div class="story-insight">
+      <p>The PBOC (中国人民银行) set the midpoint (人民币中间价) at 6.6998 on Dec 30, the first fixing past 6.70 since July 2022, yet 196 pips weaker than forecast. Spot touched 6.6631. The yuan is up about 5% in 2026 and the CFETS basket 8.6%, while the dollar index posts its biggest gain in over a decade.</p>
+      <br>
+      <p>Exporter conversion (结汇) on a $1.16 trillion 11-month surplus drives the move. The central bank raised the FX deposit reserve ratio (外汇存款准备金率) to 6% in November and fixed stronger than expected on Dec 17 when the yuan slipped, damping moves both ways.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> A managed 5% appreciation gives the PBOC room to cut rates in 2027 and has paid unhedged bond holders about three times the 1.55% 10-year yield, at the cost of exporters' dollar margins.</div>
+    <div class="chart-box">
+      <div class="chart-title">PBOC Fixings in December and How Far They Sat From Forecasts</div>
+      <svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">USD/CNY MIDPOINT (LOWER = STRONGER YUAN)</text>
+<line x1="80" y1="40" x2="80" y2="200" stroke="#1a1a2e"/><line x1="80" y1="200" x2="460" y2="200" stroke="#1a1a2e"/>
+<line x1="80" y1="60" x2="460" y2="60" stroke="#e0d8d0"/><text x="72" y="64" font-size="9.5" fill="#5a6a8a" text-anchor="end">6.710</text>
+<line x1="80" y1="105" x2="460" y2="105" stroke="#e0d8d0"/><text x="72" y="109" font-size="9.5" fill="#5a6a8a" text-anchor="end">6.705</text>
+<line x1="80" y1="150" x2="460" y2="150" stroke="#9a8a7a" stroke-dasharray="4 3"/><text x="72" y="154" font-size="9.5" fill="#c0392b" font-weight="700" text-anchor="end">6.700</text>
+<line x1="80" y1="195" x2="460" y2="195" stroke="#e0d8d0"/><text x="72" y="199" font-size="9.5" fill="#5a6a8a" text-anchor="end">6.695</text>
+<polyline points="110,71.7 190,96 300,146.4 370,148.2 430,151.8" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<circle cx="110" cy="71.7" r="4" fill="#c0392b"/><text x="110" y="214" font-size="9.5" fill="#1a1a2e" text-anchor="middle">Dec 17</text><text x="118" y="66" font-size="9.5" font-weight="700" fill="#1a1a2e">6.7087</text>
+<circle cx="190" cy="96" r="4" fill="#c0392b"/><text x="190" y="214" font-size="9.5" fill="#1a1a2e" text-anchor="middle">Dec 18</text><text x="198" y="90" font-size="9.5" font-weight="700" fill="#1a1a2e">6.7060</text>
+<circle cx="300" cy="146.4" r="4" fill="#c0392b"/><text x="300" y="214" font-size="9.5" fill="#1a1a2e" text-anchor="middle">Dec 25</text><text x="290" y="138" font-size="9.5" font-weight="700" fill="#1a1a2e" text-anchor="end">6.7004</text>
+<circle cx="370" cy="148.2" r="4" fill="#c0392b"/><text x="370" y="214" font-size="9.5" fill="#1a1a2e" text-anchor="middle">Dec 29</text>
+<circle cx="430" cy="151.8" r="5" fill="#c0392b"/><text x="430" y="214" font-size="9.5" font-weight="700" fill="#c0392b" text-anchor="middle">Dec 30</text><text x="430" y="172" font-size="9.5" font-weight="700" fill="#c0392b" text-anchor="middle">6.6998</text>
+<text x="500" y="26" font-size="11" font-weight="700" fill="#5a6a8a">FIXING VS REUTERS ESTIMATE (PIPS)</text>
+<line x1="640" y1="40" x2="640" y2="140" stroke="#1a1a2e"/>
+<rect x="640" y="52" width="77" height="26" fill="#166534"/><text x="632" y="70" font-size="10" fill="#1a1a2e" text-anchor="end">Dec 17</text><text x="723" y="70" font-size="10" font-weight="700" fill="#166534">154 stronger</text>
+<rect x="542" y="96" width="98" height="26" fill="#b45309"/><text x="536" y="114" font-size="10" fill="#1a1a2e" text-anchor="end">Dec 30</text><text x="648" y="114" font-size="10" font-weight="700" fill="#b45309">196 weaker</text>
+<text x="500" y="160" font-size="9.5" fill="#5a6a8a">Leaning against weakness mid-month,</text><text x="500" y="173" font-size="9.5" fill="#5a6a8a">then against strength at year-end</text>
+<text x="30" y="250" font-size="11" font-weight="700" fill="#5a6a8a">2026 MOVES</text>
+<rect x="30" y="262" width="180" height="60" rx="4" fill="#fff" stroke="#166534"/><text x="44" y="286" font-size="16" font-weight="700" fill="#166534">~+5%</text><text x="44" y="304" font-size="9.5" fill="#5a6a8a">Yuan vs dollar (7.00 to 6.66)</text>
+<rect x="225" y="262" width="180" height="60" rx="4" fill="#fff" stroke="#166534"/><text x="239" y="286" font-size="16" font-weight="700" fill="#166534">+8.6%</text><text x="239" y="304" font-size="9.5" fill="#5a6a8a">CFETS basket, at 106.46</text>
+<rect x="420" y="262" width="180" height="60" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="434" y="286" font-size="16" font-weight="700" fill="#1a1a2e">$1.16T</text><text x="434" y="304" font-size="9.5" fill="#5a6a8a">Goods surplus, Jan–Nov</text>
+<rect x="615" y="262" width="175" height="60" rx="4" fill="#fff" stroke="#b45309"/><text x="629" y="286" font-size="16" font-weight="700" fill="#b45309">4% → 6%</text><text x="629" y="304" font-size="9.5" fill="#5a6a8a">FX reserve ratio (Nov)</text>
+<text x="30" y="350" font-size="10" fill="#9a8a7a">Source: PBOC/CFETS fixings; Reuters via Business Recorder, FinScans (Dec 30, 2026); IntelliNews (Dec 22). USD at ¥6.66/$ (onshore spot, Dec 30, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · FLOWS</div>
+        <div class="annotation-card-zh">结汇<span class="annotation-card-en">jiéhuì · FX conversion into yuan</span></div>
+        <div class="annotation-card-body">Exporters selling dollars into year-end.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · TOOLS</div>
+        <div class="annotation-card-zh">外汇存款准备金率<span class="annotation-card-en">wàihuì cúnkuǎn zhǔnbèijīn lǜ · FX deposit reserve ratio</span></div>
+        <div class="annotation-card-body">A cut back to 4% would flag worry.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · REVERSAL</div>
+        <div class="annotation-card-zh">升值<span class="annotation-card-en">shēngzhí · appreciation</span></div>
+        <div class="annotation-card-body">Outflows could overtake the surplus.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #226 · DECEMBER 31, 2026 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.66/$ (ONSHORE SPOT, DEC 30, 2026)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
