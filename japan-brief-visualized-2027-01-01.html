@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #216 · Friday, January 1, 2027</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #216 · January 1, 2027</div>
+    <div class="masthead-sub">Sony's AI Training Policy · Nissan's Search for Capital · Record Inbound M&A</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · SONY</div>
+      <div class="card-num">3<span class="card-num-unit">months</span></div>
+      <div class="card-label">Between the policy taking effect and the user emails</div>
+      <div class="card-delta delta-red">No dedicated AI-training opt-out found</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-robotics">INDUSTRIAL · NISSAN</div>
+      <div class="card-num">20,000<span class="card-num-unit">jobs</span></div>
+      <div class="card-label">Cuts under Re:Nissan, with seven plants closing</div>
+      <div class="card-delta delta-amber">Partner terms due in February plan</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · INBOUND M&amp;A</div>
+      <div class="card-num">8.1<span class="card-num-unit">¥tn</span></div>
+      <div class="card-label">Foreign buyers' Japanese deals in 2026, a record</div>
+      <div class="card-delta delta-green">+34% while total M&amp;A fell 20%</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">Sony Tells PlayStation Users Their Personal Data Can Train Its AI, Three Months After the Policy Took Effect and With No Dedicated Opt-Out</div>
+    <div class="story-insight"><p>ソニー・インタラクティブエンタテインメント (Sonī Intarakutibu Entateinmento, Sony Interactive Entertainment, the PlayStation unit of Sony Group, TSE: 6758) began emailing PlayStation users around December 26 about a single global プライバシーポリシー (puraibashī porishī, privacy policy) that replaces its regional versions. The policy says personal information may be used to develop and train artificial intelligence and machine learning models. It took effect on September 29, so users heard about it three months after the change. The Verge, which reported the change on December 28 and 29, found no setting that keeps account data out of 学習データ (gakushū dēta, training data) and asked Sony whether one exists. The email described the policy as expanded and clarified to cover new technologies such as AI tools, and the policy says Sony will ask for consent where local law requires it.</p>
+        <br>
+<p>Japanese law is moving in the same direction as Sony. The Diet enacted an amendment to the 個人情報保護法 (Kojin Jōhō Hogo Hō, Act on the Protection of Personal Information, APPI) on July 10, 2026, and it was promulgated on July 17. Once it takes effect, companies that use data only to produce statistics, a category that covers AI development, will no longer need the 本人同意 (honnin dōi, consent of the person concerned) to pass personal data to a third party or to collect sensitive information that is already public. The same law creates an administrative 課徴金 (kachōkin, surcharge) on companies that profit from improperly obtained data. Most provisions take effect within two years of promulgation, by July 2028. Sony's policy is global, so in Europe it still has to satisfy GDPR, under which regulators have already forced other platforms to pause AI training on user data.</p>
+        <br>
+<p>PlayStation is the business that pays for this. The game unit drove most of the ¥150 billion increase in Sony Group's FY2026 operating profit guidance to ¥1.87 trillion in November, with second-quarter game profit up 83% (Issue #160). Records of how players play, talk and buy are data that outside AI developers cannot purchase, and Sony can use them to build matchmaking, moderation and game-design tools in-house. The risk sits with trust and regulators. Gamers who learned of the change by email three months late are likely to file complaints, and the Personal Information Protection Commission gains surcharge powers once the amendment is in force.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Sony now has written permission to train AI on PlayStation account data in every market, and Japanese law will widen that room by 2028. Watch for an opt-out added under pressure from EU regulators or the Personal Information Protection Commission; a forced change would shrink the data advantage without touching the game unit's current earnings.</div>
+    <div class="chart-box">
+      <div class="chart-title">Sony's policy change against Japan's privacy-law timeline</div>
+<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">APR 2026 TO JUL 2028</text>
+<line x1="60" y1="80" x2="840" y2="80" stroke="#c7cbe0" stroke-width="2"/>
+<line x1="60" y1="170" x2="840" y2="170" stroke="#c7cbe0" stroke-width="2"/>
+<text x="20" y="38" font-size="9.5" font-weight="700" fill="#3730a3" letter-spacing="1.2">JAPAN APPI AMENDMENT</text>
+<text x="20" y="128" font-size="9.5" font-weight="700" fill="#be185d" letter-spacing="1.2">SONY PLAYSTATION POLICY</text>
+<circle cx="70" cy="80" r="6" fill="#3730a3"/><text x="70" y="104" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">Apr 6</text><text x="70" y="117" font-size="9.5" fill="#5a6a8a" text-anchor="middle">bill to Diet</text>
+<circle cx="119" cy="80" r="6" fill="#3730a3"/><text x="119" y="52" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">May 26</text><text x="119" y="65" font-size="9.5" fill="#5a6a8a" text-anchor="middle">lower house</text>
+<circle cx="159" cy="80" r="6" fill="#3730a3"/><text x="159" y="104" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">Jul 10</text><text x="159" y="117" font-size="9.5" fill="#5a6a8a" text-anchor="middle">enacted</text>
+<circle cx="812" cy="80" r="6" fill="#3730a3"/><text x="812" y="104" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">By Jul 2028</text><text x="812" y="117" font-size="9.5" fill="#5a6a8a" text-anchor="middle">full effect</text>
+<circle cx="229" cy="170" r="6" fill="#be185d"/><text x="229" y="194" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">Sep 29</text><text x="229" y="207" font-size="9.5" fill="#5a6a8a" text-anchor="middle">policy in force</text>
+<circle cx="308" cy="170" r="6" fill="#be185d"/><text x="308" y="142" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">Dec 26</text><text x="308" y="155" font-size="9.5" fill="#5a6a8a" text-anchor="middle">user emails</text>
+<circle cx="313" cy="170" r="6" fill="#be185d"/><text x="331" y="194" font-size="11" font-weight="700" fill="#1a1a2e" text-anchor="middle">Dec 28-29</text><text x="331" y="207" font-size="9.5" fill="#5a6a8a" text-anchor="middle">The Verge report</text>
+<line x1="229" y1="186" x2="308" y2="186" stroke="#be185d" stroke-dasharray="3,3"/><text x="20" y="236" font-size="10.5" fill="#5a6a8a">Amendment: consent no longer needed when data is used only for statistics, including AI development; new administrative surcharge on improper data use.</text></svg>
+      <div class="chart-note">Source: The Verge and CNET (Dec 28-29, 2026); Personal Information Protection Commission; House of Representatives records. Full APPI amendment effect is due within two years of the Jul 17, 2026 promulgation.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">学習データ<span class="annotation-card-en">training data</span></div>
+        <div class="annotation-card-body">Account data now named as AI-training input in every market.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">オプトアウト<span class="annotation-card-en">opt-out</span></div>
+        <div class="annotation-card-body">Whether EU or PPC pressure forces a dedicated switch.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">課徴金<span class="annotation-card-en">surcharge</span></div>
+        <div class="annotation-card-body">PPC surcharge powers arrive with the amendment by 2028.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · INDUSTRIAL</div>
+    <div class="story-headline">Nissan Asks Toyota and Honda for Capital, Toyota Rules Out a Stake, and Honda Asks Nissan to Fund Its Kei-Car Battery Venture</div>
+    <div class="story-insight"><p>日産自動車 (Nissan Jidōsha, Nissan Motor, TSE: 7201) is seeking investment from both トヨタ自動車 (Toyota Jidōsha, Toyota Motor, TSE: 7203) and 本田技研工業 (Honda Giken Kōgyō, Honda Motor, TSE: 7267), Reuters reported on December 23, citing a person familiar with the matter. Nissan has entered talks on an engine partnership in which Toyota would supply hybrid systems. The same day Toyota said it was not considering a 資本提携 (shihon teikei, capital alliance) with Nissan. Honda is weighing a modest stake. On December 26 the Yomiuri Shimbun reported that Honda has asked Nissan to invest in a battery company Honda is forming to make cells for electric 軽自動車 (kei jidōsha, kei cars) at a plant in Shiga Prefecture with GS Yuasa, due to start operating in 2027. Mitsubishi Motors, which already builds electric kei cars with Nissan, could join.</p>
+        <br>
+<p>Nissan is asking for equity because borrowing has become hard. It lost ¥671 billion in the year to March 2025 and posted a second straight annual net loss in the year to March 2026. Under its Re:Nissan plan it is cutting 20,000 jobs and closing seven plants. According to a document seen by Bloomberg, the company prefers a 第三者割当増資 (daisansha wariate zōshi, share placement to a chosen investor) because banks no longer offer loans on acceptable terms, and it has more than $3 billion of bonds coming due. Any placement to Honda or Toyota would dilute existing shareholders, and the price would show how much leverage Nissan has left in the talks.</p>
+        <br>
+<p>The two suitors want different things. Toyota wants Nissan's engine volumes so that Japan's engine supply chain keeps its scale, and it does not want Nissan's balance sheet. Honda wants a partner to share EV and battery costs, building on the August agreement to standardize vehicle software and control units for models from fiscal 2029 (Issue #94). The battery request also tests Nissan, because putting cash into Honda's venture while raising equity would place Nissan in Honda's camp. Nissan's ADRs rose more than 10% on the first reports. Nissan plans to set out its partnerships in a new business plan in February.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Toyota has ruled out the outcome that would do the most for Nissan's balance sheet, so the realistic paths are a Honda stake, a Toyota hybrid supply deal, or both. Watch the February plan for the size and price of any placement: a deep-discount issue to Honda would hit Nissan shareholders, and Honda's own shares would start to carry part of Nissan's restructuring.</div>
+    <div class="chart-box">
+      <div class="chart-title">Who is offering Nissan what (Dec 23-26, 2026)</div>
+<svg viewBox="0 0 860 215" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">NISSAN'S CAPITAL SEARCH</text>
+<rect x="320" y="60" width="220" height="110" rx="6" fill="#fff" stroke="#0e7490" stroke-width="1.5"/><text x="430" y="82" font-size="12.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Nissan (7201)</text><text x="430" y="102" font-size="10.5" fill="#3a4a6a" text-anchor="middle">FY3/25 net loss ¥671bn</text><text x="430" y="118" font-size="10.5" fill="#3a4a6a" text-anchor="middle">20,000 job cuts, 7 plants</text><text x="430" y="134" font-size="10.5" fill="#3a4a6a" text-anchor="middle">>$3bn bonds coming due</text><text x="430" y="150" font-size="10.5" fill="#3a4a6a" text-anchor="middle">Plan due Feb 2027</text>
+<rect x="20" y="60" width="220" height="110" rx="6" fill="#f8f9fc" stroke="#94a3b8" stroke-width="1.5"/><text x="130" y="82" font-size="12.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Toyota (7203)</text><text x="130" y="102" font-size="10.5" fill="#3a4a6a" text-anchor="middle">Dec 23: no capital alliance</text><text x="130" y="118" font-size="10.5" fill="#3a4a6a" text-anchor="middle">Offers hybrid systems</text><text x="130" y="134" font-size="10.5" fill="#3a4a6a" text-anchor="middle">Engine partnership talks</text>
+<rect x="620" y="60" width="220" height="110" rx="6" fill="#f8f9fc" stroke="#3730a3" stroke-width="1.5"/><text x="730" y="82" font-size="12.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Honda (7267)</text><text x="730" y="102" font-size="10.5" fill="#3a4a6a" text-anchor="middle">Weighing a modest stake</text><text x="730" y="118" font-size="10.5" fill="#3a4a6a" text-anchor="middle">Dec 26: asks Nissan to fund</text><text x="730" y="134" font-size="10.5" fill="#3a4a6a" text-anchor="middle">Shiga kei-car battery JV</text><text x="730" y="150" font-size="10.5" fill="#3a4a6a" text-anchor="middle">with GS Yuasa, from 2027</text>
+<line x1="240" y1="100" x2="318" y2="100" stroke="#94a3b8" stroke-width="2"/><text x="279" y="92" font-size="9.5" fill="#5a6a8a" text-anchor="middle">hybrids</text><line x1="240" y1="135" x2="318" y2="135" stroke="#be185d" stroke-width="2" stroke-dasharray="4,3"/><text x="279" y="152" font-size="9.5" fill="#be185d" text-anchor="middle">no equity</text><line x1="542" y1="100" x2="618" y2="100" stroke="#3730a3" stroke-width="2"/><text x="580" y="92" font-size="9.5" fill="#5a6a8a" text-anchor="middle">equity?</text><line x1="542" y1="135" x2="618" y2="135" stroke="#0e7490" stroke-width="2"/><text x="580" y="152" font-size="9.5" fill="#5a6a8a" text-anchor="middle">battery cash</text>
+<text x="20" y="200" font-size="10.5" fill="#5a6a8a">Existing Honda-Nissan link: shared SDV software and control units for models from FY2029 (Aug 2026). Mitsubishi Motors could join the battery venture.</text></svg>
+      <div class="chart-note">Source: Reuters (Dec 23); Toyota statement (Dec 23); Yomiuri Shimbun (Dec 26); Bloomberg; Nissan disclosures. Loss figure is FY ended March 2025.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">資本提携<span class="annotation-card-en">capital tie-up</span></div>
+        <div class="annotation-card-body">Honda weighing a modest stake; Toyota says no.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">事業計画<span class="annotation-card-en">business plan</span></div>
+        <div class="annotation-card-body">February plan should set partner terms.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">希薄化<span class="annotation-card-en">dilution</span></div>
+        <div class="annotation-card-body">A discounted placement would dilute Nissan holders.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Foreign Buyers Announce a Record 445 Japanese Deals Worth ¥8.1 Trillion in 2026, Up 34%, While Total Japan M&A Falls 20%</div>
+    <div class="story-insight"><p>Foreign companies and funds announced 445 acquisitions of, or stake increases in, Japanese companies in 2026, up 20% and a record for the second year running, according to preliminary レコフデータ (Rekofu Dēta, Recof Data) figures published by Nikkei on December 26. Their value rose 34% to ¥8.1 trillion, about $50 billion. Total M&A involving Japanese companies fell 20% to ¥30 trillion over the same period. On those figures, foreign buyers' share of deal value rose to about 27% from roughly 16% in 2025, so 対日M&A (tainichi M&A, inbound M&A into Japan) grew while the overall market shrank. Foreign buyers had completed 326 deals worth ¥6.2 trillion by the end of September, already more than in all of 2025.</p>
+        <br>
+<p>Private equity did much of the buying. Apollo's funds completed the purchase of Nippon Sheet Glass on September 29, valuing the business at about ¥590 billion, and Bain has said it will commit about half of a $10.5 billion Asia fund to Japan. Many targets are listed industrial and materials firms bought for 非公開化 (hikōkaika, taking a listed company private). The weak yen made them cheaper in dollars: it hit 163.99 in July and ended 2026 weaker than 160 per dollar for the first time in 40 years, Nikkei Asia reported on January 1. Foreign investors also bought a net ¥8.015 trillion of Japanese cash equities through December 18, the most since 2013, though they turned net sellers in the final weeks on worries about AI spending.</p>
+        <br>
+<p>The government is screening the flow. In April it used the 外為法 (Gaitamehō, Foreign Exchange and Foreign Trade Act, FEFTA) to recommend that MBK Partners halt its bid for machine-tool maker Makino Milling Machine, the first formal step of that kind against a buyout fund. Machine tools, chip materials and electronic parts are the sectors where foreign funds find cheap targets, and they are also the sectors the ministries treat as economic security. Tokyo is closed for the New Year holiday until the 大発会 (daihakkai, the first trading session of the year) on January 4, and the BOJ meets January 21-22.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Foreign capital took a larger share of a shrinking Japanese deal market, helped by a yen near 160 and takeover guidelines that require boards to consider serious bids. A sustained yen rally would raise the dollar cost of targets, and more FEFTA reviews in chips and machinery would slow the deals that support take-private premiums in listed industrials.</div>
+    <div class="chart-box">
+      <div class="chart-title">Japan M&A value, 2025 vs 2026 (¥ trillion)</div>
+<svg viewBox="0 0 860 212" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">RECOF DATA, PRELIMINARY</text>
+<line x1="200" y1="30" x2="200" y2="190" stroke="#c7cbe0" stroke-width="1.5"/>
+<text x="20" y="52" font-size="11.5" fill="#1a1a2e">Foreign buyers 2025</text><rect x="200" y="36" width="84" height="24" fill="#94a3b8" rx="3"/><text x="292" y="52" font-size="11.5" font-weight="700" fill="#1a1a2e">¥6.0tn</text>
+<text x="20" y="90" font-size="11.5" fill="#1a1a2e">Foreign buyers 2026</text><rect x="200" y="74" width="113" height="24" fill="#b45309" rx="3"/><text x="321" y="90" font-size="11.5" font-weight="700" fill="#1a1a2e">¥8.1tn</text>
+<text x="20" y="128" font-size="11.5" fill="#1a1a2e">All Japan M&A 2025</text><rect x="200" y="112" width="525" height="24" fill="#c7cbe0" rx="3"/><text x="733" y="128" font-size="11.5" font-weight="700" fill="#1a1a2e">¥37.5tn</text>
+<text x="20" y="166" font-size="11.5" fill="#1a1a2e">All Japan M&A 2026</text><rect x="200" y="150" width="420" height="24" fill="#3730a3" rx="3"/><text x="628" y="166" font-size="11.5" font-weight="700" fill="#1a1a2e">¥30.0tn</text>
+<text x="20" y="200" font-size="10.5" fill="#5a6a8a">Foreign share of deal value: about 16% in 2025, about 27% in 2026. Deal count 445 (+20%). Foreign net cash-equity buying ¥8.015tn through Dec 18.</text></svg>
+      <div class="chart-note">Source: Recof Data preliminary figures via Nikkei (Dec 26, 2026). 2025 values derived from the reported 2026 changes (+34% foreign, -20% total) and are approximate.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">対日M&A<span class="annotation-card-en">inbound M&A</span></div>
+        <div class="annotation-card-body">445 deals, ¥8.1tn, record for second year.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">外為法<span class="annotation-card-en">FEFTA</span></div>
+        <div class="annotation-card-body">Further reviews in chips and machine tools.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">円高<span class="annotation-card-en">yen rally</span></div>
+        <div class="annotation-card-body">A stronger yen raises the dollar cost of targets.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #216 · JANUARY 1, 2027 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
