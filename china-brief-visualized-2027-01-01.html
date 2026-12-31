@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #227 · January 1, 2027</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .grid-4 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .grid-4, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #227 · January 1, 2027</div>
+    <div class="masthead-sub">Beijing Plans Small First Strikes on the US Chip Law · Alibaba Ships Top-Ranked Qwen Models Without Weights · December PMI Stays Below 50</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · CHIPS</div>
+      <div class="card-num">Jan 2<span class="card-num-unit">2027</span></div>
+      <div class="card-label">US Export Controls Modernization Act takes effect unsigned; advisers expect an "early warning" from Beijing first</div>
+      <div class="card-delta delta-amber">No countermeasure named yet</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · MODELS</div>
+      <div class="card-num">1,481<span class="card-num-unit">Arena pts</span></div>
+      <div class="card-label">Qwen-Image-3.5, tied third for single-image editing; Artificial Analysis rank up from 31st to 5th</div>
+      <div class="card-delta delta-red">No open weights</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE &amp; MACRO · PMI</div>
+      <div class="card-num">49.5<span class="card-num-unit">Dec PMI</span></div>
+      <div class="card-label">Official manufacturing PMI, third month below 50; composite output index back to 50.4</div>
+      <div class="card-delta delta-amber">Output price gauge 45.2</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 01 · AI &amp; TECH · CHIPS</div>
+    <div class="story-headline">Beijing Plans a Small Opening Move Against the US Chip Law That Takes Effect Saturday, With Yttrium, Farm Purchases and US Medicines on the Advisers' List</div>
+    <div class="story-insight">
+      <p>Advisers told Bloomberg on Dec 30 that China will answer the US chip law, effective Jan 2, with small steps first. Wu Xinbo (吴心伯) expects "some early warning"; Wang Yiwei (王义桅) named US farm goods, US medicines, existing trade probes and yttrium (钇). MOFCOM (商务部) has pledged countermeasures (反制措施) without naming any.</p>
+      <br>
+      <p>The law bites in stages: remote-access rules in 60 days, allied MATCH deadlines at end-May and end-August 2027, chip-tracking systems within a year. Yttrium oxide exports to Japan fell from 51 to 4 tonnes year on year in September, and the price outside China is roughly 128 times the domestic price.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Beijing is sizing its response to US enforcement, so the tool-supply risk for foreign chip-equipment makers builds through mid-2027, with yttrium the lever that would hit fabs fastest.</div>
+    <div class="chart-box">
+      <div class="chart-title">How the US Law Phases In, and China's Yttrium Lever</div>
+      <svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">TIMELINE</text>
+<line x1="40" y1="90" x2="800" y2="90" stroke="#1a1a2e" stroke-width="1.5"/>
+<circle cx="70" cy="90" r="6" fill="#9a8a7a"/><text x="70" y="70" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">Dec 22</text><text x="70" y="112" font-size="9.5" fill="#3a4a6a" text-anchor="middle">MOFCOM vows</text><text x="70" y="125" font-size="9.5" fill="#3a4a6a" text-anchor="middle">countermeasures</text>
+<circle cx="180" cy="90" r="6" fill="#b45309"/><text x="180" y="70" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Dec 30</text><text x="180" y="112" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Advisers: start</text><text x="180" y="125" font-size="9.5" fill="#3a4a6a" text-anchor="middle">small</text>
+<circle cx="290" cy="90" r="8" fill="#c0392b"/><text x="290" y="70" font-size="10" font-weight="700" fill="#c0392b" text-anchor="middle">Jan 2, 2027</text><text x="290" y="112" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Law takes effect</text><text x="290" y="125" font-size="9.5" fill="#3a4a6a" text-anchor="middle">(unsigned)</text>
+<circle cx="410" cy="90" r="6" fill="#9a8a7a"/><text x="410" y="70" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">~Early Mar</text><text x="410" y="112" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Remote-access</text><text x="410" y="125" font-size="9.5" fill="#3a4a6a" text-anchor="middle">rules (60 days)</text>
+<circle cx="530" cy="90" r="6" fill="#b45309"/><text x="530" y="70" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">End-May</text><text x="530" y="112" font-size="9.5" fill="#3a4a6a" text-anchor="middle">MATCH ally</text><text x="530" y="125" font-size="9.5" fill="#3a4a6a" text-anchor="middle">deadline (150d)</text>
+<circle cx="650" cy="90" r="6" fill="#b45309"/><text x="650" y="70" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">End-Aug</text><text x="650" y="112" font-size="9.5" fill="#3a4a6a" text-anchor="middle">With 90-day</text><text x="650" y="125" font-size="9.5" fill="#3a4a6a" text-anchor="middle">extension</text>
+<circle cx="760" cy="90" r="6" fill="#9a8a7a"/><text x="760" y="70" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">Jan 2028</text><text x="760" y="112" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Chip-diversion</text><text x="760" y="125" font-size="9.5" fill="#3a4a6a" text-anchor="middle">tracking due</text>
+<text x="30" y="172" font-size="11" font-weight="700" fill="#5a6a8a">YTTRIUM OXIDE EXPORTS TO JAPAN (TONNES, SEPTEMBER)</text>
+<line x1="150" y1="184" x2="150" y2="250" stroke="#1a1a2e"/>
+<rect x="150" y="190" width="255" height="22" fill="#9a8a7a"/><text x="140" y="205" font-size="10.5" fill="#1a1a2e" text-anchor="end">Sept 2025</text><text x="413" y="205" font-size="10.5" font-weight="700" fill="#5a6a8a">51</text>
+<rect x="150" y="222" width="20" height="22" fill="#c0392b"/><text x="140" y="237" font-size="10.5" fill="#1a1a2e" text-anchor="end">Sept 2026</text><text x="178" y="237" font-size="10.5" font-weight="700" fill="#c0392b">4 (−92%)</text>
+<text x="470" y="172" font-size="11" font-weight="700" fill="#5a6a8a">YTTRIUM PRICE, OCTOBER (ARGUS)</text>
+<rect x="470" y="186" width="150" height="62" rx="4" fill="#fff" stroke="#c0392b"/><text x="484" y="214" font-size="18" font-weight="700" fill="#c0392b">~$1,150/kg</text><text x="484" y="236" font-size="9.5" fill="#5a6a8a">outside China</text>
+<rect x="635" y="186" width="150" height="62" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="649" y="214" font-size="18" font-weight="700" fill="#1a1a2e">~$9/kg</text><text x="649" y="236" font-size="9.5" fill="#5a6a8a">inside China</text>
+<rect x="30" y="270" width="760" height="52" rx="4" fill="#fef3e2" stroke="#b45309"/><text x="44" y="290" font-size="10" font-weight="700" fill="#b45309">OPTIONS NAMED BY ADVISERS</text><text x="44" y="308" font-size="10" fill="#1a1a2e">US farm purchases · trade measures on US medicines · findings from existing trade probes · yttrium export limits</text>
+<text x="30" y="350" font-size="10" fill="#9a8a7a">Source: Bloomberg (Dec 30, 2026); Startup Fortune; Materials Dispatch; Argus; Legal500 analysis of the Export Controls Modernization Act. Timeline dates approximate.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · RESTRAINT</div>
+        <div class="annotation-card-zh">反制措施<span class="annotation-card-en">fǎnzhì cuòshī · countermeasures</span></div>
+        <div class="annotation-card-body">Opening move sized as an early warning.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · VERDICTS</div>
+        <div class="annotation-card-zh">商务部<span class="annotation-card-en">Shāngwùbù · Ministry of Commerce</span></div>
+        <div class="annotation-card-body">Two finished chip probes still unpublished.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · SUPPLY</div>
+        <div class="annotation-card-zh">钇<span class="annotation-card-en">yǐ · yttrium</span></div>
+        <div class="annotation-card-body">Tighter licences would hit tool coatings.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 02 · AI &amp; TECH · MODELS</div>
+    <div class="story-headline">Alibaba Ships Qwen-Image-3.5 and Qwen-Audio-4 Near the Top of Global Leaderboards, and Keeps the Weights to Itself</div>
+    <div class="story-insight">
+      <p>Alibaba's Qwen (通义千问) team released Qwen-Image-3.5 and Qwen-Audio-4 on Dec 30 as API-only, closed-source (闭源) models. The image model tied third on Arena's image editing (图像编辑) board at 1,481 and jumped from 31st to 5th on Artificial Analysis, at $0.012 per 1K output against $0.04 for the old Pro model.</p>
+      <br>
+      <p>Qwen-Audio-4's speech synthesis (语音合成) model leads English rankings but sits third in Mandarin. Alibaba gave no reason for withholding weights; its AI model and app revenue run rate passed ¥30 billion ($4.5 billion) in December, mostly API calls. ModelBest (面壁智能) open-sourced MiniCPM-o 5.5 a day earlier.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Alibaba is selling its best multimodal models through its cloud instead of releasing them, which supports API revenue; whether the next flagship language model ships with weights decides how much developer goodwill it spends.</div>
+    <div class="chart-box">
+      <div class="chart-title">Qwen-Image Generations: Rank, Score and Price</div>
+      <svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="26" font-size="11" font-weight="700" fill="#5a6a8a">ARENA SINGLE-IMAGE EDIT SCORE</text>
+<line x1="150" y1="40" x2="150" y2="112" stroke="#1a1a2e"/>
+<rect x="150" y="48" width="220" height="24" fill="#9a8a7a"/><text x="140" y="65" font-size="11" fill="#1a1a2e" text-anchor="end">Qwen-Image-2.1</text><text x="378" y="65" font-size="11" font-weight="700" fill="#5a6a8a">1,363</text>
+<rect x="150" y="82" width="239" height="24" fill="#c0392b"/><text x="140" y="99" font-size="11" fill="#1a1a2e" text-anchor="end">Qwen-Image-3.5</text><text x="397" y="99" font-size="11" font-weight="700" fill="#c0392b">1,481 (tied #3)</text>
+<text x="30" y="122" font-size="9" fill="#9a8a7a">Bars start at zero; the gap is 118 points (+8.7%).</text>
+<text x="470" y="26" font-size="11" font-weight="700" fill="#5a6a8a">PRICE PER 1K OUTPUT IMAGE (USD)</text>
+<line x1="590" y1="40" x2="590" y2="112" stroke="#1a1a2e"/>
+<rect x="590" y="48" width="160" height="24" fill="#9a8a7a"/><text x="582" y="65" font-size="11" fill="#1a1a2e" text-anchor="end">3.0-Pro</text><text x="756" y="65" font-size="11" font-weight="700" fill="#5a6a8a">$0.040</text>
+<rect x="590" y="82" width="48" height="24" fill="#166534"/><text x="582" y="99" font-size="11" fill="#1a1a2e" text-anchor="end">3.5</text><text x="644" y="99" font-size="11" font-weight="700" fill="#166534">$0.012 (−70%)</text>
+<text x="30" y="160" font-size="11" font-weight="700" fill="#5a6a8a">ARTIFICIAL ANALYSIS IMAGE-EDITING RANK (LOWER = BETTER)</text>
+<line x1="60" y1="200" x2="780" y2="200" stroke="#1a1a2e" stroke-width="1.5"/>
+<text x="60" y="222" font-size="9.5" fill="#5a6a8a" text-anchor="middle">#1</text><text x="780" y="222" font-size="9.5" fill="#5a6a8a" text-anchor="middle">#31</text>
+<circle cx="780" cy="200" r="7" fill="#9a8a7a"/><text x="770" y="186" font-size="10" font-weight="700" fill="#5a6a8a" text-anchor="middle">3.0-Pro #31</text>
+<circle cx="156" cy="200" r="8" fill="#c0392b"/><text x="156" y="186" font-size="10" font-weight="700" fill="#c0392b" text-anchor="middle">3.5 #5</text>
+<line x1="745" y1="200" x2="170" y2="200" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="30" y="246" width="180" height="76" rx="4" fill="#fff" stroke="#c0392b"/><text x="44" y="272" font-size="16" font-weight="700" fill="#c0392b">0</text><text x="44" y="292" font-size="9.5" fill="#5a6a8a">open-weight releases</text><text x="44" y="305" font-size="9.5" fill="#5a6a8a">in this launch</text>
+<rect x="225" y="246" width="180" height="76" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="239" y="272" font-size="16" font-weight="700" fill="#1a1a2e">#1 / #3</text><text x="239" y="292" font-size="9.5" fill="#5a6a8a">Qwen-Audio-4 TTS rank,</text><text x="239" y="305" font-size="9.5" fill="#5a6a8a">English / Mandarin</text>
+<rect x="420" y="246" width="180" height="76" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="434" y="272" font-size="16" font-weight="700" fill="#1a1a2e">100+</text><text x="434" y="292" font-size="9.5" fill="#5a6a8a">edit rounds claimed</text><text x="434" y="305" font-size="9.5" fill="#5a6a8a">(Alibaba, unverified)</text>
+<rect x="615" y="246" width="175" height="76" rx="4" fill="#fff" stroke="#b45309"/><text x="629" y="272" font-size="16" font-weight="700" fill="#b45309">¥30B ($4.5B)</text><text x="629" y="292" font-size="9.5" fill="#5a6a8a">AI model and app</text><text x="629" y="305" font-size="9.5" fill="#5a6a8a">revenue run rate (Dec)</text>
+<text x="30" y="350" font-size="10" fill="#9a8a7a">Source: Qwen release (Dec 30, 2026); Arena; Artificial Analysis; MarkTechPost; LavX. Qwen-Image-2.1 score derived from the stated 118-point gap. USD at ¥6.66/$ (onshore spot, Dec 30, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · QUALITY</div>
+        <div class="annotation-card-zh">图像编辑<span class="annotation-card-en">túxiàng biānjí · image editing</span></div>
+        <div class="annotation-card-body">Top-four on both Arena editing boards.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · NEXT LLM</div>
+        <div class="annotation-card-zh">开源<span class="annotation-card-en">kāiyuán · open source</span></div>
+        <div class="annotation-card-body">Does the flagship text model stay open?</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · GOODWILL</div>
+        <div class="annotation-card-zh">闭源<span class="annotation-card-en">bìyuán · closed-source</span></div>
+        <div class="annotation-card-body">Developers may drift to open rivals.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 03 · FINANCE &amp; MACRO · PMI</div>
+    <div class="story-headline">December PMI Edges Up to 49.5 but Stays Below 50 for a Third Month as Output Outruns Orders and Price Gauges Slide, While Services Return to Expansion</div>
+    <div class="story-insight">
+      <p>The NBS (国家统计局) put December's manufacturing PMI (采购经理指数) at 49.5, up from 49.4. Production hit 51.2 while new orders (新订单) slipped to 49.3; output prices fell to 45.2. Small firms dropped to 47.0 and medium firms to 48.1. Services rose to 50.2 and the composite to 50.4.</p>
+      <br>
+      <p>Analysts called insufficient demand (需求不足) persistent and linked weak export orders (48.5) to rate hikes abroad. Xi Jinping's New Year address (新年贺词) put 2026 GDP near ¥148 trillion ($22.2 trillion). Nikkei's poll sees 4.4% growth in 2027.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> Output rising against falling orders and prices points to deeper factory-gate deflation and strain on small exporters in early 2027, which raises the odds of front-loaded fiscal support at the March NPC.</div>
+    <div class="chart-box">
+      <div class="chart-title">December PMI Readings Against the 50 Line</div>
+      <svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="22" font-size="11" font-weight="700" fill="#5a6a8a">DECEMBER 2026 SUB-INDEXES (DISTANCE FROM 50; 1 POINT = 40PX)</text>
+<line x1="450" y1="32" x2="450" y2="300" stroke="#1a1a2e" stroke-width="1.5"/><text x="450" y="314" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">50</text>
+<text x="250" y="314" font-size="9.5" fill="#5a6a8a" text-anchor="middle">45</text><line x1="250" y1="32" x2="250" y2="300" stroke="#e0d8d0" stroke-dasharray="3 3"/>
+<text x="650" y="314" font-size="9.5" fill="#5a6a8a" text-anchor="middle">55</text><line x1="650" y1="32" x2="650" y2="300" stroke="#e0d8d0" stroke-dasharray="3 3"/>
+<rect x="450" y="38" width="48" height="16" fill="#166534"/><text x="440" y="50" font-size="10" fill="#1a1a2e" text-anchor="end">Production</text><text x="504" y="50" font-size="10" font-weight="700" fill="#166534">51.2</text>
+<rect x="450" y="60" width="32" height="16" fill="#166534"/><text x="440" y="72" font-size="10" fill="#1a1a2e" text-anchor="end">Large firms</text><text x="488" y="72" font-size="10" font-weight="700" fill="#166534">50.8</text>
+<rect x="450" y="82" width="16" height="16" fill="#166534"/><text x="440" y="94" font-size="10" fill="#1a1a2e" text-anchor="end">Composite output</text><text x="472" y="94" font-size="10" font-weight="700" fill="#166534">50.4</text>
+<rect x="450" y="104" width="16" height="16" fill="#166534"/><text x="440" y="116" font-size="10" fill="#1a1a2e" text-anchor="end">High-tech mfg</text><text x="472" y="116" font-size="10" font-weight="700" fill="#166534">50.4</text>
+<rect x="450" y="126" width="8" height="16" fill="#166534"/><text x="440" y="138" font-size="10" fill="#1a1a2e" text-anchor="end">Services</text><text x="464" y="138" font-size="10" font-weight="700" fill="#166534">50.2</text>
+<rect x="430" y="148" width="20" height="16" fill="#b45309"/><text x="420" y="160" font-size="10" fill="#1a1a2e" text-anchor="end">Manufacturing PMI</text><text x="458" y="160" font-size="10" font-weight="700" fill="#b45309">49.5</text>
+<rect x="422" y="170" width="28" height="16" fill="#b45309"/><text x="412" y="182" font-size="10" fill="#1a1a2e" text-anchor="end">New orders</text><text x="458" y="182" font-size="10" font-weight="700" fill="#b45309">49.3</text>
+<rect x="402" y="192" width="48" height="16" fill="#b45309"/><text x="392" y="204" font-size="10" fill="#1a1a2e" text-anchor="end">Construction</text><text x="458" y="204" font-size="10" font-weight="700" fill="#b45309">48.8</text>
+<rect x="390" y="214" width="60" height="16" fill="#b45309"/><text x="380" y="226" font-size="10" fill="#1a1a2e" text-anchor="end">New export orders</text><text x="458" y="226" font-size="10" font-weight="700" fill="#b45309">48.5</text>
+<rect x="374" y="236" width="76" height="16" fill="#c0392b"/><text x="364" y="248" font-size="10" fill="#1a1a2e" text-anchor="end">Medium firms</text><text x="458" y="248" font-size="10" font-weight="700" fill="#c0392b">48.1</text>
+<rect x="334" y="258" width="116" height="16" fill="#c0392b"/><text x="324" y="270" font-size="10" fill="#1a1a2e" text-anchor="end">Input prices / small firms</text><text x="458" y="270" font-size="10" font-weight="700" fill="#c0392b">47.1 / 47.0</text>
+<rect x="258" y="280" width="192" height="16" fill="#c0392b"/><text x="248" y="292" font-size="10" fill="#1a1a2e" text-anchor="end">Output prices</text><text x="458" y="292" font-size="10" font-weight="700" fill="#c0392b">45.2</text>
+<rect x="680" y="40" width="120" height="120" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="692" y="60" font-size="9.5" font-weight="700" fill="#5a6a8a">MFG PMI TREND</text>
+<text x="692" y="84" font-size="11" fill="#1a1a2e">Oct 49.3</text><text x="692" y="104" font-size="11" fill="#1a1a2e">Nov 49.4</text><text x="692" y="124" font-size="11" font-weight="700" fill="#b45309">Dec 49.5</text><text x="692" y="148" font-size="9.5" fill="#5a6a8a">2026 avg 49.7</text>
+<rect x="680" y="172" width="120" height="70" rx="4" fill="#fff" stroke="#b45309"/><text x="692" y="196" font-size="14" font-weight="700" fill="#b45309">~¥148T</text><text x="692" y="214" font-size="9.5" fill="#5a6a8a">($22.2T) 2026 GDP,</text><text x="692" y="228" font-size="9.5" fill="#5a6a8a">per Xi address</text>
+<text x="30" y="345" font-size="10" fill="#9a8a7a">Source: NBS (Dec 31, 2026); Xinhua; Reuters; CNBC; BigGo Finance; Seoul Economic Daily. USD at ¥6.66/$ (onshore spot, Dec 30, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · SERVICES</div>
+        <div class="annotation-card-zh">非制造业<span class="annotation-card-en">fēizhìzàoyè · non-manufacturing</span></div>
+        <div class="annotation-card-body">Index back to 50.0; services 50.2.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · PRICES</div>
+        <div class="annotation-card-zh">采购经理指数<span class="annotation-card-en">cǎigòu jīnglǐ zhǐshù · purchasing managers' index</span></div>
+        <div class="annotation-card-body">December PPI due around Jan 9.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · DEMAND</div>
+        <div class="annotation-card-zh">需求不足<span class="annotation-card-en">xūqiú bùzú · insufficient demand</span></div>
+        <div class="annotation-card-body">Small firms at 47.0 and falling.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #227 · JANUARY 1, 2027 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.66/$ (ONSHORE SPOT, DEC 30, 2026)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
