@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Brief Visualized · Issue #228 · January 2, 2027</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f4f1ec; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #c0392b; padding:40px 24px 36px; margin-bottom:48px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#c0392b; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#5a6a8a; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#c0392b; color:#c0392b; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .grid-4 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai    { background:#fee2e2; color:#c0392b; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .tag-special { background:#1a1a2e; color:#e8d5b0; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red   { background:#fee2e2; color:#c0392b; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#c0392b; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #e0d8d0; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#c0392b; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a3a3a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f4ee; border-left:3px solid #c0392b; border-radius:0 4px 4px 0; font-size:12px; color:#5a4a3a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0392b; margin-bottom:14px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f4ee; border:1px solid #e0d8d0; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; }
+  .label-amber { color:#b45309; }
+  .label-red   { color:#c0392b; }
+  .annotation-card-zh   { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en   { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #e0d8d0; }
+  .footer-text { font-size:10px; color:#7a6a5a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .grid-4, .annotation-row { grid-template-columns:1fr !important; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#c0392b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x6731;&#x53CB; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#c0392b;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">中国简报 · China Brief Visualized</div>
+    <div class="masthead-title">Issue #228 · January 2, 2027</div>
+    <div class="masthead-sub">China Publishes Its Draft AI Law · BYD's 2026 Sales Go Flat as Exports Cover a Domestic Slide · Financial Countermeasures and the Digital Yuan Written Into Law</div>
+    <div class="nav-row">
+      <a class="nav-btn" href="brief.html">← BRIEF</a>
+      <a class="nav-btn" href="china-snapshot.html">SNAPSHOT</a>
+      <a class="nav-btn" href="china-ai-landscape-viz.html">LANDSCAPE</a>
+    </div>
+  </div>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · GOVERNANCE</div>
+      <div class="card-num">¥10M<span class="card-num-unit">($1.5M)</span></div>
+      <div class="card-label">Top fine in the 81-article draft AI Law, plus power to order a system shut down or destroyed</div>
+      <div class="card-delta delta-amber">Comments close Jan 29</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · AUTOS</div>
+      <div class="card-num">+0.07%<span class="card-num-unit">2026</span></div>
+      <div class="card-label">BYD full-year NEV sales of 4,605,774; overseas sales up 76.5% to 1.85 million</div>
+      <div class="card-delta delta-red">Implied China sales ~−22%</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">FINANCE &amp; MACRO · LAW</div>
+      <div class="card-num">Apr 1<span class="card-num-unit">2027</span></div>
+      <div class="card-label">Financial Law, Banking Supervision Law and PBOC Law amendment take effect, with a new blocking clause</div>
+      <div class="card-delta delta-amber">Implementing rules unwritten</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 01 · AI &amp; TECH · GOVERNANCE</div>
+    <div class="story-headline">China Publishes Its Draft AI Law: Fines Top Out at ¥10 Million ($1.5 Million), Regulators Could Order a Model Destroyed, and Article 71 Lets Beijing Answer Foreign AI Curbs</div>
+    <div class="story-insight">
+      <p>The NPC Standing Committee (全国人大常委会) released the draft AI Law (人工智能法) on Dec 31 for public comment (征求意见) until Jan 29. It targets "extreme risks", starting with loss-of-control risk (失控风险). Fines climb from ¥500,000 ($75,000) to ¥2–10 million ($300,000–$1.5 million) in serious cases, with up to ¥1 million ($150,000) for managers and possible shutdown or destruction of a system.</p>
+      <br>
+      <p>Critical AI (关键人工智能) has the heaviest duties but no named models or compute threshold. Open-source (开源) developers who disclose risks get a liability safe harbour. Article 71 allows Beijing to block countries that impose discriminatory limits on Chinese AI; there is no copyright exemption for training.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> The fines are small for large labs, so their exposure depends on which models regulators designate as critical AI; the open-source safe harbour supports the open-weight strategy that DeepSeek and Qwen used to win global users.</div>
+    <div class="chart-box">
+      <div class="chart-title">The Draft AI Law's Penalty Ladder and Legislative Calendar</div>
+      <svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="24" font-size="11" font-weight="700" fill="#5a6a8a">MAXIMUM FINES (¥ MILLION; BARS TO SCALE, 1 = 50PX)</text>
+<line x1="230" y1="36" x2="230" y2="176" stroke="#1a1a2e"/>
+<rect x="230" y="44" width="25" height="24" fill="#9a8a7a"/><text x="220" y="61" font-size="10.5" fill="#1a1a2e" text-anchor="end">Refuses to fix / serious</text><text x="263" y="61" font-size="10.5" font-weight="700" fill="#5a6a8a">¥0.5M ($75,000)</text>
+<rect x="230" y="78" width="50" height="24" fill="#b45309"/><text x="220" y="95" font-size="10.5" fill="#1a1a2e" text-anchor="end">Responsible managers</text><text x="288" y="95" font-size="10.5" font-weight="700" fill="#b45309">¥1M ($150,000)</text>
+<rect x="230" y="112" width="100" height="24" fill="#c0392b" opacity="0.55"/><text x="220" y="129" font-size="10.5" fill="#1a1a2e" text-anchor="end">Art. 75 floor, very serious</text><text x="338" y="129" font-size="10.5" font-weight="700" fill="#c0392b">¥2M ($300,000)</text>
+<rect x="230" y="146" width="500" height="24" fill="#c0392b"/><text x="220" y="163" font-size="10.5" fill="#1a1a2e" text-anchor="end">Art. 75 ceiling</text><text x="722" y="163" font-size="10.5" font-weight="700" fill="#fff" text-anchor="end">¥10M ($1.5M) + shutdown or destruction</text>
+<text x="30" y="210" font-size="11" font-weight="700" fill="#5a6a8a">CALENDAR</text>
+<line x1="50" y1="256" x2="790" y2="256" stroke="#1a1a2e" stroke-width="1.5"/>
+<circle cx="80" cy="256" r="6" fill="#9a8a7a"/><text x="80" y="238" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">Dec 28</text><text x="80" y="278" font-size="9.5" fill="#3a4a6a" text-anchor="middle">First reading</text>
+<circle cx="230" cy="256" r="8" fill="#c0392b"/><text x="230" y="238" font-size="10" font-weight="700" fill="#c0392b" text-anchor="middle">Dec 31</text><text x="230" y="278" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Full text published</text>
+<circle cx="330" cy="256" r="6" fill="#b45309"/><text x="330" y="238" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Jan 2</text><text x="330" y="278" font-size="9.5" fill="#3a4a6a" text-anchor="middle">US chip law in force</text>
+<circle cx="530" cy="256" r="6" fill="#b45309"/><text x="530" y="238" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Jan 29</text><text x="530" y="278" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Comment period closes</text>
+<circle cx="740" cy="256" r="6" fill="#9a8a7a"/><text x="740" y="238" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">Mar 5</text><text x="740" y="278" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Full NPC session opens</text>
+<rect x="30" y="296" width="760" height="30" rx="4" fill="#fef3e2" stroke="#b45309"/><text x="44" y="316" font-size="10" fill="#1a1a2e">81 articles · 6 chapters · critical AI: no named models, no compute threshold · Art. 71 countermeasures · open-source safe harbour</text>
+<text x="30" y="350" font-size="10" fill="#9a8a7a">Source: Draft AI Law text via NPC Observer (Dec 31, 2026); The Next Web; Archynewsy; Bloomberg; AP. USD at ¥6.67/$ (onshore spot, week of Dec 28, 2026).</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · OPEN MODELS</div>
+        <div class="annotation-card-zh">开源<span class="annotation-card-en">kāiyuán · open source</span></div>
+        <div class="annotation-card-body">Liability safe harbour if risks are disclosed.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · DESIGNATION</div>
+        <div class="annotation-card-zh">关键人工智能<span class="annotation-card-en">guānjiàn réngōng zhìnéng · critical AI</span></div>
+        <div class="annotation-card-body">Which models make the first list.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · SHUTDOWN</div>
+        <div class="annotation-card-zh">失控风险<span class="annotation-card-en">shīkòng fēngxiǎn · loss-of-control risk</span></div>
+        <div class="annotation-card-body">Regulators could order a system destroyed.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 02 · AI &amp; TECH · AUTOS</div>
+    <div class="story-headline">BYD Sold 4.6 Million Cars in 2026, Just 3,338 More Than in 2025, as 1.85 Million Overseas Sales Covered a Domestic Drop of About a Fifth</div>
+    <div class="story-insight">
+      <p>BYD (比亚迪) sold 4,605,774 new energy vehicles (新能源汽车) in 2026, up 0.07%, its weakest growth in six years. December rose 15.1% to 483,860. Overseas sales (海外销量) jumped 76.5% to 1,852,552, about 550,000 above target, leaving implied domestic sales near 2.75 million, down about 22%.</p>
+      <br>
+      <p>Leapmotor (零跑汽车) passed 1 million, up 68.2%, and Geely grew 3% to over 3.1 million. BYD's export growth slowed from 150.7% to 76.5%. The figures came from an executive's post before the formal filing and carry no battery-electric versus plug-in hybrid split.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> All of BYD's growth now comes from going overseas (出海), so its volumes track foreign tariff decisions while it loses domestic share to faster-growing rivals.</div>
+    <div class="chart-box">
+      <div class="chart-title">BYD's Sales Mix Shifted Abroad, and Rivals Outgrew It</div>
+      <svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="24" font-size="11" font-weight="700" fill="#5a6a8a">BYD SALES BY MARKET (MILLION UNITS; BAR = 4.6M)</text>
+<line x1="90" y1="36" x2="90" y2="120" stroke="#1a1a2e"/>
+<rect x="90" y="44" width="463" height="28" fill="#9a8a7a"/><rect x="553" y="44" width="137" height="28" fill="#166534"/>
+<text x="80" y="63" font-size="11" fill="#1a1a2e" text-anchor="end">2025</text><text x="100" y="63" font-size="10.5" font-weight="700" fill="#fff">China ~3.55M</text><text x="563" y="63" font-size="10.5" font-weight="700" fill="#fff">Abroad ~1.05M</text><text x="698" y="63" font-size="10.5" font-weight="700" fill="#5a6a8a">4.60M</text>
+<rect x="90" y="82" width="359" height="28" fill="#c0392b"/><rect x="449" y="82" width="241" height="28" fill="#166534"/>
+<text x="80" y="101" font-size="11" fill="#1a1a2e" text-anchor="end">2026</text><text x="100" y="101" font-size="10.5" font-weight="700" fill="#fff">China ~2.75M (−22%)</text><text x="459" y="101" font-size="10.5" font-weight="700" fill="#fff">Abroad 1.85M (+76.5%)</text><text x="698" y="101" font-size="10.5" font-weight="700" fill="#5a6a8a">4.61M</text>
+<text x="30" y="134" font-size="9" fill="#9a8a7a">China figures derived by subtraction (EVXL); 2025 overseas backed out from the 76.5% growth rate.</text>
+<text x="30" y="170" font-size="11" font-weight="700" fill="#5a6a8a">2026 FULL-YEAR GROWTH (%; 1 POINT = 4PX)</text>
+<line x1="150" y1="180" x2="150" y2="320" stroke="#1a1a2e"/>
+<rect x="150" y="186" width="273" height="18" fill="#166534"/><text x="140" y="199" font-size="10.5" fill="#1a1a2e" text-anchor="end">Leapmotor</text><text x="431" y="199" font-size="10.5" font-weight="700" fill="#166534">+68.2% (1,003,337)</text>
+<rect x="150" y="208" width="96" height="18" fill="#166534"/><text x="140" y="221" font-size="10.5" fill="#1a1a2e" text-anchor="end">NIO</text><text x="254" y="221" font-size="10.5" font-weight="700" fill="#166534">+24.1% (404,451)</text>
+<rect x="150" y="230" width="24" height="18" fill="#b45309"/><text x="140" y="243" font-size="10.5" fill="#1a1a2e" text-anchor="end">XPeng</text><text x="182" y="243" font-size="10.5" font-weight="700" fill="#b45309">+5.9% (454,897)</text>
+<rect x="150" y="252" width="12" height="18" fill="#b45309"/><text x="140" y="265" font-size="10.5" fill="#1a1a2e" text-anchor="end">Geely</text><text x="170" y="265" font-size="10.5" font-weight="700" fill="#b45309">+3% (3.1M+)</text>
+<rect x="150" y="274" width="3" height="18" fill="#9a8a7a"/><text x="140" y="287" font-size="10.5" fill="#1a1a2e" text-anchor="end">Li Auto</text><text x="161" y="287" font-size="10.5" font-weight="700" fill="#5a6a8a">+0.7% (409,264)</text>
+<rect x="150" y="296" width="2" height="18" fill="#c0392b"/><text x="140" y="309" font-size="10.5" fill="#1a1a2e" text-anchor="end">BYD</text><text x="160" y="309" font-size="10.5" font-weight="700" fill="#c0392b">+0.07% (4,605,774)</text>
+<rect x="600" y="186" width="190" height="60" rx="4" fill="#fff" stroke="#b45309"/><text x="614" y="210" font-size="15" font-weight="700" fill="#b45309">150.7% → 76.5%</text><text x="614" y="230" font-size="9.5" fill="#5a6a8a">BYD overseas growth, 2025 → 2026</text>
+<rect x="600" y="256" width="190" height="60" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="614" y="280" font-size="15" font-weight="700" fill="#1a1a2e">483,860</text><text x="614" y="300" font-size="9.5" fill="#5a6a8a">December, +15.1% y/y, −3.3% m/m</text>
+<text x="30" y="345" font-size="10" fill="#9a8a7a">Source: BYD via CnEVPost (Jan 1, 2027); Reuters; EVXL; The EV Report. BYD counts NEV sales incl. plug-in hybrids and commercial vehicles; peers report deliveries.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · EXPORTS</div>
+        <div class="annotation-card-zh">海外销量<span class="annotation-card-en">hǎiwài xiāoliàng · overseas sales</span></div>
+        <div class="annotation-card-body">1.85M, about 550,000 above target.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · FILING</div>
+        <div class="annotation-card-zh">新能源汽车<span class="annotation-card-en">xīn néngyuán qìchē · new energy vehicle</span></div>
+        <div class="annotation-card-body">BEV vs plug-in split still missing.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · SHARE LOSS</div>
+        <div class="annotation-card-zh">零跑汽车<span class="annotation-card-en">Língpǎo Qìchē · Leapmotor</span></div>
+        <div class="annotation-card-body">Rival up 68% as BYD China falls.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 03 · FINANCE &amp; MACRO · LAW</div>
+    <div class="story-headline">China Passes Its Financial Law and Rewrites the PBOC Law to Make the Digital Yuan Legal Tender and Authorise Countermeasures Against Foreign Financial Sanctions</div>
+    <div class="story-insight">
+      <p>On Dec 31 the NPC Standing Committee passed the Financial Law (金融法, 98 articles), a revised Banking Supervision Law and a PBOC Law (中国人民银行法) amendment, all effective Apr 1. Overseas firms will need approval to offer financial services in China unless the state provides otherwise.</p>
+      <br>
+      <p>The PBOC amendment authorises blocking (阻断) or countermeasures against parties that suppress China in currency, FX or payments, defines the digital yuan (数字人民币) as legal tender (法定货币), and adds macroprudential management (宏观审慎管理) as a second policy pillar. No procedure or penalty amounts are set.</p>
+    </div>
+    <div class="story-takeaway"><strong>Key signal:</strong> From April 1 a global bank that enforces US sanctions on a Chinese client can face a legal countermeasure in China, and the implementing rules will set how large that exposure is.</div>
+    <div class="chart-box">
+      <div class="chart-title">Three Laws Passed Dec 31, and Beijing's Growing Countermeasure Toolkit</div>
+      <svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="24" font-size="11" font-weight="700" fill="#5a6a8a">PASSED DEC 31, 2026 · ALL EFFECTIVE APRIL 1, 2027</text>
+<rect x="30" y="36" width="240" height="118" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="44" y="60" font-size="13" font-weight="700" fill="#1a1a2e">Financial Law</text><text x="44" y="78" font-size="10" fill="#5a6a8a">98 articles · 11 chapters</text><text x="44" y="100" font-size="9.5" fill="#3a4a6a">Suitability, no misleading sales</text><text x="44" y="116" font-size="9.5" fill="#3a4a6a">Overseas firms need approval</text><text x="44" y="132" font-size="9.5" fill="#3a4a6a">Liability for offshore harm</text>
+<rect x="290" y="36" width="240" height="118" rx="4" fill="#fff" stroke="#e0d8d0"/><text x="304" y="60" font-size="13" font-weight="700" fill="#1a1a2e">Banking Supervision Law</text><text x="304" y="78" font-size="10" fill="#5a6a8a">Revision</text><text x="304" y="100" font-size="9.5" fill="#3a4a6a">Major shareholders, controllers</text><text x="304" y="116" font-size="9.5" fill="#3a4a6a">Digital banking rules</text><text x="304" y="132" font-size="9.5" fill="#3a4a6a">Ban on forced bundling</text>
+<rect x="550" y="36" width="240" height="118" rx="4" fill="#fff" stroke="#c0392b" stroke-width="1.5"/><text x="564" y="60" font-size="13" font-weight="700" fill="#c0392b">PBOC Law amendment</text><text x="564" y="78" font-size="10" fill="#5a6a8a">New powers</text><text x="564" y="100" font-size="9.5" fill="#3a4a6a">Blocking / countermeasures clause</text><text x="564" y="116" font-size="9.5" fill="#3a4a6a">Digital yuan as legal tender</text><text x="564" y="132" font-size="9.5" fill="#3a4a6a">Macroprudential second pillar</text>
+<text x="30" y="190" font-size="11" font-weight="700" fill="#5a6a8a">CHINA'S LEGAL COUNTERMEASURE TOOLS</text>
+<line x1="60" y1="240" x2="780" y2="240" stroke="#1a1a2e" stroke-width="1.5"/>
+<circle cx="90" cy="240" r="6" fill="#9a8a7a"/><text x="90" y="222" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">2020</text><text x="90" y="262" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Unreliable</text><text x="90" y="275" font-size="9.5" fill="#3a4a6a" text-anchor="middle">entity list</text>
+<circle cx="250" cy="240" r="6" fill="#9a8a7a"/><text x="250" y="222" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">Dec 2020</text><text x="250" y="262" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Export Control</text><text x="250" y="275" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Law</text>
+<circle cx="410" cy="240" r="6" fill="#9a8a7a"/><text x="410" y="222" font-size="10" font-weight="700" fill="#1a1a2e" text-anchor="middle">Jun 2021</text><text x="410" y="262" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Anti-Foreign</text><text x="410" y="275" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Sanctions Law</text>
+<circle cx="580" cy="240" r="8" fill="#c0392b"/><text x="580" y="222" font-size="10" font-weight="700" fill="#c0392b" text-anchor="middle">Dec 31, 2026</text><text x="580" y="262" font-size="9.5" fill="#3a4a6a" text-anchor="middle">PBOC Law: currency,</text><text x="580" y="275" font-size="9.5" fill="#3a4a6a" text-anchor="middle">FX, payments</text>
+<circle cx="740" cy="240" r="7" fill="#b45309"/><text x="740" y="222" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Draft</text><text x="740" y="262" font-size="9.5" fill="#3a4a6a" text-anchor="middle">AI Law</text><text x="740" y="275" font-size="9.5" fill="#3a4a6a" text-anchor="middle">Article 71</text>
+<rect x="30" y="294" width="760" height="30" rx="4" fill="#fef3e2" stroke="#b45309"/><text x="44" y="314" font-size="10" fill="#1a1a2e">Not yet set: procedure, penalty amounts, implementing rules from the PBOC and SAFE · Next: full NPC session opens March 5, 2027</text>
+<text x="30" y="350" font-size="10" fill="#9a8a7a">Source: Xinhua via Investing.com; Bloomberg; Asia Daily; Beijing News (Dec 31, 2026); PBOC statement. Earlier tool dates from public record.</text>
+</svg>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL · E-CNY</div>
+        <div class="annotation-card-zh">法定货币<span class="annotation-card-en">fǎdìng huòbì · legal tender</span></div>
+        <div class="annotation-card-body">Digital yuan gets cash's legal status.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH · RULES</div>
+        <div class="annotation-card-zh">中国人民银行法<span class="annotation-card-en">Zhōngguó Rénmín Yínháng Fǎ · PBOC Law</span></div>
+        <div class="annotation-card-body">Implementing rules due before April 1.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK · CONFLICT</div>
+        <div class="annotation-card-zh">阻断<span class="annotation-card-en">zǔduàn · blocking</span></div>
+        <div class="annotation-card-body">Banks caught between US and Chinese law.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">CHINA BRIEF · ISSUE #228 · JANUARY 2, 2027 · NOT INVESTMENT ADVICE · DATA FROM PUBLIC REPORTING · USD AT ¥6.67/$ (ONSHORE SPOT, WEEK OF DEC 28, 2026)</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
