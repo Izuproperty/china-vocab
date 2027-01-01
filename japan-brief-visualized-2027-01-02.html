@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本速報 Japan Brief Visualized · Issue #217 · Saturday, January 2, 2027</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f2f4f7; font-family:'Inter',sans-serif; color:#1a1a2e; line-height:1.6; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px 40px; }
+  .masthead-band { background:#1a1a2e; border-bottom:4px solid #3730a3; padding:40px 24px 36px; }
+  .masthead { text-align:center; max-width:900px; margin:0 auto; }
+  .masthead-eyebrow { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#818cf8; margin-bottom:12px; }
+  .masthead-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:#fff; line-height:1.2; }
+  .masthead-sub { font-size:13px; color:#8a9bb5; margin-top:10px; }
+  .nav-row { display:flex; justify-content:center; gap:16px; margin-top:16px; margin-bottom:40px; flex-wrap:wrap; }
+  .nav-btn { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:3px; text-decoration:none; border:1px solid #2a2a4e; color:#8a9bb5; }
+  .nav-btn:hover { border-color:#818cf8; color:#818cf8; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:32px; }
+  .card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:24px; }
+  .card-tag { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 8px; border-radius:2px; display:inline-block; margin-bottom:12px; }
+  .tag-ai { background:#e0e7ff; color:#3730a3; }
+  .tag-semi { background:#fce7f3; color:#be185d; }
+  .tag-robotics { background:#e0f7fa; color:#0e7490; }
+  .tag-macro { background:#fef3e2; color:#b45309; }
+  .card-num { font-size:36px; font-weight:700; color:#1a1a2e; line-height:1; }
+  .card-num-unit { font-size:14px; font-weight:400; color:#5a6a8a; margin-left:4px; }
+  .card-label { font-size:11px; color:#5a6a8a; margin-top:6px; line-height:1.4; }
+  .card-delta { font-size:11px; font-weight:600; margin-top:8px; padding:4px 8px; border-radius:3px; display:inline-block; }
+  .delta-red { background:#fee2e2; color:#b91c1c; }
+  .delta-amber { background:#fef3e2; color:#b45309; }
+  .delta-green { background:#dcfce7; color:#166534; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#3730a3; margin-bottom:20px; }
+  .story-card { background:#fff; border:1px solid #dde0ec; border-radius:8px; padding:28px; margin-bottom:24px; }
+  .story-num { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#3730a3; }
+  .story-headline { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#1a1a2e; line-height:1.3; margin:8px 0; }
+  .story-insight { font-size:13px; color:#3a4a6a; line-height:1.7; }
+  .story-takeaway { margin-top:14px; padding:10px 14px; background:#f8f9fc; border-left:3px solid #3730a3; border-radius:0 4px 4px 0; font-size:12px; color:#3a4a6a; line-height:1.6; }
+  .story-takeaway strong { color:#1a1a2e; }
+  .chart-box { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:20px; margin:16px 0; }
+  .chart-title { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3730a3; margin-bottom:14px; }
+  .chart-note { font-size:10px; color:#5a6a8a; margin-top:8px; }
+  .annotation-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px; }
+  .annotation-card { background:#f8f9fc; border:1px solid #dde0ec; border-radius:6px; padding:14px; }
+  .annotation-card-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .label-green { color:#166534; } .label-amber { color:#b45309; } .label-red { color:#b91c1c; }
+  .annotation-card-ja { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:4px; }
+  .annotation-card-en { font-size:10px; font-weight:400; color:#777; display:block; margin-top:1px; }
+  .annotation-card-body { font-size:11.5px; color:#3a4a6a; line-height:1.5; }
+  .footer { text-align:center; margin-top:48px; padding-top:24px; border-top:1px solid #dde0ec; }
+  .footer-text { font-size:10px; color:#5a6a8a; letter-spacing:1px; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family:'Inter',sans-serif; }
+  @media (max-width:700px) { .grid-3, .annotation-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="_gate" style="position:fixed;inset:0;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;z-index:99999;"><div style="text-align:center;padding:48px 40px;"><div style="color:#818cf8;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;">&#x53CB;&#x9054; &middot; Private Access</div><div style="color:#e8d5b0;font-size:20px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">Enter Password</div><input type="password" id="_pw" placeholder="password" style="background:#2a2a4e;border:1px solid #3a3a6e;border-radius:4px;color:#e8d5b0;font-size:15px;padding:11px 18px;width:240px;outline:none;text-align:center;letter-spacing:3px;display:block;margin:0 auto;" onkeydown="if(event.key==='Enter')_u()"><button onclick="_u()" style="display:block;margin:12px auto 0;background:#818cf8;border:none;border-radius:4px;color:#fff;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:2px;padding:10px 28px;text-transform:uppercase;">Enter &#x2192;</button><div id="_e" style="color:#e74c3c;font-size:11px;letter-spacing:1px;margin-top:12px;min-height:16px;"></div></div></div>
+<div class="masthead-band">
+  <div class="masthead">
+    <div class="masthead-eyebrow">日本速報 · Japan Brief Visualized</div>
+    <div class="masthead-title">Issue #217 · January 2, 2027</div>
+    <div class="masthead-sub">SB Energy's IPO Pause · China's Gallium Fines · Week Ahead</div>
+  </div>
+</div>
+<div class="nav-row">
+  <a class="nav-btn" href="japan-brief.html">BRIEF</a>
+  <a class="nav-btn" href="japan-snapshot.html">SNAPSHOT</a>
+  <a class="nav-btn" href="japan-ai-landscape-viz.html">LANDSCAPE</a>
+</div>
+<div class="page">
+  <div class="section-title">At a Glance</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag tag-ai">AI &amp; TECH · SOFTBANK</div>
+      <div class="card-num">176<span class="card-num-unit">$bn</span></div>
+      <div class="card-label">SB Energy's data center funding need, mostly upfront</div>
+      <div class="card-delta delta-red">IPO paused; about 90% debt planned</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-semi">SEMIS · GALLIUM</div>
+      <div class="card-num">445<span class="card-num-unit">m yuan</span></div>
+      <div class="card-label">Fine on Shin-Etsu's Changting unit, a record under China's law</div>
+      <div class="card-delta delta-red">Rare earths to Japan -45% Jan-Nov</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-macro">MACRO · WEEK AHEAD</div>
+      <div class="card-num">1<span class="card-num-unit">%</span></div>
+      <div class="card-label">Consumption tax on food from April, down from 8%</div>
+      <div class="card-delta delta-amber">BOJ regional report Thu Jan 7</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:8px;">Story Analysis</div>
+
+  <div class="story-card">
+    <div class="story-num">STORY 1 · AI &amp; TECH</div>
+    <div class="story-headline">SoftBank Pauses SB Energy's IPO, Leaving Its $500 Billion Ohio AI Campus to Lean on Debt and a Conditional Nvidia Backstop</div>
+    <div class="story-insight"><p>ソフトバンクグループ (Sofutobanku Gurūpu, SoftBank Group, TSE: 9984) has put on hold the Nasdaq listing of SB Energy, the US subsidiary building the PORTS-Pike Technology Campus in Piketon, Ohio, Bloomberg reported on December 25, citing people familiar with the matter. SB Energy filed publicly for its 新規株式公開 (shinki kabushiki kōkai, initial public offering) on September 1 and amended the filing twice. The Information reported it aimed to raise $5 billion to $7 billion at a valuation of $50 billion to $60 billion, and Bloomberg put the $50 billion figure at about 230 times SB Energy's 2025 revenue. SoftBank declined to comment. An SB Energy executive said the company still plans to list when markets improve. SoftBank shares fell 3.7% that morning in Tokyo and are down almost half from their June peak.</p>
+        <br>
+<p>The Ohio campus is planned as 17 データセンター (dēta sentā, data center) buildings totaling 8 gigawatts, and OpenAI has signed a 20-year lease for it worth $430 billion. SB Energy needs about $176 billion for its data centers, most of it before the first rent arrives, and plans to fund the Ohio buildings with roughly 90% debt. The IPO was meant to supply part of the equity. Nvidia's 信用補完 (shin'yō hokan, credit backstop) of up to $105 billion covers about 4.25 gigawatts, and it applies only once SB Energy has financed and built the power and building infrastructure. The S-1 warns that termination of key contracts and the required repayments "may lead to our insolvency." The environmental assessment and wetlands permit decision has slipped 37 days to January 29, and Son's team is studying extra capacity in Malaysia in case Ohio falls years behind.</p>
+        <br>
+<p>The pause puts the funding gap back on SoftBank's own balance sheet. Its finance costs more than doubled year on year last quarter, and the cost of insuring its five-year debt against default has reached the highest since 2009. SoftBank owns about 13% of OpenAI after a $30 billion follow-on paid for largely with an Arm-backed margin loan (Issue #188), so OpenAI is both its largest asset and the tenant underwriting Ohio. With no public equity coming, SoftBank has two choices: put more of its own capital into SB Energy, or build more slowly. Both tie its 資金調達 (shikin chōtatsu, fundraising) more closely to OpenAI's ability to pay rent.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The IPO was the cheapest source of the equity slice for Ohio, and pausing it moves that burden onto SoftBank Group, whose default-insurance cost is at a 17-year high. Watch the January 29 permit decision and any parent funding for SB Energy. Another permit delay or a large SoftBank injection would likely widen the discount at which SoftBank trades to its net asset value.</div>
+    <div class="chart-box">
+      <div class="chart-title">SB Energy's Ohio financing: what is committed and what is not ($ billion)</div>
+<svg viewBox="0 0 860 218" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">PORTS-PIKE CAMPUS, PIKETON, OHIO</text>
+<line x1="220" y1="30" x2="220" y2="190" stroke="#c7cbe0" stroke-width="1.5"/>
+<text x="20" y="52" font-size="11.5" fill="#1a1a2e">OpenAI 20-year lease</text><rect x="220" y="36" width="559" height="24" fill="#3730a3" rx="3"/><text x="787" y="52" font-size="11.5" font-weight="700" fill="#1a1a2e">$430bn</text>
+<text x="20" y="90" font-size="11.5" fill="#1a1a2e">Data center funding need</text><rect x="220" y="74" width="229" height="24" fill="#be185d" rx="3"/><text x="457" y="90" font-size="11.5" font-weight="700" fill="#1a1a2e">$176bn</text>
+<text x="20" y="128" font-size="11.5" fill="#1a1a2e">Nvidia backstop (max)</text><rect x="220" y="112" width="136" height="24" fill="#94a3b8" rx="3"/><text x="364" y="128" font-size="11.5" font-weight="700" fill="#1a1a2e">$105bn</text>
+<text x="20" y="166" font-size="11.5" fill="#1a1a2e">Paused IPO (top of range)</text><rect x="220" y="150" width="9" height="24" fill="#b45309" rx="3"/><text x="237" y="166" font-size="11.5" font-weight="700" fill="#1a1a2e">$7bn</text>
+<text x="20" y="206" font-size="10.5" fill="#5a6a8a">Plan: about 90% debt on Ohio buildings. Backstop covers 4.25 of 8 GW. SoftBank 5-yr CDS at highest since 2009.</text></svg>
+      <div class="chart-note">Source: Bloomberg (Dec 25, 2026); SB Energy S-1; The Information. IPO bar is the top of the reported $5-7bn range. Nvidia backstop is a maximum and conditional on SB Energy financing and completing infrastructure.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">新規株式公開<span class="annotation-card-en">IPO</span></div>
+        <div class="annotation-card-body">$5-7bn raise at $50-60bn valuation shelved.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">許認可<span class="annotation-card-en">permits</span></div>
+        <div class="annotation-card-body">Wetlands permit decision slipped to Jan 29.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">信用補完<span class="annotation-card-en">backstop</span></div>
+        <div class="annotation-card-body">Nvidia's $105bn applies only after the build is funded.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 2 · SEMICONDUCTORS</div>
+    <div class="story-headline">China Fines a Shin-Etsu Chemical Unit 445 Million Yuan Over Unlicensed Gallium Exports, the Largest Penalty Yet Under Its Export Control Law</div>
+    <div class="story-insight"><p>China's Ministry of Commerce said on December 23 that it had fined two Japanese-owned companies in China a combined 518.55 million yuan, about $77 million, for exporting large quantities of ガリウム (gariumu, gallium) without licenses. Shin-Etsu (Changting) Technology, a Fujian unit wholly owned by 信越化学工業 (Shin-Etsu Kagaku Kōgyō, Shin-Etsu Chemical, TSE: 4063), was fined about 445 million yuan ($66 million). Bloomberg said that is the largest publicly disclosed penalty under China's 2020 輸出管理法 (yushutsu kanri hō, Export Control Law). Ganzhou Santoku Rare Earth Industries, a Jiangxi joint venture majority-owned by Santoku Corp. with China Minmetals, was fined 73.55 million yuan. Both companies make alloys for rare-earth magnets. The ministry opened the cases in June and July, confiscated the illegal gains and said the penalties would not affect normal trade with Japan. Shin-Etsu said it was examining the notice and would not comment.</p>
+        <br>
+<p>Gallium goes into compound semiconductors such as gallium nitride power chips and into radar, and China refines nearly all of the world's supply. Beijing has required export licenses for it since August 2023. The fines arrive as China keeps squeezing mineral supply to Japan after Prime Minister Sanae Takaichi's November 2025 remarks on Taiwan. Nikkei trade data cited by Asia Times show China's shipments of seven レアアース (rea āsu, rare earths) to Japan fell 45% year on year from January through November 2026, with yttrium down 98% and terbium close to zero. Yttrium coats parts inside chipmaking equipment, so the shortage reaches Japan's tool makers as well as its magnet and motor makers.</p>
+        <br>
+<p>Tokyo's response will take years to pay off. On December 25 the Cabinet approved a five-year plan of about ¥370.2 billion ($2.3 billion) to develop rare-earth mud on the seabed around 南鳥島 (Minamitorishima, Minamitori Island), about 1,900 km southeast of Tokyo. Full-scale test mining starts in February 2027 and commercial production is targeted for fiscal 2031. Only ¥20.52 billion of the total sits in the FY2027 budget, and the Cabinet Office has said it will not publish profitability findings. Until then, supply from Lynas in Australia and Caremag in France has to cover the gap. For Shin-Etsu the fine is small next to its annual profit. The lasting cost falls on operations, because every Japanese-owned processor in China now has to expect Beijing to check each shipment of a controlled metal.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> The record fine shows Beijing will enforce mineral licensing one Japanese company at a time, and Minamitorishima cannot deliver anything before fiscal 2031. Watch whether METI raises the case with Beijing and whether Shin-Etsu's Changting magnet-alloy output slows. A wider round of fines on Japanese-owned processors would raise costs for magnet and chip-tool supply chains through 2027.</div>
+    <div class="chart-box">
+      <div class="chart-title">China's critical-mineral shipments to Japan, Jan-Nov 2026 (% change y/y)</div>
+<svg viewBox="0 0 860 286" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">RARE EARTHS (PINK) AND OTHER CRITICAL MINERALS (GREY)</text>
+<line x1="180" y1="28" x2="180" y2="256" stroke="#c7cbe0" stroke-width="1.5"/>
+<text x="20" y="50" font-size="11.5" fill="#1a1a2e">Seven rare earths</text><rect x="180" y="34" width="234" height="24" fill="#be185d" rx="3"/><text x="422" y="50" font-size="11.5" font-weight="700" fill="#1a1a2e">-45%</text>
+<text x="20" y="87" font-size="11.5" fill="#1a1a2e">Yttrium</text><rect x="180" y="71" width="510" height="24" fill="#be185d" rx="3"/><text x="698" y="87" font-size="11.5" font-weight="700" fill="#1a1a2e">-98%</text>
+<text x="20" y="124" font-size="11.5" fill="#1a1a2e">Terbium</text><rect x="180" y="108" width="520" height="24" fill="#be185d" rx="3"/><text x="708" y="124" font-size="11.5" font-weight="700" fill="#1a1a2e">near zero</text>
+<text x="20" y="161" font-size="11.5" fill="#1a1a2e">Tungsten</text><rect x="180" y="145" width="364" height="24" fill="#94a3b8" rx="3"/><text x="552" y="161" font-size="11.5" font-weight="700" fill="#1a1a2e">-70%</text>
+<text x="20" y="198" font-size="11.5" fill="#1a1a2e">Bismuth</text><rect x="180" y="182" width="312" height="24" fill="#94a3b8" rx="3"/><text x="500" y="198" font-size="11.5" font-weight="700" fill="#1a1a2e">-60%</text>
+<text x="20" y="235" font-size="11.5" fill="#1a1a2e">Molybdenum</text><rect x="180" y="219" width="520" height="24" fill="#94a3b8" rx="3"/><text x="708" y="235" font-size="11.5" font-weight="700" fill="#1a1a2e">to zero</text>
+<text x="20" y="274" font-size="10.5" fill="#5a6a8a">Dec 23: MOFCOM fines Shin-Etsu (Changting) 445m yuan and Ganzhou Santoku 73.55m yuan. Dec 25: ¥370.2bn Minamitorishima plan, output FY2031.</text></svg>
+      <div class="chart-note">Source: Nikkei trade data cited by Asia Times (Jan 1, 2027). Terbium reported as falling to almost zero and molybdenum to zero; both shown as about -100%.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">輸出管理法<span class="annotation-card-en">Export Control Law</span></div>
+        <div class="annotation-card-body">Largest disclosed fine under China's 2020 law.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">経済産業省<span class="annotation-card-en">METI</span></div>
+        <div class="annotation-card-body">Whether Tokyo takes the case up with Beijing.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">イットリウム<span class="annotation-card-en">yttrium</span></div>
+        <div class="annotation-card-body">Shipments down 98%, hitting chip-tool coatings.</div>
+      </div>
+    </div>
+  </div>
+  <div class="story-card">
+    <div class="story-num">STORY 3 · MACRO</div>
+    <div class="story-headline">Week Ahead: Takaichi Opens 2027 Promising Growth Through Fiscal Spending, and Tokyo Reopens Monday With the BOJ's Regional Report Due Thursday</div>
+    <div class="story-insight"><p>Prime Minister 高市早苗 (Takaichi Sanae) released her 年頭所感 (nentō shokan, New Year's reflection) on January 1 and put the economy first for 2027, which she called the first year of 責任ある積極財政 (sekinin aru sekkyoku zaisei, responsible and proactive public finances). She pledged to drive growth through fiscal spending and said the economy's momentum was becoming palpable, in Bloomberg's translation. She pointed to two measures that start in April: the consumption tax on food and drinks falls from 8% to 1% for two years, and a new benefit for working households begins. The FY2027 budget approved on December 25 totals a record ¥151.7 trillion with ¥39.5 trillion of new bonds (Issue #208), and Kyodo reported it carries a multi-year ¥13.1 trillion investment framework aimed at chips, AI and critical minerals.</p>
+        <br>
+<p>Tokyo reopens with the 大発会 (daihakkai, first trading session of the year) on Monday, January 4, the same day ministries return to work. The BOJ publishes its 地域経済報告 (chiiki keizai hōkoku, Regional Economic Report) on Thursday, January 7, after the quarterly meeting of branch managers. It gives the first official read on how regional firms plan spring wages, and it is the last broad survey before the January 21-22 policy meeting, where the board also releases its quarterly outlook. Deputy Governor Shinichi Uchida speaks in Gunma on January 12, and December corporate goods prices come out on January 14. The BOJ's schedule lists no speech by Governor Kazuo Ueda this week. Last year he gave his first remarks of 2026 at the Japanese Bankers Association's New Year gathering on January 5 and said rates would keep rising.</p>
+        <br>
+<p>The food tax cut complicates the BOJ's next decision. Taking the rate on food from 8% to 1% will pull measured consumer prices down from April for two years, while a yen near 160 per dollar keeps pushing import costs up. The policy rate stands at 1.5% after the December 18 hike (Issue #203), and economists then expected 1.75% in March or April. Firm wage plans in Thursday's report would strengthen the case for moving before the tax cut distorts the data. Cautious reports would give the board a reason to wait until it can see through the April drop in CPI.</p></div>
+    <div class="story-takeaway"><strong>Investor takeaway:</strong> Takaichi has committed to fiscal expansion for 2027, and the BOJ will have to set policy around a tax cut that lowers reported inflation from April. Thursday's regional report is the first hard input of the year. Strong wage anecdotes would support a hike before April, and weak ones would push the next move toward the summer.</div>
+    <div class="chart-box">
+      <div class="chart-title">Japan's January calendar, from the New Year message to the BOJ meeting</div>
+<svg viewBox="0 0 860 210" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="9.5" font-weight="700" fill="#5a6a8a" letter-spacing="1.5">JANUARY 2027</text>
+<line x1="50" y1="110" x2="827" y2="110" stroke="#c7cbe0" stroke-width="2"/>
+<circle cx="50" cy="110" r="7" fill="#b45309"/><text x="50" y="72" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Jan 1</text><text x="50" y="86" font-size="10" fill="#5a6a8a" text-anchor="middle">Takaichi message</text>
+<circle cx="161" cy="110" r="7" fill="#3730a3"/><text x="161" y="140" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Jan 4</text><text x="161" y="154" font-size="10" fill="#5a6a8a" text-anchor="middle">Daihakkai</text>
+<circle cx="272" cy="110" r="7" fill="#be185d"/><text x="272" y="72" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Jan 7</text><text x="272" y="86" font-size="10" fill="#5a6a8a" text-anchor="middle">Regional report</text>
+<circle cx="457" cy="110" r="7" fill="#3730a3"/><text x="457" y="140" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Jan 12</text><text x="457" y="154" font-size="10" fill="#5a6a8a" text-anchor="middle">Uchida, Gunma</text>
+<circle cx="531" cy="110" r="7" fill="#3730a3"/><text x="531" y="72" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Jan 14</text><text x="531" y="86" font-size="10" fill="#5a6a8a" text-anchor="middle">Dec CGPI</text>
+<circle cx="679" cy="110" r="7" fill="#3730a3"/><text x="679" y="140" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Jan 18</text><text x="679" y="154" font-size="10" fill="#5a6a8a" text-anchor="middle">BOJ opinion survey</text>
+<circle cx="808" cy="110" r="7" fill="#be185d"/><text x="808" y="72" font-size="11.5" font-weight="700" fill="#1a1a2e" text-anchor="middle">Jan 21-22</text><text x="808" y="86" font-size="10" fill="#5a6a8a" text-anchor="middle">MPM + outlook</text>
+<text x="20" y="196" font-size="10.5" fill="#5a6a8a">Policy rate 1.5% since Dec 18. Food consumption tax 8% to 1% from April for two years. Budget ¥151.7tn, new bonds ¥39.5tn.</text></svg>
+      <div class="chart-note">Source: Prime Minister's Office; Bank of Japan release schedule (updated Dec 25, 2026); Japan Exchange Group. Dates may change without notice.</div>
+    </div>
+    <div class="annotation-row">
+      <div class="annotation-card">
+        <div class="annotation-card-label label-green">SIGNAL</div>
+        <div class="annotation-card-ja">責任ある積極財政<span class="annotation-card-en">proactive fiscal policy</span></div>
+        <div class="annotation-card-body">Takaichi frames 2027 around fiscal spending.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-amber">WATCH</div>
+        <div class="annotation-card-ja">地域経済報告<span class="annotation-card-en">regional report</span></div>
+        <div class="annotation-card-body">Branch managers' wage read on Jan 7.</div>
+      </div>
+      <div class="annotation-card">
+        <div class="annotation-card-label label-red">RISK</div>
+        <div class="annotation-card-ja">消費税減税<span class="annotation-card-en">tax cut</span></div>
+        <div class="annotation-card-body">Food tax to 1% lowers measured CPI from April.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-text">日本速報 · JAPAN BRIEF · ISSUE #217 · JANUARY 2, 2027 · NOT INVESTMENT ADVICE</div>
+  </div>
+</div>
+<script>(function(){var H='85f1cfe842570b704a8acf922e18161ca190a9646bcce355389bdd4242331725',K='pg_auth';var g=document.getElementById('_gate');if(g&&localStorage.getItem(K)===H){g.remove();return;}async function _h(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}window._u=async function(){var h=await _h(document.getElementById('_pw').value);if(h===H){localStorage.setItem(K,H);location.reload();}else{document.getElementById('_e').textContent='Incorrect password';}};})();</script>
+</body>
+</html>
